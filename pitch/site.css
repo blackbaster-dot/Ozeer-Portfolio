@@ -966,3 +966,11 @@ footer.dark > * { position:relative; z-index:1; transform:translate3d(0, var(--f
 .say .act .end { white-space:nowrap; }
 .say .act .end::after { content:""; display:inline-block; width:.16em; height:.16em; border-radius:50%; background:var(--red); margin-inline-start:.06em; }
 .bd-c:last-child .st { color:var(--red); }
+
+/* Company logos are full-colour squares: fill the round badge instead of sitting inside it */
+.inn .lg[src*="jamun"], .inn .lg[src*="surkush"], .inn .lg[src*="thinseed"], .inn .lg[src*="empire-holding"], .inn .lg[src*="ngen"] { padding:0; object-fit:cover; }
+.inn .lg[src*="ngen"] { object-fit:contain; background:#000; border-color:#000; }
+.inn .lg[src*="vidro"] { padding:2px; }
+/* Social links with their marks */
+footer .c2 a:has(.si) { display:inline-flex; align-items:center; gap:.55em; }
+.si { width:1em; height:1em; flex:none; opacity:.85; }
