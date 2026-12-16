@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozeer Portfolio_ versions</title>
+<style>
+:root{--fg:#111;--mute:#77777c;--red:#e0242b;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;background:#f5f5f7;color:var(--fg);min-height:100vh;-webkit-font-smoothing:antialiased;padding:clamp(1.5rem,5vw,4rem)}
+header{max-width:1200px;margin:0 auto 2.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+header h1{font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.045em;font-weight:600;line-height:1}
+header p{color:var(--mute);font-size:.95rem}
+.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border-radius:28px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px -24px rgba(0,0,0,.18);transition:transform .6s var(--ease),box-shadow .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 40px 70px -28px rgba(0,0,0,.28)}
+.shot{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#e9e9ec}
+.shot iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.shot::after{content:"";position:absolute;inset:0}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem .8rem .7rem}
+.meta small{display:block;font-size:.78rem;color:var(--mute);margin-bottom:.2rem}
+.meta b{font-size:1.25rem;font-weight:600;letter-spacing:-.025em}
+.go{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f2f2f4;transition:background .3s,color .3s,transform .5s var(--ease)}
+.card:hover .go{background:var(--red);color:#fff;transform:rotate(-45deg)}
+.tag{display:inline-block;font-size:.72rem;font-weight:500;padding:.25rem .6rem;border-radius:99px;background:#f2f2f4;margin-left:.5rem;vertical-align:middle}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ozeer Portfolio_</h1>
+  <p>Two landing page directions. Same cricket story.</p>
+</header>
+<div class="grid">
+  <a class="card" href="pitch/index.html">
+    <div class="shot"><iframe src="pitch/index.html" title="Preview of v1" loading="lazy" tabindex="-1"></iframe></div>
+    <div class="meta"><div><small>v1 · The Pitch <span class="tag">Black &amp; white</span></small><b>Ozeer Portfolio_ landing Page v1</b></div><span class="go">→</span></div>
+  </a>
+  <a class="card" href="v2/index.html">
+    <div class="shot"><iframe src="v2/index.html" title="Preview of v2" loading="lazy" tabindex="-1"></iframe></div>
+    <div class="meta"><div><small>v2 · Glass <span class="tag">Apple-style</span></small><b>Ozeer Portfolio_ landing Page v2</b></div><span class="go">→</span></div>
+  </a>
+</div>
+<script>
+const fit = () => document.querySelectorAll('.shot').forEach(s => { s.querySelector('iframe').style.transform = `scale(${s.clientWidth / 1440})`; });
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

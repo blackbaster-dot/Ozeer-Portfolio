@@ -1,0 +1,14 @@
+# Local tools and scratch
+.claude/
+_tmpvid/
+.DS_Store
+
+# Early design directions and old drafts (not part of the live site)
+directions/
+index-almanack.html
+v2/index-draft1.html
+
+# Backups made while iterating on v1
+pitch/*-pre-*
+pitch/*backup*
+pitch/*process*.html
