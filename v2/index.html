@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ozeer Portfolio_ landing Page v2</title>
-<meta name="description" content="Ozeer Ahmad, Senior Product Designer in Riyadh. AI-first products, designed for humans.">
+<meta name="description" content="Ozeer Ahmad, Senior Product Designer in Peshawar, Pakistan. AI-first products, designed for humans.">
 <meta name="theme-color" content="#f5f5f7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -392,9 +392,9 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
 <main id="top">
   <!-- HERO -->
   <header class="hero wrap">
-    <div class="prof rv"><img src="../assets/ozeer-portrait-tee.png" alt=""><span><b>Ozeer Ahmad</b><small>Senior Product Designer · Riyadh</small></span></div>
+    <div class="prof rv"><img src="../assets/ozeer-portrait-tee.png" alt=""><span><b>Ozeer Ahmad</b><small>Senior Product Designer · Peshawar</small></span></div>
     <h1 class="rv"><span class="grad">Design that finds the sweet spot.</span></h1>
-    <p class="lead rv">I’m Ozeer, a senior product designer in Riyadh. I turn complex healthcare, fintech and SaaS systems into AI-first products people enjoy using.</p>
+    <p class="lead rv">I’m Ozeer, a senior product designer in Peshawar, Pakistan. I turn complex healthcare, fintech and SaaS systems into AI-first products people enjoy using.</p>
     <div class="ctas rv"><a class="btn red" href="#work">See the work</a><a class="btn gl" href="../assets/Ozeer-Ahmad-Resume.pdf" download>Download résumé ↓</a></div>
 
     <div class="stage rv" id="stage" aria-hidden="true">
@@ -415,7 +415,7 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
     <div class="glance">
       <div class="g-clock glass hl rv">
         <svg class="arc" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 112 Q150 -40 290 112" /><circle class="sun" r="9" cx="10" cy="112"/></svg>
-        <div class="gfoot"><b class="clock big">--:--</b><span>Riyadh · <span id="dayphase">day match</span></span></div>
+        <div class="gfoot"><b class="clock big">--:--</b><span>Peshawar · <span id="dayphase">day match</span></span></div>
       </div>
       <div class="g-num glass hl rv"><span class="k">Seasons</span><b><span data-n="9">0</span><small>years</small></b></div>
       <div class="g-num glass hl rv"><span class="k">Countries</span><b><span data-n="4">0</span><small>PK · NL · AE · SA</small></b></div>
@@ -445,12 +445,12 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
     <div class="about">
       <figure class="pcard glass hl rv">
         <div class="pt">
-          <div class="top"><span class="pill">Ozeer Ahmad</span><span class="pill">🇸🇦 Riyadh</span></div>
+          <div class="top"><span class="pill">Ozeer Ahmad</span><span class="pill">🇵🇰 Peshawar</span></div>
           <img src="../assets/ozeer-portrait-tee.png" alt="Portrait of Ozeer Ahmad" width="1024" height="960">
         </div>
         <figcaption class="cap">
           <span><small><span class="live"></span>Now</small><b>Product Designer at Farabiclinics</b></span>
-          <span class="t"><span class="clock">--:--</span><br>AST</span>
+          <span class="t"><span class="clock">--:--</span><br>PKT</span>
         </figcaption>
       </figure>
       <div class="acol">
@@ -526,7 +526,7 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Ozeer Ahmad · Riyadh <span class="clock"></span> AST</span><span>Designed with line &amp; length</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Ozeer Ahmad · Peshawar <span class="clock"></span> PKT</span><span>Designed with line &amp; length</span></div></footer>
 <div class="toast glass" id="toast" role="status">Email copied</div>
 
 <script src="../pitch/projects.js"></script>
@@ -622,10 +622,10 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
   }), { threshold: 1 });
   $$('.type').forEach(el => tio.observe(el));
 
-  /* sun arc: where the ball sits in Riyadh's day */
+  /* sun arc: where the ball sits in Peshawar's day */
   const sun = $('.g-clock .sun');
   const arc = () => {
-    const [h, m] = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Riyadh' }).split(':').map(Number);
+    const [h, m] = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Karachi' }).split(':').map(Number);
     const t = h + m / 60, day = t >= 6 && t < 18, p = day ? (t - 6) / 12 : ((t + 6) % 24) / 12;
     const x = 10 + 280 * p, y = (1 - p) * (1 - p) * 112 + 2 * (1 - p) * p * -40 + p * p * 112;
     sun.setAttribute('cx', x.toFixed(1)); sun.setAttribute('cy', y.toFixed(1));
@@ -654,7 +654,7 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
   addEventListener('resize', sync); sync();
 
   /* clock */
-  const clock = () => { const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Riyadh' }); $$('.clock').forEach(c => c.textContent = t); };
+  const clock = () => { const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Karachi' }); $$('.clock').forEach(c => c.textContent = t); };
   clock(); setInterval(clock, 20000);
 
   /* copy email */

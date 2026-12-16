@@ -14,10 +14,10 @@
   site.scrollTo = el => site.lenis ? site.lenis.scrollTo(el, { duration: 1.6 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   (function loop(t) { if (site.lenis) site.lenis.raf(t); site.raf.forEach(f => f(t)); requestAnimationFrame(loop); })(performance.now());
 
-  /* Riyadh clock (and the visitor's own time for tooltips) */
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit' });
+  /* Peshawar clock, Pakistan time (and the visitor's own time for tooltips) */
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
   site.riyadhTime = () => fmt.format(new Date());
-  site.riyadhHour = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+  site.riyadhHour = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
   const tick = () => { $$('.clock').forEach(c => c.textContent = site.riyadhTime()); };
   tick(); setInterval(tick, 15000);
 
