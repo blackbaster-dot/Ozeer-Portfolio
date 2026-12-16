@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ar" href="index-ar.html">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body class="is-loading">
 
@@ -129,7 +129,7 @@
 
       <!-- Career innings: timeline -->
       <div class="innings rv">
-        <div class="inn-head g12"><span class="mono">Experience</span><div class="inn-scale mono"><span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2025</span><span>Now</span></div></div>
+        <div class="inn-head g12"><span class="mono">Experience</span><div class="inn-scale mono"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>Now</span></div></div>
         <ol class="inn" id="inn"></ol>
       </div>
 
@@ -171,7 +171,7 @@
       <div class="sh g12 p-mint"><span class="mono">04 — Career figures</span><h2>2017 — now.</h2></div>
       <div class="figures">
         <div class="rv p-sky"><b data-n="9">0</b><span class="mono">Years in design</span></div>
-        <div class="rv p-peach"><b data-n="7">0</b><span class="mono">Teams</span></div>
+        <div class="rv p-peach"><b data-n="8">0</b><span class="mono">Teams</span></div>
         <div class="rv p-lilac"><b data-n="4">0</b><span class="mono">Countries</span></div>
         <div class="rv p-mint"><b data-n="21" data-pre="+" data-suf="%">0</b><span class="mono">Best satisfaction lift</span></div>
       </div>
@@ -259,7 +259,7 @@
 
   /* Logos + tools */
   const LG = '../assets/logos/';
-  const logos = [['Farabiclinics','farabiclinics.png','p-rose'],['Ballogy','ballogy.png','p-peach'],['Seamless.AI','seamless.png','p-lilac'],['Lightdash','lightdash.png','p-butter'],['Zave.it','zaveit.png','p-mint'],['N3XT','n3xt.png','p-sky'],['Jamun','jamun.png','p-lilac'],['Vidro','','p-peach'],['SPQR','','p-sky'],['Surkush','','p-mint']];
+  const logos = [['Farabiclinics','farabiclinics.png','p-rose'],['Ballogy','ballogy.png','p-peach'],['Seamless.AI','seamless.png','p-lilac'],['Lightdash','lightdash.png','p-butter'],['Zave.it','zaveit.png','p-mint'],['N3XT','n3xt.png','p-sky'],['Jamun','jamun.png','p-lilac'],['Vidro','','p-peach'],['Empire Holding','','p-sky'],['Surkush','','p-mint']];
   const chip = ([n, img, p]) => `<span class="chip ${p}">${img ? `<img src="${LG}${img}" alt="">` : `<span class="ini">${n[0]}</span>`}${n}</span>`;
   const row = logos.map(chip).join('');
   $('#logoTrack').innerHTML = row + row;
@@ -268,15 +268,23 @@
   $('#tools').innerHTML = groups.map(([g, list]) => `<div class="tg"><span class="mono">${g}</span>${list.map(n => { const [nm, ic, b, p] = T[n]; return `<div class="tool ${p}">${ic ? `<i style="--src:url(${LG}tools/${ic}.svg);--b:${b}"></i>` : `<i class="t" style="--b:${b}">P</i>`}<span>${nm}</span></div>`; }).join('')}</div>`).join('');
 
   /* About: career innings timeline */
-  const Y0 = 2017, Y1 = 2027;
-  const roles = [['Farabiclinics','farabiclinics.png','Product Designer','Riyadh',2025,2027,1],['Surkush','','Senior UX/UI Designer','Pakistan',2023,2025],['Vidro','','Senior UI/UX Designer','Riyadh',2023,2024],['Jamun','jamun.png','Product Designer','Dubai',2021,2024],['ThinSeed','','Freelance UX/UI Designer','Remote',2021,2023],['SPQR Operations','','UI/UX Designer','Amsterdam',2019,2022],['NgBytes','','UX/UI Designer','Peshawar',2017,2021]];
-  const yr = (a, b, now) => now ? `${a} — now` : (b - a === 1 ? `${a}` : `${a} — ${String(b - 1).slice(2)}`);
-  const dur = (a, b, now) => { const d = Math.max(1, (now ? new Date().getFullYear() : b) - a); return document.documentElement.lang === 'ar' ? (d === 1 ? 'سنة' : d === 2 ? 'سنتان' : d + ' سنوات') : d + (d > 1 ? ' yrs' : ' yr'); };
-  $('#inn').innerHTML = roles.map(([n, img, role, city, a, b, now]) => `<li class="g12${now ? ' now' : ''}">
+  const Y0 = 2016, Y1 = 2027;
+  // Matches the résumé. Months are 'YYYY-MM'; end is inclusive, null while current.
+  const roles = [['Farabi Clinics','farabiclinics.png','Product Designer','KSA · Part time, remote','2025-08',null,1],['Surkush','','Senior UX/UI Designer','Pakistan · Remote','2023-11','2024-03',0],['Vidro','','UX/UI Designer','KSA · Freelance contract','2023-12','2024-01',0],['Jamun','jamun.png','UX/UI Designer','UAE · Remote','2021-01','2023-10',0],['Thinseed','','Freelance UX/UI Designer','Pakistan · Part time','2021-09','2022-02',0],['Empire Holding B.V.','','Lead UI Designer','Netherlands','2019-12','2021-01',0],['Next Generation Circle','','UX/UI Designer','Pakistan','2017-01','2019-12',0],['Cybertron','','Graphic Designer','Peshawar','2016-05','2016-12',0]];
+  const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en-US';
+  const mf = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric' });
+  const toY = (s, end) => { const [y, m] = s.split('-').map(Number); return y + (end ? m : m - 1) / 12; };
+  const nowY = () => { const d = new Date(); return d.getFullYear() + (d.getMonth() + 1) / 12; };
+  const mon = s => { const [y, m] = s.split('-').map(Number); return mf.format(new Date(y, m - 1, 1)); };
+  const yr = (a, b, now) => `${mon(a)} — ${now ? (lang === 'ar' ? 'الآن' : 'now') : mon(b)}`;
+  const dur = (a, b, now) => { const m = Math.max(1, Math.round(((now ? nowY() : toY(b, 1)) - toY(a)) * 12)), y = Math.round(m / 12 * 2) / 2;
+    if (lang === 'ar') return m < 12 ? (m === 1 ? 'شهر' : m === 2 ? 'شهران' : m + ' أشهر') : (y === 1 ? 'سنة' : y === 1.5 ? 'سنة ونصف' : y === 2 ? 'سنتان' : y + ' سنوات');
+    return m < 12 ? m + ' mo' : y + (y > 1 ? ' yrs' : ' yr'); };
+  $('#inn').innerHTML = roles.map(([n, img, role, city, a, b, now]) => { const s = toY(a), e = now ? Y1 : toY(b, 1), w = Math.max(.9, (e - s) / (Y1 - Y0) * 100); return `<li class="g12${now ? ' now' : ''}">
     <b>${img ? `<img class="lg" src="${LG}${img}" alt="">` : `<span class="lg">${n[0]}</span>`}${n}</b>
     <span class="role">${role}<span class="mono">${city} · ${yr(a, b, now)}</span></span>
-    <span class="track" style="--l:${(a - Y0) / (Y1 - Y0) * 100}%;--w:${(b - a) / (Y1 - Y0) * 100}%" data-d="${dur(a, b, now)}"><i></i></span>
-  </li>`).join('');
+    <span class="track" style="--l:${(s - Y0) / (Y1 - Y0) * 100}%;--w:${w}%" data-d="${dur(a, b, now)}"><i></i></span>
+  </li>`; }).join('');
 
 
   /* Work grid: 5 client projects + 1 concept */

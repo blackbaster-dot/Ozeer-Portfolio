@@ -919,3 +919,4 @@ html[lang="ar"] .fn-txt { letter-spacing:0; line-height:1.25; }
 /* Footer name: solid letters (no outline). Letters near the cursor still lift and brighten */
 .fn-txt { color:#f4f4f1; -webkit-text-stroke:0; }
 .fn-txt .l { color:rgba(244,244,241,calc(.86 + var(--f, 0) * .14)); -webkit-text-stroke:0; }
+.inn li:nth-child(8) i { transition-delay:.56s; }

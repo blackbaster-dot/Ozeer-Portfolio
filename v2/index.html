@@ -538,7 +538,7 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
   const seam = '<svg viewBox="0 0 100 100"><use href="#seam"/></svg>';
 
   /* trust marquee */
-  const brands = [['Ballogy','ballogy.png'],['Seamless.AI','seamless.png'],['Lightdash','lightdash.png'],['Zave.it','zaveit.png'],['N3XT','n3xt.png'],['Farabiclinics','farabiclinics.png'],['Jamun','jamun.png'],['Vidro',''],['SPQR',''],['Surkush','']];
+  const brands = [['Ballogy','ballogy.png'],['Seamless.AI','seamless.png'],['Lightdash','lightdash.png'],['Zave.it','zaveit.png'],['N3XT','n3xt.png'],['Farabiclinics','farabiclinics.png'],['Jamun','jamun.png'],['Vidro',''],['Empire Holding',''],['Surkush','']];
   const one = brands.map(([n, l]) => `<b>${l ? `<img src="${LG}${l}" alt="">` : ''}${n}</b>`).join('');
   $('#trust').innerHTML = one + one;
 
@@ -554,11 +554,14 @@ section.glance-s.wrap{padding-top:clamp(.5rem,2vh,1.5rem)}
   }).join('');
 
   /* roles */
-  const roles = [['Farabiclinics','farabiclinics.png','Product Designer','Riyadh',2025,0,1],['Surkush','','Senior UX/UI Designer','Pakistan',2023,2025],['Vidro','','Senior UI/UX Designer','Riyadh',2023,2024],['Jamun','jamun.png','Product Designer','Dubai',2021,2024],['ThinSeed','','Freelance UX/UI Designer','Remote',2021,2023],['SPQR Operations','','UI/UX Designer','Amsterdam',2019,2022],['NgBytes','','UX/UI Designer','Peshawar',2017,2021]];
-  const Y = new Date().getFullYear();
-  $('#roles').innerHTML = roles.map(([n, l, r, c, a, b, now]) => {
-    const d = Math.max(1, (now ? Y : b) - a);
-    return `<div class="role${now ? ' now' : ''}"><span class="lg">${l ? `<img src="${LG}${l}" alt="">` : n[0]}</span><span><b>${n}</b><small>${r} · ${c}</small></span><span class="yr">${a} — ${now ? 'Now' : b}<em>${d} ${d > 1 ? 'yrs' : 'yr'}</em></span></div>`;
+  // Matches the résumé. Months are 'YYYY-MM'; end is inclusive, null while current.
+  const roles = [['Farabi Clinics','farabiclinics.png','Product Designer','KSA · Part time, remote','2025-08',null],['Surkush','','Senior UX/UI Designer','Pakistan · Remote','2023-11','2024-03'],['Vidro','','UX/UI Designer','KSA · Freelance contract','2023-12','2024-01'],['Jamun','jamun.png','UX/UI Designer','UAE · Remote','2021-01','2023-10'],['Thinseed','','Freelance UX/UI Designer','Pakistan · Part time','2021-09','2022-02'],['Empire Holding B.V.','','Lead UI Designer','Netherlands','2019-12','2021-01'],['Next Generation Circle','','UX/UI Designer','Pakistan','2017-01','2019-12'],['Cybertron','','Graphic Designer','Peshawar','2016-05','2016-12']];
+  const mf = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' });
+  const mon = s => { const [y, m] = s.split('-').map(Number); return mf.format(new Date(y, m - 1, 1)); };
+  const months = (a, b) => { const [ya, ma] = a.split('-').map(Number); const d = new Date(), [yb, mb] = b ? b.split('-').map(Number) : [d.getFullYear(), d.getMonth() + 1]; return Math.max(1, (yb - ya) * 12 + mb - ma + 1); };
+  $('#roles').innerHTML = roles.map(([n, l, r, c, a, b]) => {
+    const m = months(a, b), y = Math.round(m / 12 * 2) / 2, d = m < 12 ? m + ' mo' : y + (y > 1 ? ' yrs' : ' yr');
+    return `<div class="role${b ? '' : ' now'}"><span class="lg">${l ? `<img src="${LG}${l}" alt="">` : n[0]}</span><span><b>${n}</b><small>${r} · ${c}</small></span><span class="yr">${mon(a)} — ${b ? mon(b) : 'Now'}<em>${d}</em></span></div>`;
   }).join('');
 
   /* tools */
