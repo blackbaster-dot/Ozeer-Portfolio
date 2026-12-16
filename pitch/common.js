@@ -266,6 +266,17 @@
     dock.classList.toggle('on', past && !atFoot);
   });
 
+  /* Footer reveal: the white page slides up off a footer that stays still underneath.
+     The footer's contents are held in place while its top edge rises; once it is fully uncovered it scrolls normally. */
+  const foot = $('footer.dark');
+  if (foot && !reduce) site.raf.push(() => {
+    const r = foot.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < 0) { foot.style.setProperty('--fy', '0px'); return; }
+    const span = Math.min(r.height, innerHeight);           // how far the white sheet travels to uncover it
+    const hold = clamp(r.top - (innerHeight - span), 0, span); // > 0 while the sheet still covers part of it
+    foot.style.setProperty('--fy', (-hold).toFixed(1) + 'px');
+  });
+
   /* Parallax on [data-par] images */
   site.raf.push(() => {
     if (reduce) return;
