@@ -986,3 +986,4 @@ footer .c2 a:has(.si) { display:inline-flex; align-items:center; gap:.55em; }
 
 /* Red full stop on section headings, like the hero sentence */
 .sh h2 .rd { color:var(--red); }
+.rd { color:var(--red); }
