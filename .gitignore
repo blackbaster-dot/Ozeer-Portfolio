@@ -13,3 +13,6 @@ pitch/*-pre-*
 pitch/*backup*
 pitch/*process*.html
 brag-output/
+
+# Readable sources of password-locked pages (never publish)
+private/

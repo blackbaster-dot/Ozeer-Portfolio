@@ -288,6 +288,27 @@
     .curtain { display:none; }
   }
 
+  /* Password gate */
+  .gate { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:1.25rem; background:var(--cream, #f4f2ee); transition:opacity .6s, visibility .6s; }
+  .gate::before { content:""; position:absolute; inset:0; background:repeating-radial-gradient(circle at 50% 120%, rgba(20,22,28,.05) 0 1px, transparent 1px 64px); pointer-events:none; }
+  .gate.out { opacity:0; visibility:hidden; }
+  .gate-card { position:relative; width:min(420px,100%); background:#fff; border:1px solid #e8e5df; border-radius:24px; padding:2rem 1.75rem 1.5rem; display:flex; flex-direction:column; align-items:center; text-align:center; box-shadow:0 30px 60px -40px rgba(20,22,28,.35); }
+  .gate-ic { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:#14161c; color:#fff; }
+  .gate-k { margin-top:1.1rem; color:var(--red); }
+  .gate-card h1 { margin-top:.4rem; font-weight:500; font-size:1.6rem; letter-spacing:-.04em; }
+  .gate-card p { margin-top:.45rem; color:var(--ink2); font-size:.95rem; line-height:1.5; max-width:20rem; }
+  .gate-f { margin-top:1.4rem; width:100%; display:flex; gap:.4rem; border:1px solid #e3e0da; border-radius:14px; padding:.35rem; background:#faf9f7; transition:border-color .3s; }
+  .gate-f:focus-within { border-color:#14161c; }
+  .gate-f input { flex:1; min-width:0; border:0; background:none; font:inherit; font-size:1rem; padding:.55rem .7rem; outline:none; color:var(--fg); }
+  .gate-f button { width:44px; border-radius:10px; background:#14161c; color:#fff; font-size:1.05rem; }
+  .gate-card.busy .gate-f button { opacity:.5; }
+  .gate-err { min-height:1.1rem; margin-top:.7rem; color:var(--red); }
+  .gate-ask { color:var(--mute); }
+  .gate-ask:hover { color:var(--fg); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .shake { animation:shake .45s; }
+  @keyframes shake { 20%,60% { transform:translateX(-7px); } 40%,80% { transform:translateX(7px); } }
+
 </style>
 </head>
 <body>
@@ -307,184 +328,24 @@
   <nav><a href="work.html" data-go>← All work</a><a href="case-tjwaal.html" class="hide-sm" data-go>Next →</a></nav>
 </header>
 
-<main>
-  <div class="wrap">
-
-    <section class="hero" data-yard="Intro">
-      <div class="l">
-        <div class="kick mono"><span class="pill">Case study</span><span class="app"><img src="../assets/farabi-hr/logo.svg" alt="">Farabi · HR · SaaS dashboard</span></div>
-        <h1><span class="ln"><span>Farabi HR Dashboard</span></span><span class="ln"><span>People, requests and payroll in one calm place<span style="color:var(--red)">.</span></span></span></h1>
-        <p class="sub">Farabi HR is the internal HR system for Alfarabi Medical Group, a Saudi clinic group. I designed its Cream dashboard: the pages HR teams use every day, a bilingual design system, and Aafi, a small AI helper that lives in the corner.</p>
-      </div>
-      <div class="r"><div class="stage" id="stage">
-        <span class="tag mono">Cream · design system v1.1</span>
-        <span class="rings" aria-hidden="true"></span>
-        <div class="win w-main"><div class="bar3"><i></i><i></i><i></i></div><img src="../assets/farabi-hr/dash.webp" alt="Farabi HR overview dashboard"></div>
-        <div class="float f1"><img src="../assets/farabi-hr/card-3.webp" alt=""></div>
-        <span class="chip"><i></i>18 requests waiting</span>
-      </div></div>
-    </section>
-
-    <div class="facts rv">
-      <div><span class="mono">Role</span><b>Product Designer, UX/UI</b></div>
-      <div><span class="mono">Product</span><b>Internal HR dashboard · Web</b></div>
-      <div><span class="mono">Market</span><b>Saudi Arabia · AR + EN</b></div>
-      <div><span class="mono">Scope</span><b>UX, UI, design system, AI helper</b></div>
-    </div>
-
-    <div class="outcome rv">
-      <div class="k"><b>6</b><span>Core pages, from sign in to settings</span></div>
-      <div class="k"><b data-count="25">25</b><span>Components, each documented</span></div>
-      <div class="k"><b>2</b><span>Languages, with a full RTL layout</span></div>
-      <div class="k"><b data-count="10">10</b><span>Moods for Aafi, the AI helper</span></div>
-    </div>
-
-    <!-- 01 CHALLENGE -->
-    <section class="ch" data-yard="Challenge">
-      <div class="ch-head rv"><span class="n mono"><b>01</b>·<span>Challenge</span></span><div class="tx"><h2>HR for a clinic group, not an office<span class="rd">.</span></h2><p>Staff work in shifts across several branches. Leave, sick days, shift swaps, attendance fixes and payroll all need someone to approve them, often the same day. The dashboard had to show <strong>what needs a decision right now</strong> without burying people in data.</p></div></div>
-      <div class="block roles">
-        <div class="role rv"><span class="av">HR</span><b>HR manager</b><p>Sees the whole group: headcount, attendance, Saudization and payroll.</p><ul><li>Overview</li><li>Payroll</li><li>Circulars</li></ul></div>
-        <div class="role rv"><span class="av">TL</span><b>Team lead</b><p>Approves their team’s leave and shift swaps before they go overdue.</p><ul><li>Approvals queue</li><li>Who’s away</li></ul></div>
-        <div class="role rv"><span class="av">DH</span><b>Department head</b><p>Signs off bigger requests and tracks facility issues in their branch.</p><ul><li>Requests</li><li>Maintenance</li></ul></div>
-      </div>
-      <div class="how rv">
-        <div><span class="mono"><i></i>The problem</span><p>Requests, attendance and payroll lived in separate places, so approvals slipped.</p></div>
-        <div><span class="mono"><i></i>The goal</span><p>One dashboard where every role sees their numbers and their next action first.</p></div>
-        <div><span class="mono"><i></i>The rule</span><p>Quiet chrome, rich data: colour only where it carries meaning.</p></div>
-      </div>
-    </section>
-
-    <!-- 02 PRINCIPLES -->
-    <section class="ch" data-yard="Principles">
-      <div class="ch-head rv"><span class="n mono"><b>02</b>·<span>Principles</span></span><div class="tx"><h2>Cream: warm, quiet, easy to read all day<span class="rd">.</span></h2><p>HR teams look at this screen for hours. I set six principles first, and every page and component had to follow them.</p></div></div>
-      <div class="block prin">
-        <div class="pr rv"><span class="mono">01</span><h4>Quiet chrome, rich content</h4><p>Sidebar, tabs and buttons stay neutral. Colour is saved for data: departments, status and charts.</p></div>
-        <div class="pr rv"><span class="mono">02</span><h4>Serif for meaning</h4><p>Titles and big numbers use Newsreader. Everything you act on uses Bricolage Grotesque.</p></div>
-        <div class="pr rv"><span class="mono">03</span><h4>Lines, not boxes</h4><p>Rows are split by warm hairlines and highlight on hover. Cards never lift.</p></div>
-        <div class="pr rv"><span class="mono">04</span><h4>People are drawn</h4><p>Avatars are illustrated portraits, and empty values become an Add chip instead of a dead dash.</p></div>
-        <div class="pr rv"><span class="mono">05</span><h4>Motion with a point</h4><p>A jelly tab indicator, sliding side sheets and scroll reveals. All of it turns off under reduced motion.</p></div>
-        <div class="pr rv"><span class="mono">06</span><h4>Full viewport, always</h4><p>A fixed 248 px sidebar and a fluid main area, so every page fills the screen.</p></div>
-      </div>
-      <div class="block tokens">
-        <div class="sw rv"><h5><span>Colour</span><span>~90% neutral</span></h5>
-          <div class="row">
-            <div class="c"><i style="background:#F4F2EE"></i><b>Canvas</b><span>#F4F2EE</span></div>
-            <div class="c"><i style="background:#FFFFFF"></i><b>Card</b><span>#FFFFFF</span></div>
-            <div class="c"><i style="background:#F3F2EF"></i><b>Fill</b><span>#F3F2EF</span></div>
-            <div class="c"><i style="background:#E8E5DF"></i><b>Line</b><span>#E8E5DF</span></div>
-            <div class="c"><i style="background:#6B7280"></i><b>Muted</b><span>#6B7280</span></div>
-            <div class="c"><i style="background:#14161C"></i><b>Ink</b><span>#14161C</span></div>
-          </div>
-          <div class="bar90"><i></i><i></i></div><p class="cap">Neutrals carry the layout. Colour shows up only in charts and status.</p>
-        </div>
-        <div class="ty rv"><h5><span>Type</span><span>3 typefaces</span></h5>
-          <div class="f"><span class="aa" style="font-family:'Newsreader',Georgia,serif">Aa</span><div><b>Newsreader</b><span>Page titles, card titles, big numbers</span></div></div>
-          <div class="f"><span class="aa" style="font-weight:500">Aa</span><div><b>Bricolage Grotesque</b><span>Everything you click, read or type</span></div></div>
-          <div class="f"><span class="aa" style="font-family:'Caveat',cursive">Aa</span><div><b>Caveat</b><span>Used in one place only: stat card captions</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 OVERVIEW -->
-    <section class="ch" data-yard="Overview">
-      <div class="ch-head rv"><span class="n mono"><b>03</b>·<span>Overview</span></span><div class="tx"><h2>The first screen answers “what needs me today?”<span class="rd">.</span></h2><p>Four numbers up top, then the things waiting on a decision. Every card links to the page where the work gets done. Click any image to enlarge it.</p></div></div>
-      <div class="block stagebg rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / dashboard</span></div><img src="../assets/farabi-hr/dash.webp" alt="Farabi HR overview: headcount, attendance, Saudization and pending approvals" loading="lazy" data-zoom></div></div>
-      <div class="block bento">
-        <div class="bx b-a rv"><div class="pic"><img src="../assets/farabi-hr/card-1.webp" alt="3D attendance chart with one pillar per day" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Attendance</span><h4>One pillar per day, filled like a glass tube</h4><p>The height is the share of staff who checked in, so a weak day stands out at a glance. Drag to rotate, hover for the day.</p></div></div>
-        <div class="bx b-b rv"><div class="pic"><img src="../assets/farabi-hr/card-2.webp" alt="Needs your action list" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Needs your action</span><h4>Requests as a to-do list</h4><p>Who asked, what for and how long ago, with Review one click away.</p></div></div>
-        <div class="bx b-c rv"><div class="pic"><img src="../assets/farabi-hr/card-3.webp" alt="Urgent approvals queue table" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Approvals queue</span><h4>Overdue first, never hidden</h4><p>Each row shows the approver and a due state, from “On track” to “Overdue 1 day”, so slow approvals are visible to everyone.</p></div></div>
-        <div class="bx b-c rv"><div class="pic"><img src="../assets/farabi-hr/card-0.webp" alt="Maintenance reports card" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Maintenance</span><h4>Clinic equipment belongs on the HR screen too</h4><p>A broken autoclave stops a clinic. Overdue reports are grouped by severity and branch, with the oldest one named.</p></div></div>
-      </div>
-    </section>
-
-    <!-- 04 PAGES -->
-    <section class="ch" data-yard="Pages">
-      <div class="ch-head rv"><span class="n mono"><b>04</b>·<span>Key pages</span></span><div class="tx"><h2>Same system, every page<span class="rd">.</span></h2><p>Sign in, people, requests, settings and email all use the same components, so each new page felt familiar on day one.</p></div></div>
-      <div class="block pages rv">
-        <div class="tabs" id="tabs">
-          <button class="on" data-img="login.webp" data-url="farabi-hr / sign-in"><span class="mono">01</span><b>Sign in</b><span class="d">A live view of the group next to the form: who’s present today and the latest approval.</span></button>
-          <button data-img="users.webp" data-url="farabi-hr / users"><span class="mono">02</span><b>Users</b><span class="d">A workforce map shows departments as blocks, so the size of each team is easy to compare.</span></button>
-          <button data-img="requests.webp" data-url="farabi-hr / requests"><span class="mono">03</span><b>Requests</b><span class="d">“Who’s away, next three weeks” puts leave on a timeline before anyone approves more.</span></button>
-          <button data-img="settings.webp" data-url="farabi-hr / settings"><span class="mono">04</span><b>Settings</b><span class="d">Grouped by job to be done: payroll, requests, operations, organisation and notifications.</span></button>
-          <button data-img="emails.webp" data-url="farabi-hr / email-templates"><span class="mono">05</span><b>Email templates</b><span class="d">Circulars, approvals and payslip emails, in Arabic and English, built on the same system.</span></button>
-        </div>
-        <div class="frame"><div class="bar3"><i></i><i></i><i></i><span id="pageUrl">farabi-hr / sign-in</span></div><img id="pageImg" src="../assets/farabi-hr/login.webp" alt="Farabi HR page" data-zoom></div>
-      </div>
-    </section>
-
-    <!-- 05 AAFI -->
-    <section class="ch" data-yard="Aafi">
-      <div class="ch-head rv"><span class="n mono"><b>05</b>·<span>AI helper</span></span><div class="tx"><h2>Meet Aafi, the AI agent with manners<span class="rd">.</span></h2><p>An HR tool can feel cold. Aafi points people to what needs their action, helps them find people and requests, and cheers when work gets done.</p></div></div>
-      <div class="block aafi rv">
-        <div>
-          <span class="mono"><i></i>Original character · v.1 and v.2</span>
-          <h3>Aafi, <span>عافي</span></h3>
-          <p class="lead">The name comes from عافية, well-being and good health, which fits both HR and Farabi’s clinics. It borrows the dashboard’s own palette and talks rarely, so the work stays in front.</p>
-          <div class="traits">
-            <div><b>Soft</b><span>Rounded, with a gentle squash and stretch</span></div>
-            <div><b>Calm</b><span>Moves little and never blocks a button</span></div>
-            <div><b>Discreet</b><span>Covers its eyes on password fields</span></div>
-            <div><b>Brief</b><span>One short line at a time, in English or Arabic</span></div>
-          </div>
-        </div>
-        <div class="shots"><img class="a1" src="../assets/farabi-hr/aafi-intro.webp" alt="Aafi introducing itself on first sign-in" loading="lazy" data-zoom></div>
-      </div>
-      <div class="how rv">
-        <div><span class="mono"><i></i>First sign-in</span><p>Aafi introduces itself once, after the HR circulars, and never again unless asked.</p></div>
-        <div><span class="mono"><i></i>Wired to real events</span><p>It reacts to what actually happened on screen: a save that works, one that fails, a switch to Arabic.</p></div>
-        <div><span class="mono"><i></i>Two versions</span><p>v.1 is a smooth cream puff. v.2 has fur and warmer tones so it stands out on the pale pages.</p></div>
-      </div>
-    </section>
-
-    <!-- 06 ARABIC -->
-    <section class="ch" data-yard="Arabic">
-      <div class="ch-head rv"><span class="n mono"><b>06</b>·<span>Arabic</span></span><div class="tx"><h2>Mirrored, not translated<span class="rd">.</span></h2><p>Every page switches to Arabic with one tap. The whole layout flips, from the sidebar to the charts.</p></div></div>
-      <div class="block duo">
-        <figure class="rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / en</span></div><img src="../assets/farabi-hr/dash.webp" alt="Dashboard in English" loading="lazy" data-zoom></div><figcaption class="mono"><i></i>English · LTR</figcaption></figure>
-        <figure class="rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / ar</span></div><img src="../assets/farabi-hr/dash-ar.webp" alt="Dashboard in Arabic, right to left" loading="lazy" data-zoom></div><figcaption class="mono"><i></i>العربية · RTL</figcaption></figure>
-      </div>
-      <div class="pts3 rv">
-        <div><b>Full RTL layout</b><p>Sidebar, tabs, tables and progress all mirror properly.</p></div>
-        <div><b>Charts read right to left</b><p>Time runs the way an Arabic reader expects.</p></div>
-        <div><b>Aafi speaks both</b><p>It follows the page’s language and direction.</p></div>
-      </div>
-    </section>
-
-    <!-- 07 SYSTEM -->
-    <section class="ch" data-yard="System">
-      <div class="ch-head rv"><span class="n mono"><b>07</b>·<span>Design system</span></span><div class="tx"><h2>Documented so others can build with it<span class="rd">.</span></h2><p>Cream v1.1 covers colour, type, spacing on a 4px grid, motion, 25 components, page patterns, accessibility, content and voice, and the design tokens.</p></div></div>
-      <div class="block sys">
-        <div class="rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / design-system</span></div><img src="../assets/farabi-hr/ds.webp" alt="Cream design system overview" loading="lazy" data-zoom></div></div>
-        <div class="side">
-          <div class="bx rv"><div class="pic"><img src="../assets/farabi-hr/ds-kpi.webp" alt="KPI graphics documentation" loading="lazy" data-zoom></div><div class="tx"><span class="mono">KPI graphics</span><h4>Each number gets a graphic shaped by what it means</h4></div></div>
-          <div class="bx rv"><div class="pic"><img src="../assets/farabi-hr/ds-type.webp" alt="Typography documentation" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Typography</span><h4>A type scale with clear jobs</h4></div></div>
-        </div>
-      </div>
-      <div class="block take">
-        <div class="tk rv"><span class="mono r">Learning 01</span><h4>Write the principles first</h4><p>Six short rules made hundreds of small decisions quick and consistent.</p></div>
-        <div class="tk rv"><span class="mono">Learning 02</span><h4>Show the next action, not all the data</h4><p>Approvals and overdue items earn the top of the page.</p></div>
-        <div class="tk rv"><span class="mono">Learning 03</span><h4>Personality needs limits</h4><p>Aafi works because it speaks rarely and gets out of the way.</p></div>
-      </div>
-      <div class="close"><p id="closeP">An internal tool deserves the same care as a product people choose.</p></div>
-    </section>
-
-    <a class="next" id="next" href="case-tjwaal.html" data-go>
-      <div class="row mono"><span>Next over</span><span>03 · Travel</span></div>
-      <div class="big"><h3>Tjwaal Travel App</h3><div class="thumb"><img src="../assets/tjwaal/cover.jpg" alt="" loading="lazy"></div></div>
-    </a>
-
-    <div class="foot2 mono">
-      <span>© 2026 Ozeer Ahmad</span>
-      <span>🇵🇰 Pakistan</span>
-      <span><a href="https://www.linkedin.com/in/uzairahmad92" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.behance.net/blackbastedf4d" target="_blank" rel="noopener">Behance</a> · <a href="https://x.com/UzairAh46697779" target="_blank" rel="noopener">X</a></span>
-    </div>
-  </div>
-</main>
+<main id="locked"></main>
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <span class="gate-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+    <span class="mono gate-k">Private case study</span>
+    <h1>Farabi HR Dashboard</h1>
+    <p>This project is under NDA. Enter the password to view it.</p>
+    <label class="gate-f"><span class="sr">Password</span><input id="gatePass" type="password" placeholder="Password" autocomplete="current-password" required><button type="submit" aria-label="Unlock">→</button></label>
+    <span class="gate-err mono" id="gateErr" role="alert"></span>
+    <a class="mono gate-ask" href="index.html#contact">Need access? Contact me ↗</a>
+  </form>
+</div>
+<script id="lockData" type="application/json">{"s":"2/2e/YcsoWhpy1eOIa+7Hg==","i":"Z74pp9U7ihSoLmtI","n":250000,"c":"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"}</script>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-(() => {
+window.__boot = () => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const clamp = (v,a,b) => Math.min(b, Math.max(a, v)), lerp = (a,b,t) => a + (b-a)*t;
@@ -570,7 +431,8 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-})();
+};
 </script>
+<script src="lock.js"></script>
 </body>
 </html>

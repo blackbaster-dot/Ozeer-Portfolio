@@ -1004,3 +1004,5 @@ footer .c2 a:has(.si) { display:inline-flex; align-items:center; gap:.55em; }
 .story .res b { font-size:clamp(2.6rem,4.2vw,3.8rem); }
 .story .res span { margin-top:.35rem; color:var(--ink2, #454545); }
 .story .r2 .go { flex:none; }
+
+.story .r2 .lk { display:inline-block; vertical-align:-1px; margin-right:.4rem; }
