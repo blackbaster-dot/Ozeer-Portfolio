@@ -21,7 +21,7 @@
 
 <header class="bar g12 mono">
   <div class="c1"><a href="index.html" data-go="Ozeer Ahmad"><span class="roll"><span data-t="Ozeer Ahmad">Ozeer Ahmad</span></span></a><span class="dim">Senior product designer</span></div>
-  <div class="c2"><a href="index.html" data-go="Home"><span class="roll"><span data-t="Home">Home</span></span></a><a href="#grid"><span class="roll"><span data-t="Work [14]">Work <sup>[14]</sup></span></span></a></div>
+  <div class="c2"><a href="index.html" data-go="Home"><span class="roll"><span data-t="Home">Home</span></span></a><a href="#grid"><span class="roll"><span data-t="Work [04]">Work <sup>[04]</sup></span></span></a></div>
   <div class="c3"><a href="index.html#about"><span class="roll"><span data-t="About">About</span></span></a><a href="#contact"><span class="roll"><span data-t="Contact">Contact</span></span></a></div>
   <div class="c4"><span class="now"><span class="clock"></span>&nbsp;PKT</span><span class="dim">Pakistan 🇵🇰</span></div>
   <button class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu<span class="bars"></span></button>
@@ -37,15 +37,15 @@
 
 <main>
   <div class="wrap page-head">
-    <h1 class="giant" aria-label="Work, 10 projects"><span class="gl"><span>Work</span></span> <span class="gl"><span>—</span></span> <span class="gl"><span>10</span></span></h1>
+    <h1 class="giant" aria-label="Work, 4 projects"><span class="gl"><span>Work</span></span> <span class="gl"><span>—</span></span> <span class="gl"><span>04</span></span></h1>
   </div>
   <div class="wrap">
     <section class="block" id="grid" style="padding-top:8vh">
       <div class="sh g12 p-sky">
-        <span class="mono">Client work &amp; concepts <b id="count">(10)</b></span>
+        <span class="mono">Case studies <b id="count">(04)</b></span>
         <h2>Every over, bowled<span class="rd">.</span></h2>
         <div class="filters mono" role="tablist" aria-label="Filter projects">
-          <button class="on" data-f="all">All<sup>10</sup></button>
+          <button class="on" data-f="all">All<sup>4</sup></button>
           <button data-f="web">Web<sup>2</sup></button>
           <button data-f="mobile">Mobile<sup>2</sup></button>
           <button data-f="brand">Branding<sup>1</sup></button>
@@ -78,7 +78,7 @@
   </footer>
 </main>
 
-<script src="projects.js?v=9"></script>
+<script src="projects.js?v=10"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="common.js?v=6"></script>
 <script>
@@ -86,7 +86,7 @@
   const { $, $$ } = site;
   const grid = $('#workGrid');
   grid.innerHTML = WORK.map(site.card).join('');
-  $$('.filters button').forEach(b => { const f = b.dataset.f, n = f === 'all' ? WORK.length : WORK.filter(w => w.cat === f).length; const sup = b.querySelector('sup'); if (sup) sup.textContent = n; });
+  $$('.filters button').forEach(b => { const f = b.dataset.f, n = f === 'all' ? WORK.length : WORK.filter(w => w.cat === f).length; const sup = b.querySelector('sup'); if (sup) sup.textContent = n; b.hidden = n === 0; });
   $$('#workGrid .rv').forEach(site.observe); site.stories();
   $$('.filters button').forEach(b => b.addEventListener('click', () => {
     $$('.filters button').forEach(x => x.classList.toggle('on', x === b));
