@@ -16,7 +16,7 @@
   const css = `
   html.via-wipe:not(.wipe-ready)::before { content:""; position:fixed; inset:0; background:#0b0b0b; z-index:2147483646; }
   html.via-wipe .loader, html.via-wipe .curtain { display:none !important; }
-  .wipe { position:fixed; inset:0; z-index:2147483647; background:#0b0b0b; color:#f4f4f1; pointer-events:none; transform:translateY(101%); display:grid; grid-template-rows:auto 1fr auto; padding:1.25rem clamp(1.25rem,3vw,2.5rem); font-family:"Bricolage Grotesque","Inter Tight",system-ui,sans-serif; }
+  .wipe { position:fixed; inset:0; z-index:2147483647; background:#0b0b0b; color:#f4f4f1; pointer-events:none; transform:translateY(101%); display:grid; grid-template-rows:auto 1fr; align-items:end; padding:1.25rem clamp(1.25rem,3vw,2.5rem); font-family:"Bricolage Grotesque","Inter Tight",system-ui,sans-serif; }
   .wipe.cover { transform:none; }
   .wipe.in { transition:transform .62s cubic-bezier(.76,0,.24,1); transform:none; }
   .wipe.out { transition:transform .78s cubic-bezier(.76,0,.24,1); transform:translateY(-101%); }
@@ -88,7 +88,7 @@
   let wipe = null;
   const buildWipe = () => {
     wipe = D.createElement('div'); wipe.className = 'wipe'; wipe.setAttribute('aria-hidden', 'true');
-    wipe.innerHTML = `<div class="wipe-top"><span>${ar() ? 'عزير أحمد' : 'Ozeer Ahmad'}</span><span>${ar() ? 'الأوفر التالي' : 'Next over'}</span></div><div class="wipe-pitch"><i></i><i></i><b></b><span class="wipe-ball"></span></div><div class="wipe-t"><span></span></div>`;
+    wipe.innerHTML = `<div class="wipe-top"><span>${ar() ? 'عزير أحمد' : 'Ozeer Ahmad'}</span><span>${ar() ? 'الأوفر التالي' : 'Next over'}</span></div><div class="wipe-t"><span></span></div>`;
     D.body.appendChild(wipe);
   };
   const leave = (href, title) => {

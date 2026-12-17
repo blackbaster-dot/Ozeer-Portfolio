@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farabi, AI-powered healthcare app — Case study · Ozeer Ahmad</title>
 <meta name="description" content="How AI doctor matching, a simpler booking flow and Arabic-first design cut booking time from 15 minutes to 2 for a Saudi multi-specialty clinic.">
-<script src="fx.js?v=2"></script>
+<script src="fx.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -202,6 +202,15 @@
   .turn .seam { position:absolute; right:-6%; top:50%; width:32%; aspect-ratio:1; border-radius:50%; transform:translateY(-50%); background:radial-gradient(circle at 35% 30%, #d8383d, var(--red) 40%, #5a0609 80%); opacity:.85; }
   .turn .seam::after { content:""; position:absolute; inset:0; border-radius:50%; background:repeating-linear-gradient(90deg, transparent 0 46%, rgba(255,235,210,.55) 46% 46.6%, transparent 46.6% 53.4%, rgba(255,235,210,.55) 53.4% 54%, transparent 54% 100%); transform:rotate(-30deg); }
 
+  /* Sketches: personal bento */
+  .sk { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:230px; gap:1rem; }
+  .sk figure { position:relative; border-radius:18px; overflow:hidden; background:#ece9e4; }
+  .sk img { width:100%; height:100%; object-fit:cover; cursor:zoom-in; transition:scale 1.2s var(--ease); }
+  .sk figure:hover img { scale:1.04; }
+  .sk figcaption { position:absolute; left:.8rem; bottom:.8rem; background:rgba(255,255,255,.94); padding:.3rem .6rem; border-radius:99px; color:var(--fg); }
+  .sk .s1 { grid-column:1/3; }
+  .sk .s4 { grid-column:3; grid-row:1/3; }
+  .sk .s4 img { object-position:30% 50%; }
   /* Features with phones */
   .feats { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
   .feat { border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; background:#fff; }
@@ -312,6 +321,9 @@
     .facts div { border-bottom:1px solid var(--line); }
     .close p { grid-column:1/-1; }
     .how, .stats, .methods, .pains, .feats { grid-template-columns:1fr; }
+    .sk { grid-template-columns:1fr 1fr; grid-auto-rows:170px; }
+    .sk .s1 { grid-column:1/-1; }
+    .sk .s4 { grid-column:1/-1; grid-row:span 2; }
     .how > div + div { border-left:0; border-top:1px solid var(--line); }
         .gantt { overflow-x:auto; }
     .gantt .wk, .gantt .rows { min-width:680px; }
@@ -334,7 +346,7 @@
 </head>
 <body>
 
-<div class="curtain" id="curtain"><span class="t" id="curtainT">Farabi</span><span class="ball-dot"></span></div>
+<div class="curtain" id="curtain"><span class="t" id="curtainT">Farabi</span></div>
 <div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <nav class="pitch" id="pitch" aria-label="Chapters">
@@ -434,9 +446,25 @@
       <p class="foot">This line from research shaped the redesign: search stayed, but AI matching became the main way in.</p>
     </div>
 
+    <!-- 04 SKETCHES -->
+    <section class="ch" data-yard="Sketches">
+      <div class="ch-head rv"><span class="n mono"><b>04</b>·<span>Sketch &amp; wireframes</span></span><div class="tx"><h2>Pen and paper before pixels<span class="rd">.</span></h2><p>I sketched every key screen by hand and went through the layouts with the client. Paper kept the conversation on structure and flow, not colours, and no one got attached to a first idea.</p></div></div>
+      <div class="block sk">
+        <figure class="s1 rv"><img src="../assets/healthcare/sk-1.jpg" alt="Ozeer sketching wireframes on paper" loading="lazy" data-zoom><figcaption class="mono">That’s me, sketching the first layouts</figcaption></figure>
+        <figure class="s4 rv"><img src="../assets/healthcare/sk-4.jpg" alt="Wireframe sketches with research sticky notes" loading="lazy" data-zoom><figcaption class="mono">Research plan, pinned next to the sketches</figcaption></figure>
+        <figure class="s2 rv"><img src="../assets/healthcare/sk-2.jpg" alt="Close-up of wireframe sketches" loading="lazy" data-zoom><figcaption class="mono">Layout options side by side</figcaption></figure>
+        <figure class="s3 rv"><img src="../assets/healthcare/sk-3.jpg" alt="Ozeer working through the flow at the desk" loading="lazy" data-zoom><figcaption class="mono">Working through the flow</figcaption></figure>
+      </div>
+      <div class="how rv">
+        <div><span class="mono"><i></i>Why paper</span><p>It’s fast and cheap to throw away, so we could compare many ideas in one session.</p></div>
+        <div><span class="mono"><i></i>What I did</span><p>Sketched home, doctor list, profile and booking, then reviewed them with the client.</p></div>
+        <div><span class="mono"><i></i>Output</span><p>An agreed layout for every key screen, ready for wireframes in Figma.</p></div>
+      </div>
+    </section>
+
     <!-- 04 SOLUTION -->
     <section class="ch" data-yard="Solution">
-      <div class="ch-head rv"><span class="n mono"><b>04</b>·<span>Solution</span></span><div class="tx"><h2>Three features, each fixing a pain point<span class="rd">.</span></h2><p>Each feature had to point to a number from research before it made it into this version.</p></div></div>
+      <div class="ch-head rv"><span class="n mono"><b>05</b>·<span>Solution</span></span><div class="tx"><h2>Three features, each fixing a pain point<span class="rd">.</span></h2><p>Each feature had to point to a number from research before it made it into this version.</p></div></div>
       <div class="block feats">
         <div class="feat ai rv"><div class="shot"><img src="../assets/healthcare/s/s-ai-pick.jpg" alt="Shifa AI assistant asking about the problem" loading="lazy" data-zoom></div><div class="tx"><div class="no mono"><span>01</span><span class="r">Core</span></div><h4>AI doctor matching</h4><p>Shifa AI asks about the problem and how bad it is, then suggests the best-fit dentist.</p><p class="solves">Solves <b>72%</b>: couldn’t find the right dentist</p></div></div>
         <div class="feat rv"><div class="shot"><img src="../assets/healthcare/s/s-notify.jpg" alt="Notifications with reminders and offers" loading="lazy" data-zoom></div><div class="tx"><div class="no mono"><span>02</span><span>Retention</span></div><h4>Reminders and deal alerts</h4><p>Clear notifications for visits, offers and loyalty points, so appointments aren’t forgotten.</p><p class="solves">Solves <b>55%</b>: missed visits</p></div></div>
@@ -455,7 +483,7 @@
 
     <!-- 05 REDESIGN -->
     <section class="ch" data-yard="Redesign">
-      <div class="ch-head rv"><span class="n mono"><b>05</b>·<span>Redesign</span></span><div class="tx"><h2>Old app vs new, decision by decision<span class="rd">.</span></h2><p>The live app could book visits, but it had no personal touch, no AI help and no smart way to find a doctor.</p></div></div>
+      <div class="ch-head rv"><span class="n mono"><b>06</b>·<span>Redesign</span></span><div class="tx"><h2>Old app vs new, decision by decision<span class="rd">.</span></h2><p>The live app could book visits, but it had no personal touch, no AI help and no smart way to find a doctor.</p></div></div>
       <div class="block ba rv">
         <div class="ph old"><span class="mono m"><i></i>Before</span><img src="../assets/healthcare/s/b-home-old.jpg" alt="Old home screen" loading="lazy" data-zoom></div>
         <div class="why"><h4>Home screen</h4><ol>
@@ -480,7 +508,7 @@
 
     <!-- 06 SCREENS -->
     <section class="ch" data-yard="Screens">
-      <div class="ch-head rv"><span class="n mono"><b>06</b>·<span>Final UI</span></span><div class="tx"><h2>The full journey, in English and Arabic<span class="rd">.</span></h2><p>From sign in to payment, built from one set of components. Hover to pause, click a screen to enlarge.</p></div></div>
+      <div class="ch-head rv"><span class="n mono"><b>07</b>·<span>Final UI</span></span><div class="tx"><h2>The full journey, in English and Arabic<span class="rd">.</span></h2><p>From sign in to payment, built from one set of components. Hover to pause, click a screen to enlarge.</p></div></div>
       <div class="block reel rv"><div class="track" id="track"></div></div>
       <div class="rtl rv">
         <div class="ph new"><span class="mono"><i></i>Arabic</span><img src="../assets/healthcare/s/s-avatar.jpg" alt="Arabic AI assistant welcome screen" loading="lazy" data-zoom></div>
@@ -496,7 +524,7 @@
 
     <!-- 07 IMPACT -->
     <section class="ch" data-yard="Impact">
-      <div class="ch-head rv"><span class="n mono"><b>07</b>·<span>Impact</span></span><div class="tx"><h2>The numbers after launch<span class="rd">.</span></h2><p>AI matching helped <strong>62% more patients</strong> find the right dentist on the first try.</p></div></div>
+      <div class="ch-head rv"><span class="n mono"><b>08</b>·<span>Impact</span></span><div class="tx"><h2>The numbers after launch<span class="rd">.</span></h2><p>AI matching helped <strong>62% more patients</strong> find the right dentist on the first try.</p></div></div>
       <div class="block impact">
         <div class="im rv"><b data-count="87">87%</b><span class="lb">Faster booking</span><span class="fx mono"><s>15 min</s>→<strong>2 min</strong></span></div>
         <div class="im rv"><b data-count="64">64%</b><span class="lb">Fewer no-shows</span><span class="fx mono"><s>42%</s>→<strong>15%</strong></span></div>
