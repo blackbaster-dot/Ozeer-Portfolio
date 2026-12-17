@@ -205,8 +205,9 @@
       </div>
       <div class="meta2">
         <div class="r1"><span class="brand">${brand}<b>${w.name}</b></span><span class="mono">${w.year || t('Concept')}</span></div>
-        ${w.metric ? `<div class="res"><b>${w.metric[0]}</b><span>${w.metric[1]}</span></div>` : ''}
-        <div class="r2"><span class="mono">${href ? t('Read the story') : t('Case study soon')}</span><span class="go">${href ? t('→') : t('↗')}</span></div>
+        <h4 class="ttl">${t(w.title || w.name)}</h4>
+        <p class="dsc">${t(w.desc || w.label || '')}</p>
+        <div class="r2">${w.metric ? `<div class="res"><b>${w.metric[0]}</b><span>${w.metric[1]}</span></div>` : `<span class="mono">${href ? t('Read the story') : t('Case study soon')}</span>`}<span class="go">${href ? t('→') : t('↗')}</span></div>
       </div>
     </${tag}>`;
   };
