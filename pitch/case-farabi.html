@@ -358,7 +358,7 @@
 
 <header class="top mono">
   <a href="index.html" class="logo" data-go><i></i>Ozeer Ahmad</a>
-  <nav><a href="work.html" data-go>← All work</a><a href="case.html?p=vidro" class="hide-sm" data-go>Next →</a></nav>
+  <nav><a href="work.html" data-go>← All work</a><a href="case-farabi-hr.html" class="hide-sm" data-go>Next →</a></nav>
 </header>
 
 <main>
@@ -540,9 +540,9 @@
       <div class="close"><p id="closeP">In healthcare, clarity, trust and cultural context matter as much as features.</p></div>
     </section>
 
-    <a class="next" id="next" href="case.html?p=vidro" data-go>
-      <div class="row mono"><span>Next over</span><span>02 · Mobile</span></div>
-      <div class="big"><h3>Vidro Restaurant App</h3><div class="thumb"><img src="../assets/dribbble/vidro-restaurant.gif" alt="" loading="lazy"></div></div>
+    <a class="next" id="next" href="case-farabi-hr.html" data-go>
+      <div class="row mono"><span>Next over</span><span>02 · HR SaaS</span></div>
+      <div class="big"><h3>Farabi HR Dashboard</h3><div class="thumb"><img src="../assets/farabi-hr/cover.jpg" alt="" loading="lazy"></div></div>
     </a>
 
     <div class="foot2 mono">
@@ -585,7 +585,7 @@
     if (reduce || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     const href = a.getAttribute('href');
-    $('#curtainT').textContent = a.id === 'next' ? 'Vidro' : 'Ozeer Ahmad';
+    $('#curtainT').textContent = a.id === 'next' ? 'Farabi HR' : 'Ozeer Ahmad';
     curtain.classList.remove('out'); curtain.classList.add('in');
     requestAnimationFrame(() => requestAnimationFrame(() => curtain.classList.remove('in')));
     setTimeout(() => location.href = href, 900);

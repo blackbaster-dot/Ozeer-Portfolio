@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farabi HR, Cream dashboard — Case study · Ozeer Ahmad</title>
+<meta name="description" content="Designing Farabi HR: an internal HR dashboard for a Saudi clinic group, with a bilingual design system and Aafi, a small AI helper.">
+<script src="fx.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fff; --fg:#0a0a0a; --ink2:#454545; --mute:#8b8b8b; --line:#ececec; --soft:#f6f5f2; --pitch:#f4f2ed;
+    --red:#c4161c;
+    --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"Bricolage Grotesque","Inter Tight","Inter",system-ui,sans-serif;
+    --gut:clamp(1.25rem,4vw,3.5rem); --ease:cubic-bezier(.2,.8,.2,1); --ease-io:cubic-bezier(.76,0,.24,1);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html.lenis, html.lenis body { height:auto; }
+  .lenis.lenis-smooth { scroll-behavior:auto !important; }
+  body { background:var(--bg); color:var(--fg); font-family:var(--sans); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  img { display:block; max-width:100%; }
+  ::selection { background:var(--red); color:#fff; }
+  .mono { font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; }
+  .m { color:var(--mute); }
+  .r { color:var(--red); }
+
+  .grid-bg { position:fixed; inset:0; display:grid; grid-template-columns:repeat(12,1fr); padding:0 var(--gut); pointer-events:none; z-index:0; -webkit-mask-image:linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image:linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .grid-bg i { border-left:1px dashed rgba(0,0,0,.035); }
+  .grid-bg i:last-child { border-right:1px solid rgba(0,0,0,.035); }
+
+  .curtain { position:fixed; inset:0; z-index:200; background:var(--fg); color:#fff; display:flex; align-items:flex-end; justify-content:space-between; padding:1.5rem var(--gut); transition:transform 1s var(--ease-io); }
+  .curtain.out { transform:translateY(-100%); }
+  .curtain.in { transform:translateY(100%); transition:none; }
+  .curtain .t { font-size:clamp(2.5rem,8vw,7rem); font-weight:500; letter-spacing:-.05em; line-height:.9; }
+  .ball-dot { width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #e0464b, var(--red) 45%, #6d080c); }
+
+  header.top { position:fixed; inset:0 0 auto; z-index:90; display:flex; justify-content:space-between; align-items:center; padding:1.1rem var(--gut); mix-blend-mode:difference; color:#fff; }
+  header.top .logo { display:flex; align-items:center; gap:.55rem; }
+  header.top .logo i { width:9px; height:9px; border-radius:50%; background:#fff; }
+  header.top nav { display:flex; gap:1.5rem; }
+  header.top nav a:hover { opacity:.6; }
+
+  .cursor { position:fixed; top:0; left:0; z-index:150; pointer-events:none; width:10px; height:10px; border-radius:50%; background:var(--fg); transform:translate(-50%,-50%); transition:width .35s var(--ease), height .35s var(--ease), background .3s; display:grid; place-items:center; }
+  .cursor span { font-family:var(--mono); font-size:.65rem; letter-spacing:.08em; color:#fff; opacity:0; transition:opacity .2s; text-transform:uppercase; }
+  .cursor.view { width:86px; height:86px; background:var(--red); }
+  .cursor.view span { opacity:1; }
+  .cursor.hide { width:0; height:0; }
+  @media (hover:none) { .cursor { display:none; } }
+
+  /* Right rail */
+  .pitch { position:fixed; right:calc(var(--gut) * .45); top:20vh; bottom:20vh; width:26px; z-index:40; }
+  .pitch .strip { position:absolute; inset:0; background:var(--pitch); border-left:1px solid #e2ded4; border-right:1px solid #e2ded4; }
+  .pitch .mid { position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #c9c3b6; }
+  .pitch .trail { position:absolute; left:50%; top:0; width:2px; margin-left:-1px; background:var(--red); height:0; }
+  .pitch .dot { position:absolute; left:50%; top:0; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #e0464b, var(--red) 45%, #6d080c); box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .crease { position:absolute; left:-7px; right:-7px; height:1.5px; background:var(--fg); }
+  .crease.t { top:0; } .crease.b { bottom:0; }
+  .yard { position:absolute; right:38px; transform:translateY(-50%); display:flex; align-items:center; gap:.5rem; white-space:nowrap; color:var(--mute); transition:color .3s; background:rgba(255,255,255,.85); padding:.1rem .2rem; border-radius:3px; }
+  .yard::after { content:""; width:10px; height:1px; background:currentColor; transition:width .4s var(--ease); }
+  .yard:hover, .yard.on { color:var(--fg); }
+  .yard.on::after { width:20px; background:var(--red); }
+
+  main { position:relative; z-index:1; }
+  .wrap { padding:0 var(--gut); padding-right:calc(var(--gut) + 8rem); max-width:1500px; }
+  .g12 { display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem; }
+
+  :root { --cream:#f4f2ee; --ink:#14161c; }
+  /* Hero */
+  .hero { min-height:92svh; display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem; align-items:center; padding:6rem 0 2.5rem; }
+  .hero .l { grid-column:1/6; }
+  .kick { display:flex; gap:.6rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
+  .kick .pill { border:1px solid var(--fg); border-radius:99px; padding:.22rem .6rem; }
+  .kick .app { display:inline-flex; align-items:center; gap:.45rem; color:var(--mute); }
+  .kick .app img { width:20px; height:20px; border-radius:5px; }
+  .hero h1 { font-weight:500; font-size:clamp(2.1rem,3.4vw,3.6rem); line-height:1; letter-spacing:-.05em; }
+  .hero h1 .ln { display:block; overflow:hidden; padding-bottom:.08em; margin-bottom:-.08em; }
+  .hero h1 .ln > span { display:inline-block; transform:translateY(110%); transition:transform 1.3s var(--ease); }
+  .hero h1 .ln:nth-child(2) { font-size:.6em; letter-spacing:-.035em; margin-top:.35em; }
+  .hero h1 .ln:nth-child(2) > span { transition-delay:.07s; color:#9a9a9a; }
+  .ready .hero h1 .ln > span { transform:none; }
+  .hero .sub { margin-top:1.4rem; font-size:clamp(1rem,1.15vw,1.12rem); line-height:1.55; max-width:30rem; color:var(--ink2); }
+  .hero .r { grid-column:6/13; }
+  .stage { position:relative; overflow:hidden; border-radius:24px; aspect-ratio:1.18/1; isolation:isolate; background:var(--cream);
+    clip-path:inset(8% 8% 8% 8% round 24px); transition:clip-path 1.6s var(--ease); --py:0; }
+  .ready .stage { clip-path:inset(0 0 0 0 round 24px); }
+  .stage .rings { position:absolute; right:-30%; top:-40%; width:120%; aspect-ratio:1; border-radius:50%; background:repeating-radial-gradient(circle, rgba(20,22,28,.06) 0 1px, transparent 1px 58px); z-index:0; }
+  .stage .tag { position:absolute; left:1rem; top:1rem; z-index:5; background:#fff; padding:.3rem .65rem; border-radius:99px; border:1px solid #e3e0da; }
+  .win { position:absolute; z-index:2; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px rgba(20,22,28,.08), 0 40px 60px -30px rgba(20,22,28,.35); }
+  .win .bar3 { height:22px; display:flex; gap:5px; align-items:center; padding:0 9px; background:#fbfaf8; border-bottom:1px solid #eeebe6; }
+  .win .bar3 i { width:7px; height:7px; border-radius:50%; background:#e3e0da; }
+  .stage .w-main { left:12%; top:15%; width:100%; translate:0 30%; opacity:0; transition:translate 1.5s .15s var(--ease), opacity 1s .15s; transform:translateY(calc(var(--py) * .5px)); }
+  .stage .float { position:absolute; z-index:3; border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px rgba(20,22,28,.08), 0 26px 40px -22px rgba(20,22,28,.45); opacity:0; translate:0 24px; transition:opacity .9s, translate 1.2s var(--ease); transform:translateY(calc(var(--py) * 1px)); }
+  .stage .f1 { left:5%; bottom:6%; width:58%; transition-delay:.9s; }
+  .stage .f2 { right:5%; bottom:12%; width:24%; transition-delay:1.05s; }
+  .ready .stage .w-main, .ready .stage .float { translate:0 0; opacity:1; }
+  .stage .chip { position:absolute; z-index:4; right:6%; top:9%; background:var(--ink); color:#fff; border-radius:99px; padding:.45rem .8rem; font-size:.82rem; display:flex; gap:.5rem; align-items:center; opacity:0; transition:opacity .8s 1.3s; }
+  .stage .chip i { width:7px; height:7px; border-radius:50%; background:#ff5a5f; }
+  .ready .stage .chip { opacity:1; }
+
+  .facts { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--fg); }
+  .facts div { padding:.9rem 1rem 1rem 0; }
+  .facts div + div { padding-left:1rem; border-left:1px solid var(--line); }
+  .facts .mono { color:var(--mute); display:block; margin-bottom:.35rem; }
+  .facts b { font-weight:500; font-size:.95rem; letter-spacing:-.01em; }
+  .outcome { margin-top:2.5rem; background:var(--fg); color:#fff; border-radius:20px; padding:1.5rem 1.75rem; display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+  .outcome .k b { display:block; font-weight:500; font-size:clamp(1.8rem,2.6vw,2.5rem); letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums; }
+  .outcome .k span { display:block; margin-top:.45rem; color:#a8a8a8; font-size:.85rem; line-height:1.35; }
+  /* Chapters: faded divider, number pill on the line, centered header */
+  .ch { padding-top:clamp(5rem,11vh,7rem); }
+  .ch-head { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:3.4rem; }
+  .ch-head::before { content:""; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, #e3e1dc 15%, #e3e1dc 85%, transparent); }
+  .ch-head .n { position:absolute; top:0; left:50%; transform:translate(-50%,-50%); display:inline-flex; gap:.5rem; align-items:center; background:#fff; border:1px solid #e3e1dc; border-radius:99px; padding:.38rem .85rem; color:var(--mute); box-shadow:0 2px 6px -2px rgba(0,0,0,.06); white-space:nowrap; }
+  .ch-head .n b { font-weight:500; color:var(--red); }
+  .ch-head .tx { max-width:42rem; }
+  .ch-head h2 { font-weight:500; font-size:clamp(1.6rem,2.5vw,2.4rem); letter-spacing:-.04em; line-height:1.1; }
+  .ch-head h2 .rd { color:var(--red); }
+  .ch-head p { margin:.85rem auto 0; font-size:1rem; line-height:1.6; color:var(--ink2); max-width:36rem; }
+  .ch-head p strong { font-weight:500; color:var(--fg); }
+  .block { margin-top:2.5rem; }
+
+  /* Process note */
+  .how { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:1.25rem; }
+  .how > div { padding:.9rem 1.1rem 1rem; }
+  .how > div + div { border-left:1px solid var(--line); }
+  .how > div:last-child { background:var(--soft); }
+  .how .mono { display:flex; align-items:center; gap:.4rem; color:var(--mute); margin-bottom:.45rem; }
+  .how .mono i { width:6px; height:6px; border-radius:50%; border:1px solid var(--fg); }
+  .how > div:last-child .mono i { background:var(--red); border-color:var(--red); }
+  .how p { font-size:.9rem; line-height:1.45; }
+
+  /* Roles */
+  .roles { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .role { border:1px solid var(--line); border-radius:18px; padding:1.15rem 1.2rem 1.25rem; background:#fff; display:flex; flex-direction:column; gap:.35rem; }
+  .role .av { width:38px; height:38px; border-radius:50%; background:var(--cream); display:grid; place-items:center; font-family:var(--mono); font-size:.7rem; margin-bottom:.7rem; border:1px solid #e3e0da; }
+  .role b { font-weight:500; font-size:1.02rem; letter-spacing:-.015em; }
+  .role p { color:var(--ink2); font-size:.9rem; line-height:1.45; }
+  .role ul { list-style:none; margin-top:.6rem; display:flex; flex-wrap:wrap; gap:.35rem; }
+  .role li { font-size:.76rem; background:var(--soft); border-radius:99px; padding:.22rem .55rem; color:var(--ink2); }
+
+  /* Principles + tokens */
+  .prin { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .pr { border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.2rem 1.2rem; background:#fff; }
+  .pr .mono { color:var(--red); }
+  .pr h4 { margin-top:1.1rem; font-family:"Newsreader",Georgia,serif; font-weight:400; font-size:1.3rem; letter-spacing:-.01em; line-height:1.15; }
+  .pr p { margin-top:.4rem; color:var(--ink2); font-size:.88rem; line-height:1.45; }
+  .tokens { display:grid; grid-template-columns:1.3fr 1fr; gap:1rem; }
+  .sw { border:1px solid var(--line); border-radius:18px; padding:1.1rem 1.2rem; background:#fff; }
+  .sw h5, .ty h5 { font-family:var(--mono); font-weight:400; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin-bottom:.9rem; display:flex; justify-content:space-between; }
+  .sw .row { display:grid; grid-template-columns:repeat(6,1fr); gap:.5rem; }
+  .sw .c { display:flex; flex-direction:column; gap:.4rem; }
+  .sw .c i { aspect-ratio:1/1.1; border-radius:12px; border:1px solid rgba(20,22,28,.08); }
+  .sw .c b { font-weight:500; font-size:.8rem; }
+  .sw .c span { font-family:var(--mono); font-size:.62rem; color:var(--mute); }
+  .sw .bar90 { margin-top:1rem; display:flex; height:10px; border-radius:99px; overflow:hidden; }
+  .sw .bar90 i:first-child { flex:9; background:linear-gradient(90deg,#f4f2ee,#e3e0da); } .sw .bar90 i:last-child { flex:1; background:linear-gradient(90deg,#2f6fd6,#e8913a,#c4161c); }
+  .sw .cap { margin-top:.5rem; font-size:.8rem; color:var(--mute); }
+  .ty { border:1px solid var(--line); border-radius:18px; padding:1.1rem 1.2rem; background:var(--cream); display:grid; gap:.9rem; align-content:start; }
+  .ty .f { display:grid; grid-template-columns:3.2rem 1fr; gap:.9rem; align-items:center; border-top:1px solid #e8e5df; padding-top:.8rem; }
+  .ty .f:first-of-type { border-top:0; padding-top:0; }
+  .ty .f .aa { font-size:2.2rem; line-height:1; }
+  .ty .f b { font-weight:500; font-size:.92rem; display:block; }
+  .ty .f span { font-size:.8rem; color:var(--ink2); }
+
+  /* Frame */
+  .frame { border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px var(--line), 0 30px 60px -40px rgba(20,22,28,.4); }
+  .frame .bar3 { height:30px; display:flex; gap:6px; align-items:center; padding:0 12px; background:#fbfaf8; border-bottom:1px solid #eeebe6; }
+  .frame .bar3 i { width:9px; height:9px; border-radius:50%; background:#e3e0da; }
+  .frame .bar3 span { margin-left:auto; margin-right:auto; font-family:var(--mono); font-size:.62rem; color:var(--mute); background:#fff; border:1px solid #eeebe6; border-radius:6px; padding:.12rem 2.5rem; }
+  .frame img { width:100%; cursor:zoom-in; }
+  .stagebg { background:var(--cream); border-radius:24px; padding:clamp(1rem,3vw,2.5rem); }
+
+  /* Overview bento with notes */
+  .bento { display:grid; grid-template-columns:repeat(12,1fr); gap:1rem; }
+  .bx { border:1px solid var(--line); border-radius:20px; background:#fff; overflow:hidden; display:flex; flex-direction:column; }
+  .bx .pic { background:var(--cream); padding:1rem; display:flex; align-items:center; justify-content:center; flex:1; }
+  .bx .pic img { width:100%; border-radius:12px; box-shadow:0 0 0 1px rgba(20,22,28,.06), 0 18px 30px -24px rgba(20,22,28,.35); cursor:zoom-in; }
+  .bx .tx { padding:1rem 1.15rem 1.15rem; border-top:1px solid var(--line); }
+  .bx .tx .mono { color:var(--red); }
+  .bx h4 { margin-top:.4rem; font-weight:500; font-size:1.02rem; letter-spacing:-.02em; }
+  .bx p { margin-top:.3rem; color:var(--ink2); font-size:.88rem; line-height:1.45; }
+  .b-a { grid-column:1/8; } .b-b { grid-column:8/13; } .b-c { grid-column:1/13; } .b-c .pic img { max-width:1000px; }
+  .b-c { display:grid; grid-template-columns:1fr 18rem; } .b-c .tx { border-top:0; border-left:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; }
+
+  /* Page switcher */
+  .pages { display:grid; grid-template-columns:16rem 1fr; gap:1.5rem; align-items:start; }
+  .tabs { display:grid; gap:.4rem; position:sticky; top:6rem; }
+  .tabs button { text-align:left; border:1px solid var(--line); border-radius:14px; padding:.8rem .95rem; background:#fff; transition:background .3s, border-color .3s; }
+  .tabs button .mono { color:var(--mute); }
+  .tabs button b { display:block; font-weight:500; font-size:.98rem; letter-spacing:-.015em; margin-top:.2rem; }
+  .tabs button span.d { display:block; font-size:.82rem; color:var(--ink2); line-height:1.4; margin-top:.2rem; max-height:0; overflow:hidden; opacity:0; transition:max-height .5s var(--ease), opacity .4s; }
+  .tabs button.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .tabs button.on .mono { color:#ff5a5f; }
+  .tabs button.on span.d { color:#b8b8b8; max-height:6rem; opacity:1; }
+  .tabs button:not(.on):hover { background:var(--soft); }
+  #pageImg { transition:opacity .35s; }
+  #pageImg.fade { opacity:0; }
+
+  /* Aafi */
+  .aafi { background:var(--ink); color:#fff; border-radius:24px; padding:clamp(1.5rem,4vw,3rem); display:grid; grid-template-columns:1fr 1.15fr; gap:2rem; align-items:center; overflow:hidden; }
+  .aafi .mono { color:#888; display:flex; gap:.5rem; align-items:center; }
+  .aafi .mono i { width:7px; height:7px; border-radius:50%; background:#ff5a5f; }
+  .aafi h3 { margin-top:1rem; font-family:"Newsreader",Georgia,serif; font-weight:400; font-size:clamp(2rem,3.6vw,3.2rem); letter-spacing:-.02em; line-height:1; }
+  .aafi h3 span { color:#ffcf8a; }
+  .aafi .lead { margin-top:1rem; color:#b8b8b8; line-height:1.55; max-width:30rem; font-size:.98rem; }
+  .aafi .traits { margin-top:1.4rem; display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+  .aafi .traits div { border:1px solid #2a2c33; border-radius:14px; padding:.75rem .85rem; }
+  .aafi .traits b { display:block; font-weight:500; font-size:.95rem; }
+  .aafi .traits span { font-size:.82rem; color:#9a9a9a; line-height:1.4; }
+  .aafi .shots { position:relative; }
+  .aafi .shots img { border-radius:14px; cursor:zoom-in; }
+  .aafi .shots .a1 { width:100%; box-shadow:0 30px 60px -30px rgba(0,0,0,.8); }
+  .aafi .shots .a2 { position:absolute; width:42%; right:-8%; bottom:-22%; box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 30px 50px -20px rgba(0,0,0,.9); }
+  .moods { margin-top:1rem; display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+  /* Arabic */
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .duo figure figcaption { margin-top:.7rem; color:var(--mute); display:flex; gap:.45rem; align-items:center; }
+  .duo figure figcaption i { width:6px; height:6px; border-radius:50%; background:var(--red); }
+  .pts3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.25rem; }
+  .pts3 div { border-left:2px solid var(--red); padding:.1rem 0 .1rem .9rem; }
+  .pts3 b { display:block; font-weight:500; font-size:.98rem; }
+  .pts3 p { color:var(--ink2); font-size:.9rem; line-height:1.45; margin-top:.2rem; }
+
+  /* System */
+  .sys { display:grid; grid-template-columns:1.4fr 1fr; gap:1rem; }
+  .sys .side { display:grid; gap:1rem; }
+  .take { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .tk { border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.15rem 1.2rem; }
+  .tk .mono { color:var(--mute); }
+  .tk h4 { margin-top:1.4rem; font-weight:500; font-size:1rem; letter-spacing:-.02em; line-height:1.2; }
+  .tk p { margin-top:.35rem; color:var(--ink2); font-size:.86rem; line-height:1.42; }
+  .close { margin-top:3rem; display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem; }
+  .close p { grid-column:4/12; font-weight:500; font-size:clamp(1.35rem,2.2vw,2rem); letter-spacing:-.035em; line-height:1.18; }
+  .close p .w { opacity:.15; transition:opacity .5s; }
+  .close p .w.on { opacity:1; }
+  .lb { position:fixed; inset:0; z-index:180; background:rgba(10,10,10,.92); display:grid; place-items:center; padding:4vh 4vw; opacity:0; pointer-events:none; transition:opacity .4s; cursor:zoom-out; }
+  .lb.on { opacity:1; pointer-events:auto; }
+  .lb img { max-width:100%; max-height:90vh; border-radius:24px; transform:scale(.94); transition:transform .5s var(--ease); }
+  .lb.on img { transform:none; }
+
+  .next { display:block; margin-top:16vh; border-top:1px solid var(--fg); padding:1.1rem 0 0; }
+  .next .row { display:flex; justify-content:space-between; color:var(--mute); }
+  .next .big { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:2.25rem 0 3rem; }
+  .next h3 { font-weight:500; font-size:clamp(2.4rem,6vw,5.5rem); letter-spacing:-.06em; line-height:.9; transition:color .4s; }
+  .next .thumb { flex:0 0 auto; width:min(22vw,280px); aspect-ratio:4/3; overflow:hidden; border-radius:12px; background:#f2f2f2; }
+  .next .thumb img { width:100%; height:100%; object-fit:cover; filter:grayscale(1); scale:1.08; transition:filter .7s, scale 1.2s var(--ease); }
+  .next:hover h3 { color:var(--red); }
+  .next:hover .thumb img { filter:none; scale:1; }
+  .foot2 { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line); padding:1rem 0 2rem; }
+  .foot2 a:hover { color:var(--red); }
+
+  .rv { opacity:0; transform:translateY(30px); transition:opacity 1s, transform 1s var(--ease); }
+  .rv.in { opacity:1; transform:none; }
+
+  @media (max-width:1100px) {
+    .pages { grid-template-columns:1fr; }
+    .tabs { position:static; grid-template-columns:repeat(3,1fr); }
+    .tabs button span.d { display:none; }
+    .aafi { grid-template-columns:1fr; }
+    .b-c { grid-template-columns:1fr; } .b-c .tx { border-left:0; border-top:1px solid var(--line); }
+    .sys { grid-template-columns:1fr; }
+  }
+  @media (max-width:900px) {
+    .pitch { display:none; }
+    .wrap { padding-right:var(--gut); }
+    header.top nav .hide-sm { display:none; }
+    .hero { grid-template-columns:1fr; min-height:auto; padding-top:5.5rem; }
+    .hero .l, .hero .r { grid-column:1; }
+    .facts, .outcome { grid-template-columns:1fr 1fr; }
+    .facts div + div { border-left:0; padding-left:0; }
+    .facts div { border-bottom:1px solid var(--line); }
+    .close p { grid-column:1/-1; }
+    .how, .roles, .prin, .tokens, .duo, .pts3, .take { grid-template-columns:1fr; }
+    .how > div + div { border-left:0; border-top:1px solid var(--line); }
+    .b-a, .b-b { grid-column:1/-1; }
+    .tabs { grid-template-columns:1fr 1fr; }
+    .sw .row { grid-template-columns:repeat(3,1fr); }
+    .next .thumb { display:none; }
+  }
+  @media (max-width:600px) { .stage .chip { top:auto; bottom:6%; right:5%; } .stage .f1 { width:62%; bottom:18%; } .aafi .traits { grid-template-columns:1fr; } .frame .bar3 span { display:none; } }
+  @media (prefers-reduced-motion:reduce) {
+    .hero h1 .ln > span, .rv, .stage, .stage .w-main, .stage .float, .stage .chip { transform:none !important; opacity:1 !important; transition:none !important; clip-path:none !important; translate:none !important; }
+    .close p .w { opacity:1; }
+    .curtain { display:none; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="curtain" id="curtain"><span class="t" id="curtainT">Farabi HR</span></div>
+<div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<nav class="pitch" id="pitch" aria-label="Chapters">
+  <div class="strip"></div><div class="mid"></div><div class="trail" id="trail"></div><div class="dot" id="dot"></div>
+  <div class="crease t"></div><div class="crease b"></div>
+</nav>
+
+<div class="cursor" id="cursor"><span>Next</span></div>
+
+<header class="top mono">
+  <a href="index.html" class="logo" data-go><i></i>Ozeer Ahmad</a>
+  <nav><a href="work.html" data-go>← All work</a><a href="case.html?p=vidro" class="hide-sm" data-go>Next →</a></nav>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero" data-yard="Intro">
+      <div class="l">
+        <div class="kick mono"><span class="pill">Case study</span><span class="app"><img src="../assets/farabi-hr/logo.svg" alt="">Farabi · HR · SaaS dashboard</span></div>
+        <h1><span class="ln"><span>Farabi HR Dashboard</span></span><span class="ln"><span>People, requests and payroll in one calm place<span style="color:var(--red)">.</span></span></span></h1>
+        <p class="sub">Farabi HR is the internal HR system for Alfarabi Medical Group, a Saudi clinic group. I designed its Cream dashboard: the pages HR teams use every day, a bilingual design system, and Aafi, a small AI helper that lives in the corner.</p>
+      </div>
+      <div class="r"><div class="stage" id="stage">
+        <span class="tag mono">Cream · design system v1.1</span>
+        <span class="rings" aria-hidden="true"></span>
+        <div class="win w-main"><div class="bar3"><i></i><i></i><i></i></div><img src="../assets/farabi-hr/dash.webp" alt="Farabi HR overview dashboard"></div>
+        <div class="float f1"><img src="../assets/farabi-hr/card-3.webp" alt=""></div>
+        <span class="chip"><i></i>18 requests waiting</span>
+      </div></div>
+    </section>
+
+    <div class="facts rv">
+      <div><span class="mono">Role</span><b>Product Designer, UX/UI</b></div>
+      <div><span class="mono">Product</span><b>Internal HR dashboard · Web</b></div>
+      <div><span class="mono">Market</span><b>Saudi Arabia · AR + EN</b></div>
+      <div><span class="mono">Scope</span><b>UX, UI, design system, AI helper</b></div>
+    </div>
+
+    <div class="outcome rv">
+      <div class="k"><b>6</b><span>Core pages, from sign in to settings</span></div>
+      <div class="k"><b data-count="25">25</b><span>Components, each documented</span></div>
+      <div class="k"><b>2</b><span>Languages, with a full RTL layout</span></div>
+      <div class="k"><b data-count="10">10</b><span>Moods for Aafi, the AI helper</span></div>
+    </div>
+
+    <!-- 01 CHALLENGE -->
+    <section class="ch" data-yard="Challenge">
+      <div class="ch-head rv"><span class="n mono"><b>01</b>·<span>Challenge</span></span><div class="tx"><h2>HR for a clinic group, not an office<span class="rd">.</span></h2><p>Staff work in shifts across several branches. Leave, sick days, shift swaps, attendance fixes and payroll all need someone to approve them, often the same day. The dashboard had to show <strong>what needs a decision right now</strong> without burying people in data.</p></div></div>
+      <div class="block roles">
+        <div class="role rv"><span class="av">HR</span><b>HR manager</b><p>Sees the whole group: headcount, attendance, Saudization and payroll.</p><ul><li>Overview</li><li>Payroll</li><li>Circulars</li></ul></div>
+        <div class="role rv"><span class="av">TL</span><b>Team lead</b><p>Approves their team’s leave and shift swaps before they go overdue.</p><ul><li>Approvals queue</li><li>Who’s away</li></ul></div>
+        <div class="role rv"><span class="av">DH</span><b>Department head</b><p>Signs off bigger requests and tracks facility issues in their branch.</p><ul><li>Requests</li><li>Maintenance</li></ul></div>
+      </div>
+      <div class="how rv">
+        <div><span class="mono"><i></i>The problem</span><p>Requests, attendance and payroll lived in separate places, so approvals slipped.</p></div>
+        <div><span class="mono"><i></i>The goal</span><p>One dashboard where every role sees their numbers and their next action first.</p></div>
+        <div><span class="mono"><i></i>The rule</span><p>Quiet chrome, rich data: colour only where it carries meaning.</p></div>
+      </div>
+    </section>
+
+    <!-- 02 PRINCIPLES -->
+    <section class="ch" data-yard="Principles">
+      <div class="ch-head rv"><span class="n mono"><b>02</b>·<span>Principles</span></span><div class="tx"><h2>Cream: warm, quiet, easy to read all day<span class="rd">.</span></h2><p>HR teams look at this screen for hours. I set six principles first, and every page and component had to follow them.</p></div></div>
+      <div class="block prin">
+        <div class="pr rv"><span class="mono">01</span><h4>Quiet chrome, rich content</h4><p>Sidebar, tabs and buttons stay neutral. Colour is saved for data: departments, status and charts.</p></div>
+        <div class="pr rv"><span class="mono">02</span><h4>Serif for meaning</h4><p>Titles and big numbers use Newsreader. Everything you act on uses Bricolage Grotesque.</p></div>
+        <div class="pr rv"><span class="mono">03</span><h4>Lines, not boxes</h4><p>Rows are split by warm hairlines and highlight on hover. Cards never lift.</p></div>
+        <div class="pr rv"><span class="mono">04</span><h4>People are drawn</h4><p>Avatars are illustrated portraits, and empty values become an Add chip instead of a dead dash.</p></div>
+        <div class="pr rv"><span class="mono">05</span><h4>Motion with a point</h4><p>A jelly tab indicator, sliding side sheets and scroll reveals. All of it turns off under reduced motion.</p></div>
+        <div class="pr rv"><span class="mono">06</span><h4>Full viewport, always</h4><p>A fixed 248 px sidebar and a fluid main area, so every page fills the screen.</p></div>
+      </div>
+      <div class="block tokens">
+        <div class="sw rv"><h5><span>Colour</span><span>~90% neutral</span></h5>
+          <div class="row">
+            <div class="c"><i style="background:#F4F2EE"></i><b>Canvas</b><span>#F4F2EE</span></div>
+            <div class="c"><i style="background:#FFFFFF"></i><b>Card</b><span>#FFFFFF</span></div>
+            <div class="c"><i style="background:#F3F2EF"></i><b>Fill</b><span>#F3F2EF</span></div>
+            <div class="c"><i style="background:#E8E5DF"></i><b>Line</b><span>#E8E5DF</span></div>
+            <div class="c"><i style="background:#6B7280"></i><b>Muted</b><span>#6B7280</span></div>
+            <div class="c"><i style="background:#14161C"></i><b>Ink</b><span>#14161C</span></div>
+          </div>
+          <div class="bar90"><i></i><i></i></div><p class="cap">Neutrals carry the layout. Colour shows up only in charts and status.</p>
+        </div>
+        <div class="ty rv"><h5><span>Type</span><span>3 typefaces</span></h5>
+          <div class="f"><span class="aa" style="font-family:'Newsreader',Georgia,serif">Aa</span><div><b>Newsreader</b><span>Page titles, card titles, big numbers</span></div></div>
+          <div class="f"><span class="aa" style="font-weight:500">Aa</span><div><b>Bricolage Grotesque</b><span>Everything you click, read or type</span></div></div>
+          <div class="f"><span class="aa" style="font-family:'Caveat',cursive">Aa</span><div><b>Caveat</b><span>Used in one place only: stat card captions</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 OVERVIEW -->
+    <section class="ch" data-yard="Overview">
+      <div class="ch-head rv"><span class="n mono"><b>03</b>·<span>Overview</span></span><div class="tx"><h2>The first screen answers “what needs me today?”<span class="rd">.</span></h2><p>Four numbers up top, then the things waiting on a decision. Every card links to the page where the work gets done. Click any image to enlarge it.</p></div></div>
+      <div class="block stagebg rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / dashboard</span></div><img src="../assets/farabi-hr/dash.webp" alt="Farabi HR overview: headcount, attendance, Saudization and pending approvals" loading="lazy" data-zoom></div></div>
+      <div class="block bento">
+        <div class="bx b-a rv"><div class="pic"><img src="../assets/farabi-hr/card-1.webp" alt="3D attendance chart with one pillar per day" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Attendance</span><h4>One pillar per day, filled like a glass tube</h4><p>The height is the share of staff who checked in, so a weak day stands out at a glance. Drag to rotate, hover for the day.</p></div></div>
+        <div class="bx b-b rv"><div class="pic"><img src="../assets/farabi-hr/card-2.webp" alt="Needs your action list" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Needs your action</span><h4>Requests as a to-do list</h4><p>Who asked, what for and how long ago, with Review one click away.</p></div></div>
+        <div class="bx b-c rv"><div class="pic"><img src="../assets/farabi-hr/card-3.webp" alt="Urgent approvals queue table" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Approvals queue</span><h4>Overdue first, never hidden</h4><p>Each row shows the approver and a due state, from “On track” to “Overdue 1 day”, so slow approvals are visible to everyone.</p></div></div>
+        <div class="bx b-c rv"><div class="pic"><img src="../assets/farabi-hr/card-0.webp" alt="Maintenance reports card" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Maintenance</span><h4>Clinic equipment belongs on the HR screen too</h4><p>A broken autoclave stops a clinic. Overdue reports are grouped by severity and branch, with the oldest one named.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 04 PAGES -->
+    <section class="ch" data-yard="Pages">
+      <div class="ch-head rv"><span class="n mono"><b>04</b>·<span>Key pages</span></span><div class="tx"><h2>Same system, every page<span class="rd">.</span></h2><p>Sign in, people, requests, settings and email all use the same components, so each new page felt familiar on day one.</p></div></div>
+      <div class="block pages rv">
+        <div class="tabs" id="tabs">
+          <button class="on" data-img="login.webp" data-url="farabi-hr / sign-in"><span class="mono">01</span><b>Sign in</b><span class="d">A live view of the group next to the form: who’s present today and the latest approval.</span></button>
+          <button data-img="users.webp" data-url="farabi-hr / users"><span class="mono">02</span><b>Users</b><span class="d">A workforce map shows departments as blocks, so the size of each team is easy to compare.</span></button>
+          <button data-img="requests.webp" data-url="farabi-hr / requests"><span class="mono">03</span><b>Requests</b><span class="d">“Who’s away, next three weeks” puts leave on a timeline before anyone approves more.</span></button>
+          <button data-img="settings.webp" data-url="farabi-hr / settings"><span class="mono">04</span><b>Settings</b><span class="d">Grouped by job to be done: payroll, requests, operations, organisation and notifications.</span></button>
+          <button data-img="emails.webp" data-url="farabi-hr / email-templates"><span class="mono">05</span><b>Email templates</b><span class="d">Circulars, approvals and payslip emails, in Arabic and English, built on the same system.</span></button>
+        </div>
+        <div class="frame"><div class="bar3"><i></i><i></i><i></i><span id="pageUrl">farabi-hr / sign-in</span></div><img id="pageImg" src="../assets/farabi-hr/login.webp" alt="Farabi HR page" data-zoom></div>
+      </div>
+    </section>
+
+    <!-- 05 AAFI -->
+    <section class="ch" data-yard="Aafi">
+      <div class="ch-head rv"><span class="n mono"><b>05</b>·<span>AI helper</span></span><div class="tx"><h2>Meet Aafi, the AI agent with manners<span class="rd">.</span></h2><p>An HR tool can feel cold. Aafi points people to what needs their action, helps them find people and requests, and cheers when work gets done.</p></div></div>
+      <div class="block aafi rv">
+        <div>
+          <span class="mono"><i></i>Original character · v.1 and v.2</span>
+          <h3>Aafi, <span>عافي</span></h3>
+          <p class="lead">The name comes from عافية, well-being and good health, which fits both HR and Farabi’s clinics. It borrows the dashboard’s own palette and talks rarely, so the work stays in front.</p>
+          <div class="traits">
+            <div><b>Soft</b><span>Rounded, with a gentle squash and stretch</span></div>
+            <div><b>Calm</b><span>Moves little and never blocks a button</span></div>
+            <div><b>Discreet</b><span>Covers its eyes on password fields</span></div>
+            <div><b>Brief</b><span>One short line at a time, in English or Arabic</span></div>
+          </div>
+        </div>
+        <div class="shots"><img class="a1" src="../assets/farabi-hr/aafi-intro.webp" alt="Aafi introducing itself on first sign-in" loading="lazy" data-zoom></div>
+      </div>
+      <div class="how rv">
+        <div><span class="mono"><i></i>First sign-in</span><p>Aafi introduces itself once, after the HR circulars, and never again unless asked.</p></div>
+        <div><span class="mono"><i></i>Wired to real events</span><p>It reacts to what actually happened on screen: a save that works, one that fails, a switch to Arabic.</p></div>
+        <div><span class="mono"><i></i>Two versions</span><p>v.1 is a smooth cream puff. v.2 has fur and warmer tones so it stands out on the pale pages.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 ARABIC -->
+    <section class="ch" data-yard="Arabic">
+      <div class="ch-head rv"><span class="n mono"><b>06</b>·<span>Arabic</span></span><div class="tx"><h2>Mirrored, not translated<span class="rd">.</span></h2><p>Every page switches to Arabic with one tap. The whole layout flips, from the sidebar to the charts.</p></div></div>
+      <div class="block duo">
+        <figure class="rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / en</span></div><img src="../assets/farabi-hr/dash.webp" alt="Dashboard in English" loading="lazy" data-zoom></div><figcaption class="mono"><i></i>English · LTR</figcaption></figure>
+        <figure class="rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / ar</span></div><img src="../assets/farabi-hr/dash-ar.webp" alt="Dashboard in Arabic, right to left" loading="lazy" data-zoom></div><figcaption class="mono"><i></i>العربية · RTL</figcaption></figure>
+      </div>
+      <div class="pts3 rv">
+        <div><b>Full RTL layout</b><p>Sidebar, tabs, tables and progress all mirror properly.</p></div>
+        <div><b>Charts read right to left</b><p>Time runs the way an Arabic reader expects.</p></div>
+        <div><b>Aafi speaks both</b><p>It follows the page’s language and direction.</p></div>
+      </div>
+    </section>
+
+    <!-- 07 SYSTEM -->
+    <section class="ch" data-yard="System">
+      <div class="ch-head rv"><span class="n mono"><b>07</b>·<span>Design system</span></span><div class="tx"><h2>Documented so others can build with it<span class="rd">.</span></h2><p>Cream v1.1 covers colour, type, spacing on a 4px grid, motion, 25 components, page patterns, accessibility, content and voice, and the design tokens.</p></div></div>
+      <div class="block sys">
+        <div class="rv"><div class="frame "><div class="bar3"><i></i><i></i><i></i><span>farabi-hr / design-system</span></div><img src="../assets/farabi-hr/ds.webp" alt="Cream design system overview" loading="lazy" data-zoom></div></div>
+        <div class="side">
+          <div class="bx rv"><div class="pic"><img src="../assets/farabi-hr/ds-kpi.webp" alt="KPI graphics documentation" loading="lazy" data-zoom></div><div class="tx"><span class="mono">KPI graphics</span><h4>Each number gets a graphic shaped by what it means</h4></div></div>
+          <div class="bx rv"><div class="pic"><img src="../assets/farabi-hr/ds-type.webp" alt="Typography documentation" loading="lazy" data-zoom></div><div class="tx"><span class="mono">Typography</span><h4>A type scale with clear jobs</h4></div></div>
+        </div>
+      </div>
+      <div class="block take">
+        <div class="tk rv"><span class="mono r">Learning 01</span><h4>Write the principles first</h4><p>Six short rules made hundreds of small decisions quick and consistent.</p></div>
+        <div class="tk rv"><span class="mono">Learning 02</span><h4>Show the next action, not all the data</h4><p>Approvals and overdue items earn the top of the page.</p></div>
+        <div class="tk rv"><span class="mono">Learning 03</span><h4>Personality needs limits</h4><p>Aafi works because it speaks rarely and gets out of the way.</p></div>
+      </div>
+      <div class="close"><p id="closeP">An internal tool deserves the same care as a product people choose.</p></div>
+    </section>
+
+    <a class="next" id="next" href="case.html?p=vidro" data-go>
+      <div class="row mono"><span>Next over</span><span>03 · Mobile</span></div>
+      <div class="big"><h3>Vidro Restaurant App</h3><div class="thumb"><img src="../assets/dribbble/vidro-restaurant.gif" alt="" loading="lazy"></div></div>
+    </a>
+
+    <div class="foot2 mono">
+      <span>© 2026 Ozeer Ahmad</span>
+      <span>🇵🇰 Pakistan</span>
+      <span><a href="https://www.linkedin.com/in/uzairahmad92" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.behance.net/blackbastedf4d" target="_blank" rel="noopener">Behance</a> · <a href="https://x.com/UzairAh46697779" target="_blank" rel="noopener">X</a></span>
+    </div>
+  </div>
+</main>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v,a,b) => Math.min(b, Math.max(a, v)), lerp = (a,b,t) => a + (b-a)*t;
+
+  /* Page switcher */
+  const pImg = $('#pageImg'), pUrl = $('#pageUrl');
+  $$('#tabs button').forEach(b => b.addEventListener('click', () => {
+    $$('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+    pImg.classList.add('fade');
+    const src = '../assets/farabi-hr/' + b.dataset.img, pre = new Image(); pre.src = src;
+    pre.onload = () => setTimeout(() => { pImg.src = src; pUrl.textContent = b.dataset.url; pImg.classList.remove('fade'); }, 180);
+  }));
+  $$('#tabs button').forEach(b => { const i = new Image(); i.loading = 'lazy'; i.src = '../assets/farabi-hr/' + b.dataset.img; });
+  const cp = $('#closeP');
+  cp.innerHTML = cp.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+  const words = $$('#closeP .w');
+
+  const lb = $('#lb');
+  $$('[data-zoom]').forEach(im => im.addEventListener('click', () => { $('#lbImg').src = im.src; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+
+  let lenis = null;
+  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .085 });
+
+  const curtain = $('#curtain');
+  requestAnimationFrame(() => setTimeout(() => { curtain.classList.add('out'); document.body.classList.add('ready'); }, reduce ? 0 : 350));
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => {
+    if (reduce || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    $('#curtainT').textContent = a.id === 'next' ? 'Vidro' : 'Ozeer Ahmad';
+    curtain.classList.remove('out'); curtain.classList.add('in');
+    requestAnimationFrame(() => requestAnimationFrame(() => curtain.classList.remove('in')));
+    setTimeout(() => location.href = href, 900);
+  }));
+  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.add('out'); });
+
+  const cur = $('#cursor'); let cx = -100, cy = -100, tx = -100, ty = -100;
+  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+  const nextEl = $('#next');
+  nextEl.addEventListener('mouseenter', () => cur.classList.add('view'));
+  nextEl.addEventListener('mouseleave', () => cur.classList.remove('view'));
+  $$('a:not(.next), button, [data-zoom]').forEach(el => { el.addEventListener('mouseenter', () => cur.classList.add('hide')); el.addEventListener('mouseleave', () => cur.classList.remove('hide')); });
+
+  const count = el => {
+    const to = +el.dataset.count, suf = el.textContent.replace(/[\d.]/g, '');
+    if (reduce) return; const t0 = performance.now();
+    const step = t => { const k = clamp((t - t0) / 1400, 0, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    el.querySelectorAll('[data-count]').forEach(count);
+      }), { threshold: .2 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  const pitch = $('#pitch'), trail = $('#trail'), dot = $('#dot');
+  const secs = $$('[data-yard]');
+  const yards = secs.map(s => { const y = document.createElement('button'); y.className = 'yard mono'; y.textContent = s.dataset.yard; y.addEventListener('click', () => lenis ? lenis.scrollTo(s, { duration: 1.6 }) : s.scrollIntoView({ behavior: 'smooth' })); pitch.appendChild(y); return y; });
+  /* Evenly spaced labels; the ball follows the reading position between them */
+  yards.forEach((y, k) => { y.style.top = (k / (yards.length - 1)) * 100 + '%'; });
+  let tops = [];
+  const measure = () => { tops = secs.map(s => s.getBoundingClientRect().top + scrollY); };
+  addEventListener('resize', measure); addEventListener('load', measure); measure();
+
+  const stage = $('#stage'); let q = 0;
+  function frame(t) {
+    if (lenis) lenis.raf(t);
+    cx = lerp(cx, tx, .2); cy = lerp(cy, ty, .2);
+    cur.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+    const y = scrollY + innerHeight * .4;
+    let k = 0; while (k < tops.length - 1 && tops[k + 1] <= y) k++;
+    const seg = k < tops.length - 1 ? clamp((y - tops[k]) / (tops[k + 1] - tops[k]), 0, 1) : 0;
+    const target = (k + seg) / (yards.length - 1);
+    q = lerp(q, target, .15);
+    trail.style.height = q * 100 + '%'; dot.style.top = q * 100 + '%';
+    yards.forEach((yd, i) => yd.classList.toggle('on', i === k));
+    const r = cp.getBoundingClientRect(), sp = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .3), 0, 1), lit = Math.round(sp * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit));
+    if (!reduce) { const c = stage.getBoundingClientRect(); if (c.bottom > 0 && c.top < innerHeight) stage.style.setProperty('--py', (c.top * -.18).toFixed(1)); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
