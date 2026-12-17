@@ -97,7 +97,6 @@
     <section class="block" id="work" data-yard="الأعمال">
       <div class="sh g12 p-sky"><span class="mono">01 — أعمال مختارة <b>(06)</b></span><h2>منتجات أُطلقت لفرق مموّلة، وأفكار رُسمت للمتعة<span class="rd">.</span></h2></div>
       <div class="work" id="workGrid"></div>
-      <div class="idx rv"><div class="idx-h mono"><span>رقم</span><span>المشروع</span><span>النوع</span><span>(10)</span></div><ol id="idx"></ol></div>
       <div class="work-more"><a class="pill mono" href="work.html" data-go="كل الأعمال">كل الأعمال <sup>[10]</sup> ←</a></div>
     </section>
 
@@ -202,9 +201,9 @@ window.I18N = { 'View':'عرض', 'Soon':'قريباً', 'Concept':'مفهوم', 
   'Brand · Fintech':'هوية · تقنية مالية', 'Concept · Brand':'مفهوم · هوية', 'Concept · Mobile':'مفهوم · جوال', 'Concept · Web app':'مفهوم · تطبيق ويب', 'Concept · Web':'مفهوم · ويب',
   'Mobile app · Fintech':'تطبيق جوال · تقنية مالية', 'Mobile app · Sports':'تطبيق جوال · رياضة', 'Website · B2B SaaS':'موقع · برمجيات أعمال', 'Website · Data & BI':'موقع · بيانات وذكاء أعمال' };
 </script>
-<script src="projects.js"></script>
+<script src="projects.js?v=3"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script src="cricket.js?v=3"></script>
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }</script>
 <script type="module" src="ball.js"></script>
@@ -295,24 +294,6 @@ window.I18N = { 'View':'عرض', 'Soon':'قريباً', 'Concept':'مفهوم', 
   $('#workGrid').innerHTML = WORK.slice(0, 6).map(site.card).join('');
   $$('#workGrid .rv').forEach(site.observe); site.stories();
 
-  /* Full scorecard: every project as a numbered row; a preview image follows the cursor */
-  (() => {
-    const ol = $('#idx'); if (!ol) return;
-    const tr = k => (window.I18N && window.I18N[k]) || k;
-    ol.innerHTML = WORK.map((w, i) => {
-      const href = w.slug ? `case.html?p=${w.slug}` : 'work.html';
-      return `<li><a href="${href}" data-go="${w.name}" data-img="${(w.shots && w.shots[0]) || w.img}">
-        <span class="mono n">${String(i + 1).padStart(3, '0')}</span><b>${w.name}</b><span class="mono k">${tr(w.label)}</span><span class="mono go">${tr('View')} <span class="ar">${document.dir === 'rtl' ? '←' : '→'}</span></span></a></li>`;
-    }).join('');
-    const pv = document.createElement('div'); pv.className = 'idx-pv'; pv.innerHTML = '<img alt="">'; document.body.append(pv);
-    const im = pv.firstChild; let on = false, x = 0, y = 0, px = 0, py = 0;
-    ol.querySelectorAll('a').forEach(a => {
-      a.addEventListener('mouseenter', () => { im.src = a.dataset.img; on = true; pv.classList.add('on'); ol.classList.add('hov'); a.parentElement.classList.add('cur'); });
-      a.addEventListener('mouseleave', () => { on = false; pv.classList.remove('on'); ol.classList.remove('hov'); a.parentElement.classList.remove('cur'); });
-    });
-    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
-    site.raf.push(() => { if (!on && !pv.classList.contains('on')) return; px += (x - px) * .18; py += (y - py) * .18; pv.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) rotate(${clamp((x - px) * .05, -6, 6)}deg)`; });
-  })();
 
   /* Preloader */
   const ld = $('#ld');

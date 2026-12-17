@@ -184,7 +184,7 @@
   const CROPS = [['50% 0%','50% 30%',1.05,1.18],['15% 25%','35% 45%',1.7,1.85],['85% 70%','65% 55%',1.9,1.7],['50% 100%','50% 70%',1.2,1.05]];
   const MOVES = [['0%','-3%',1.04,1],['-2%','2%',1.12,1.04],['2%','-2%',1.04,1.12],['0%','3%',1.08,1]];
   site.card = (w, i) => {
-    const href = w.slug ? `case.html?p=${w.slug}` : null;
+    const href = w.href || (w.slug ? `case.html?p=${w.slug}` : null);
     const tag = href ? 'a' : 'div';
     const attrs = href ? `href="${href}" data-go="${w.name}" data-cursor="${t('View')}"` : `data-cursor="${t('Soon')}" data-glass`;
     const pal = ['p-sky','p-peach','p-lilac','p-mint','p-butter','p-rose'][i % 6];
@@ -206,7 +206,7 @@
       <div class="meta2">
         <div class="r1"><span class="brand">${brand}<b>${w.name}</b></span><span class="mono">${w.year || t('Concept')}</span></div>
         ${w.metric ? `<div class="res"><b>${w.metric[0]}</b><span>${w.metric[1]}</span></div>` : ''}
-        <div class="r2"><span class="mono">${w.slug ? t('Read the story') : t('Case study soon')}</span><span class="go">${w.slug ? t('→') : t('↗')}</span></div>
+        <div class="r2"><span class="mono">${href ? t('Read the story') : t('Case study soon')}</span><span class="go">${href ? t('→') : t('↗')}</span></div>
       </div>
     </${tag}>`;
   };
