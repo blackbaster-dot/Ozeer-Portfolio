@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ar" href="index-ar.html">
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 </head>
 <body class="is-loading">
 
@@ -97,6 +97,7 @@
     <section class="block" id="work" data-yard="Work">
       <div class="sh g12 p-sky"><span class="mono">01 — Selected work <b>(06)</b></span><h2>Shipped for funded teams, sketched for fun<span class="rd">.</span></h2></div>
       <div class="work" id="workGrid"></div>
+      <div class="idx rv"><div class="idx-h mono"><span>No.</span><span>Project</span><span>Type</span><span>(10)</span></div><ol id="idx"></ol></div>
       <div class="work-more"><a class="pill mono" href="work.html" data-go="All work">All work <sup>[10]</sup> →</a></div>
     </section>
 
@@ -257,7 +258,7 @@
 
   /* Logos + tools */
   const LG = '../assets/logos/';
-  const logos = [['Farabiclinics','farabiclinics.png','p-rose'],['Ballogy','ballogy.png','p-peach'],['Seamless.AI','seamless.png','p-lilac'],['Lightdash','lightdash.png','p-butter'],['Zave.it','zaveit.png','p-mint'],['N3XT','n3xt.png','p-sky'],['Jamun','jamun.png','p-lilac'],['Vidro','vidro.png','p-peach'],['Empire Holding','','p-sky'],['Surkush','surkush.png','p-mint']];
+  const logos = [['Farabiclinics','farabiclinics.png','p-rose'],['Zave.it','zaveit.png','p-mint'],['Jamun','jamun.png','p-lilac'],['Vidro','vidro.png','p-peach'],['Empire Holding','empire-holding.png','p-sky'],['Surkush','surkush.png','p-mint']];
   const chip = ([n, img, p]) => `<span class="chip ${p}">${img ? `<img src="${LG}${img}" alt="">` : `<span class="ini">${n[0]}</span>`}${n}</span>`;
   const row = logos.map(chip).join('');
   $('#logoTrack').innerHTML = row + row;
@@ -288,6 +289,25 @@
   /* Work grid: 5 client projects + 1 concept */
   $('#workGrid').innerHTML = WORK.slice(0, 6).map(site.card).join('');
   $$('#workGrid .rv').forEach(site.observe); site.stories();
+
+  /* Full scorecard: every project as a numbered row; a preview image follows the cursor */
+  (() => {
+    const ol = $('#idx'); if (!ol) return;
+    const tr = k => (window.I18N && window.I18N[k]) || k;
+    ol.innerHTML = WORK.map((w, i) => {
+      const href = w.slug ? `case.html?p=${w.slug}` : 'work.html';
+      return `<li><a href="${href}" data-go="${w.name}" data-img="${(w.shots && w.shots[0]) || w.img}">
+        <span class="mono n">${String(i + 1).padStart(3, '0')}</span><b>${w.name}</b><span class="mono k">${tr(w.label)}</span><span class="mono go">${tr('View')} <span class="ar">${document.dir === 'rtl' ? '←' : '→'}</span></span></a></li>`;
+    }).join('');
+    const pv = document.createElement('div'); pv.className = 'idx-pv'; pv.innerHTML = '<img alt="">'; document.body.append(pv);
+    const im = pv.firstChild; let on = false, x = 0, y = 0, px = 0, py = 0;
+    ol.querySelectorAll('a').forEach(a => {
+      a.addEventListener('mouseenter', () => { im.src = a.dataset.img; on = true; pv.classList.add('on'); ol.classList.add('hov'); a.parentElement.classList.add('cur'); });
+      a.addEventListener('mouseleave', () => { on = false; pv.classList.remove('on'); ol.classList.remove('hov'); a.parentElement.classList.remove('cur'); });
+    });
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
+    site.raf.push(() => { if (!on && !pv.classList.contains('on')) return; px += (x - px) * .18; py += (y - py) * .18; pv.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) rotate(${clamp((x - px) * .05, -6, 6)}deg)`; });
+  })();
 
   /* Preloader */
   const ld = $('#ld');
