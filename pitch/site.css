@@ -1006,3 +1006,53 @@ footer .c2 a:has(.si) { display:inline-flex; align-items:center; gap:.55em; }
 .story .r2 .go { flex:none; }
 
 .story .r2 .lk { display:inline-block; vertical-align:-1px; margin-right:.4rem; }
+
+/* Services — interactive list (title slides for an arrow, preview glides to the row) */
+.svx { border-top:1px solid var(--line); padding:1.4rem 0 0; }
+.sx-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; }
+.sx-pill { background:var(--c, var(--butter)); border-radius:99px; padding:.3rem .75rem; }
+.sx-count { color:var(--mute); }
+.sx-body { display:grid; grid-template-columns:repeat(12,1fr); column-gap:1.25rem; position:relative; }
+.sx-list { grid-column:1/9; list-style:none; margin:0; padding:0; border-bottom:1px solid var(--line); }
+.sx-list li { border-top:1px solid var(--line); }
+.sx-row { display:grid; grid-template-columns:3.2rem 1fr minmax(0,13rem); align-items:center; column-gap:1rem; padding:1.15rem 0; color:var(--fg); transition:color .45s var(--ease); }
+.sx-n { color:var(--mute); transition:color .45s var(--ease); }
+.sx-t { position:relative; display:block; overflow:hidden; }
+.sx-t b { display:inline-block; font-weight:500; font-size:clamp(1.5rem,2.9vw,2.6rem); letter-spacing:-.045em; white-space:nowrap; line-height:1.05; transition:transform .6s var(--ease); }
+.sx-ar { position:absolute; left:0; top:50%; font-style:normal; color:var(--red); font-size:clamp(1.4rem,2.8vw,2.5rem); line-height:1; transform:translate(-110%,-50%); opacity:0; transition:transform .6s var(--ease), opacity .4s; }
+.sx-d { color:var(--mute); font-size:.92rem; line-height:1.4; text-align:right; transition:color .45s var(--ease); }
+.sx-th { display:none; }
+.sx-list:hover .sx-row { color:var(--soft); }
+.sx-list:hover .sx-row .sx-d { color:var(--soft); }
+.sx-list .sx-row.on, .sx-list:hover .sx-row.on { color:var(--fg); }
+.sx-row.on .sx-n { color:var(--red); }
+.sx-list:hover .sx-row.on .sx-d { color:var(--fg); }
+.sx-row.on .sx-ar { transform:translate(0,-50%); opacity:1; }
+.sx-row.on .sx-t b { transform:translateX(1.15em); }
+.sx-pv { grid-column:9/13; position:relative; }
+.sx-fr { position:absolute; left:0; right:0; top:0; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:var(--pitch); transform:translateY(var(--y,0px)); transition:transform .8s var(--ease); box-shadow:0 30px 60px -40px rgba(0,0,0,.35); }
+.sx-fr img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0; scale:1.06; transition:opacity .5s, scale 1s var(--ease); }
+.sx-fr img.on { opacity:1; scale:1; }
+.sx-cap { position:absolute; left:0; top:0; transform:translateY(calc(var(--y,0px) + var(--fh,0px) + .7rem)); transition:transform .8s var(--ease); color:var(--mute); white-space:nowrap; }
+.sx-cap i { font-style:normal; color:var(--red); }
+.sx-cap b { font-weight:400; color:var(--fg); }
+[dir="rtl"] .sx-ar { left:auto; right:0; transform:translate(110%,-50%); }
+[dir="rtl"] .sx-row.on .sx-ar { transform:translate(0,-50%); }
+[dir="rtl"] .sx-row.on .sx-t b { transform:translateX(-1.15em); }
+[dir="rtl"] .sx-d { text-align:left; }
+[dir="rtl"] .sx-cap { left:auto; right:0; }
+@media (max-width:900px), (hover:none) {
+  .sx-list { grid-column:1/-1; }
+  .sx-pv { display:none; }
+  .sx-row { grid-template-columns:2.4rem 1fr 4.5rem; grid-template-areas:"n t th" "n d th"; row-gap:.3rem; padding:1rem 0; }
+  .sx-n { grid-area:n; align-self:start; padding-top:.4rem; }
+  .sx-t { grid-area:t; } .sx-d { grid-area:d; text-align:left; font-size:.85rem; }
+  [dir="rtl"] .sx-d { text-align:right; }
+  .sx-th { display:block; grid-area:th; width:4.5rem; aspect-ratio:1; object-fit:cover; object-position:top; border-radius:10px; background:var(--pitch); }
+  .sx-t b { font-size:clamp(1.3rem,5.6vw,1.75rem); white-space:normal; }
+  .sx-t { overflow:visible; } .sx-row { grid-template-columns:2.4rem minmax(0,1fr) 4.5rem; }
+  .sx-list:hover .sx-row, .sx-list:hover .sx-row .sx-d { color:inherit; }
+  .sx-row.on .sx-t b { transform:none; } .sx-row.on .sx-ar { opacity:0; }
+}
+/* Cards: let one-line descriptions shrink instead of widening the card */
+#workGrid > *, #grid > *, .card.story, .story .meta2, .story .dsc { min-width:0; max-width:100%; }

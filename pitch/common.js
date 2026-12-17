@@ -288,3 +288,23 @@
     });
   });
 })();
+
+/* Services interactive list: highlight a row, glide the preview to it */
+(() => {
+  const list = document.querySelector('.sx-list'); if (!list) return;
+  const pv = document.querySelector('.sx-pv'), fr = pv.querySelector('.sx-fr'), imgs = [...fr.children], cap = pv.querySelector('.sx-cap b');
+  const rows = [...list.querySelectorAll('.sx-row')];
+  const fine = matchMedia('(hover:hover) and (min-width:901px)');
+  const pick = row => {
+    rows.forEach(r => r.classList.toggle('on', r === row));
+    const i = +row.dataset.i; imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    cap.textContent = row.dataset.cap;
+    const fh = fr.offsetHeight, max = Math.max(0, list.offsetHeight - fh - 32);
+    const y = Math.min(max, Math.max(0, row.offsetTop + row.offsetHeight / 2 - fh / 2));
+    pv.style.setProperty('--y', y + 'px'); pv.style.setProperty('--fh', fh + 'px');
+  };
+  rows.forEach(r => { r.addEventListener('mouseenter', () => fine.matches && pick(r)); r.addEventListener('focus', () => pick(r)); });
+  list.addEventListener('mouseleave', () => rows.forEach(r => r.classList.remove('on')));
+  const first = () => fine.matches && (pv.style.setProperty('--fh', fr.offsetHeight + 'px'));
+  addEventListener('resize', first); first();
+})();
