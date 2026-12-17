@@ -1030,8 +1030,8 @@ footer .c2 a:has(.si) { display:inline-flex; align-items:center; gap:.55em; }
 .sx-row.on .sx-ar { transform:translate(0,-50%); opacity:1; }
 .sx-row.on .sx-t b { transform:translateX(1.15em); }
 .sx-pv { grid-column:9/13; position:relative; }
-.sx-fr { position:absolute; left:0; right:0; top:0; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:var(--pitch); transform:translateY(var(--y,0px)); transition:transform .8s var(--ease); box-shadow:0 30px 60px -40px rgba(0,0,0,.35); }
-.sx-fr img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0; scale:1.06; transition:opacity .5s, scale 1s var(--ease); }
+.sx-fr { position:absolute; left:0; right:0; top:0; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:#e9e9ee; transform:translateY(var(--y,0px)); transition:transform .8s var(--ease); box-shadow:0 30px 60px -40px rgba(0,0,0,.35); }
+.sx-fr img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:0; scale:1.06; transition:opacity .5s, scale 1s var(--ease); }
 .sx-fr img.on { opacity:1; scale:1; }
 .sx-cap { position:absolute; left:0; top:0; transform:translateY(calc(var(--y,0px) + var(--fh,0px) + .7rem)); transition:transform .8s var(--ease); color:var(--mute); white-space:nowrap; }
 .sx-cap i { font-style:normal; color:var(--red); }
@@ -1048,7 +1048,7 @@ footer .c2 a:has(.si) { display:inline-flex; align-items:center; gap:.55em; }
   .sx-n { grid-area:n; align-self:start; padding-top:.4rem; }
   .sx-t { grid-area:t; } .sx-d { grid-area:d; text-align:left; font-size:.85rem; }
   [dir="rtl"] .sx-d { text-align:right; }
-  .sx-th { display:block; grid-area:th; width:4.5rem; aspect-ratio:1; object-fit:cover; object-position:top; border-radius:10px; background:var(--pitch); }
+  .sx-th { display:block; grid-area:th; width:4.5rem; aspect-ratio:1; object-fit:cover; object-position:center; border-radius:10px; background:#e9e9ee; }
   .sx-t b { font-size:clamp(1.3rem,5.6vw,1.75rem); white-space:normal; }
   .sx-t { overflow:visible; } .sx-row { grid-template-columns:2.4rem minmax(0,1fr) 4.5rem; }
   .sx-list:hover .sx-row, .sx-list:hover .sx-row .sx-d { color:inherit; }
