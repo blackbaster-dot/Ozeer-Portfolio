@@ -1056,3 +1056,24 @@ footer .c2 a:has(.si) { display:inline-flex; align-items:center; gap:.55em; }
 }
 /* Cards: let one-line descriptions shrink instead of widening the card */
 #workGrid > *, #grid > *, .card.story, .story .meta2, .story .dsc { min-width:0; max-width:100%; }
+
+/* Howzat! easter egg */
+.howz { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:1.5rem; background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); opacity:0; transition:opacity .45s var(--ease); cursor:pointer; }
+.howz.on { opacity:1; }
+.howz-in { display:flex; flex-direction:column; align-items:center; text-align:center; gap:.9rem; }
+.howz-k { display:inline-flex; align-items:center; gap:.5rem; background:var(--fg); color:#fff; border-radius:99px; padding:.4rem .85rem; transform:translateY(10px); opacity:0; transition:transform .6s var(--ease) .15s, opacity .4s .15s; }
+.howz-k i { width:7px; height:7px; border-radius:50%; background:var(--red); }
+.howz-t { font-weight:600; font-size:clamp(4.5rem,17vw,15rem); letter-spacing:-.07em; line-height:.85; color:var(--fg); transform:scale(1.35) rotate(-6deg); opacity:0; transition:transform .7s cubic-bezier(.2,1.4,.3,1), opacity .25s; }
+.howz-t span { color:var(--red); }
+.howz-s { color:var(--mute); font-size:clamp(.95rem,1.4vw,1.15rem); max-width:26rem; text-wrap:balance; opacity:0; transition:opacity .5s .35s; }
+.howz-c { color:var(--fg); border-bottom:1px solid currentColor; padding-bottom:.15rem; opacity:0; transition:opacity .5s .45s, color .3s; }
+.howz-c:hover { color:var(--red); }
+.howz.on .howz-k { transform:none; opacity:1; }
+.howz.on .howz-t { transform:rotate(-3deg); opacity:1; }
+.howz.on .howz-s, .howz.on .howz-c { opacity:1; }
+@media (prefers-reduced-motion:reduce) { .howz-t, .howz-k { transition:opacity .3s; transform:none; } }
+/* Card label never runs under the 01 / 04 counter */
+.story .cap .mono { max-width:calc(100% - 4.4rem); }
+[dir="rtl"] .story .count { right:auto; left:1rem; }
+[dir="rtl"] .story .count { direction:ltr; }
+.story .dsc, .story .ttl { unicode-bidi:plaintext; }

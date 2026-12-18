@@ -314,3 +314,54 @@
   const first = () => fine.matches && (pv.style.setProperty('--fh', fr.offsetHeight + 'px'));
   addEventListener('resize', first); first();
 })();
+
+/* Easter egg: "Howzat!" — type howzat anywhere, or click the hero ball three times */
+(() => {
+  const rtl = document.documentElement.dir === 'rtl';
+  const txt = rtl ? { k: 'آوت', s: 'أمسكت بها. وجدت مفاجأة مخفية', c: 'هل نتحدث؟' }
+                  : { k: 'Out', s: 'Caught by curiosity. You found a hidden easter egg', c: "Let's talk" };
+  let busy = false;
+  const appeal = () => {
+    if (busy) return; busy = true;
+    const o = document.createElement('div');
+    o.className = 'howz'; o.setAttribute('role', 'status');
+    o.innerHTML = `<div class="howz-in"><span class="mono howz-k"><i></i>${txt.k}</span><b class="howz-t">Howzat<span>!</span></b><span class="howz-s">${txt.s}</span><a class="mono howz-c" href="${document.getElementById('contact') ? '#contact' : './#contact'}">${txt.c} ${rtl ? '←' : '→'}</a></div>`;
+    document.body.appendChild(o);
+    requestAnimationFrame(() => o.classList.add('on'));
+    const close = () => { o.classList.remove('on'); setTimeout(() => { o.remove(); busy = false; }, 500); };
+    const t = setTimeout(close, 3600);
+    o.addEventListener('click', e => {
+      clearTimeout(t); close();
+      const a = e.target.closest('.howz-c'); if (!a) return;
+      const el = a.getAttribute('href').startsWith('#') && document.querySelector(a.getAttribute('href'));
+      if (el) { e.preventDefault(); (window.site && site.scrollTo) ? site.scrollTo(el) : el.scrollIntoView(); }
+    });
+  };
+  window.howzat = appeal;
+
+  // Typed: h-o-w-z-a-t, outside form fields
+  let buf = '';
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    buf = (buf + e.key.toLowerCase()).slice(-6);
+    if (buf === 'howzat') { buf = ''; appeal(); }
+  });
+
+  // Three quick clicks on the hero ball (it ignores the pointer, so hit-test its circle)
+  const ball = document.getElementById('ballCanvas'), wrap = document.getElementById('ball');
+  if (ball && wrap) {
+    let hits = [];
+    addEventListener('pointerdown', e => {
+      if (e.target.closest('a, button, input, textarea, select')) return;
+      const r = ball.getBoundingClientRect(); if (!r.width || +getComputedStyle(wrap).opacity < .2) return;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = Math.min(r.width, r.height) * .42;
+      if (Math.hypot(e.clientX - cx, e.clientY - cy) > rad) return;
+      const now = performance.now(); hits = hits.filter(t => now - t < 1400); hits.push(now);
+      if (hits.length >= 3) { hits = []; appeal(); }
+    });
+  }
+
+  // A hint for the curious who open the console
+  console.log('%cHowzat?', 'font:600 28px sans-serif;color:#c4161c', '\nType "howzat" anywhere on the site, or click the ball three times.');
+})();
