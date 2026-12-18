@@ -8,7 +8,7 @@ window.PROJECTS = [
     title: ['A loyalty app', 'guests actually', 'open'],
     sub: 'Turning a forgettable stamp card into tiers, rewards and deals that give regulars a reason to come back.',
     facts: ['Product Designer', 'Team size —', 'Duration —', 'Year —'],
-    img: '../assets/dribbble/vidro-restaurant.gif',
+    img: 'assets/dribbble/vidro-restaurant.gif',
     dribbble: 'https://dribbble.com/shots/23476608-Vidro-Restaurant-App',
     scenario: 'A regular finishes lunch, pays, and leaves. Nothing tells them they were one visit away from a free dessert.',
     tldr: {
@@ -36,7 +36,7 @@ window.PROJECTS = [
     title: ['One workspace', 'from keyword', 'to ranking'],
     sub: 'An AI writing tool that plans, drafts and scores SEO content in one place, with the writer still in control.',
     facts: ['Product Designer', 'Team size —', 'Duration —', 'Year —'],
-    img: '../assets/dribbble/ai-seo.webp',
+    img: 'assets/dribbble/ai-seo.webp',
     dribbble: 'https://dribbble.com/shots/27283295-AI-Generative-SEO-Web-App',
     scenario: 'A content writer has a keyword tool, a doc and an SEO checklist open in three tabs, and still misses the brief.',
     tldr: {
@@ -64,7 +64,7 @@ window.PROJECTS = [
     title: ['Search to seat,', 'with no', 'detours'],
     sub: 'Mapping a flight booking journey screen by screen, so the team agreed on every step before any visuals.',
     facts: ['Product Designer', 'Team size —', 'Duration —', 'Year —'],
-    img: '../assets/dribbble/wireflow-travel.webp',
+    img: 'assets/dribbble/wireflow-travel.webp',
     dribbble: 'https://dribbble.com/shots/24921821-Wireflow-Travel-Booking-App',
     scenario: 'A traveller enters the same dates for the third time, hits a dead end, and books on another app.',
     tldr: {
@@ -92,7 +92,7 @@ window.PROJECTS = [
     title: ['Making “fast”', 'something you', 'can see'],
     sub: 'A light-beam landing page for a platform that deploys AI apps to the cloud.',
     facts: ['Product Designer', 'Team size —', 'Duration —', 'Year —'],
-    img: '../assets/dribbble/cloud-deploy.webp',
+    img: 'assets/dribbble/cloud-deploy.webp',
     dribbble: 'https://dribbble.com/shots/26241568-AI-Powered-Cloud-Deployment-Platform-Light-Beam-Trend',
     scenario: 'A developer opens five deployment platforms in five tabs. They all say “fast”. They all look the same.',
     tldr: {
@@ -120,7 +120,7 @@ window.PROJECTS = [
     title: ['A mark built', 'from the code', 'it runs'],
     sub: 'Logo and identity for a cloud functions product, drawn on one strict geometric grid.',
     facts: ['Brand Designer', 'Team size —', 'Duration —', 'Year —'],
-    img: '../assets/dribbble/functions-brand.webp',
+    img: 'assets/dribbble/functions-brand.webp',
     dribbble: 'https://dribbble.com/shots/22054190-Functions-logo-branding',
     scenario: 'A logo looks great on a slide, then turns into a blur as a 16px browser tab.',
     tldr: {
@@ -147,22 +147,22 @@ window.PROJECTS = [
 /* Work grid (home + all-work page). Client work = screenshots only for now; case studies come later. */
 /* metric: ['40+', 'clients per accountant, up from 5'] → shows as the big result line on the card */
 window.WORK = [
-  { name: 'AI-Powered Healthcare App', title: 'Booking a doctor in 2 minutes, not 15', desc: 'AI doctor matching and Arabic-first design for patients.', logo: '../assets/healthcare/logo.png', shots: ['../assets/healthcare/cover-phone.jpg', '../assets/healthcare/board-1.jpg', '../assets/healthcare/board-2.jpg', '../assets/healthcare/board-3.jpg'], label: 'Case study · Healthcare AI', cat: 'mobile', img: '../assets/healthcare/cover-phone.jpg', year: '2025', href: 'case-farabi.html', metric: ['15 → 2 min', 'to book a doctor, with AI matching'] },
-  { name: 'Farabi HR Dashboard', title: 'A calm HR dashboard for a clinic group', desc: 'People, requests and payroll, plus an AI helper.', logo: '../assets/farabi-hr/logo.svg', shots: ['../assets/farabi-hr/cover.jpg', '../assets/farabi-hr/users.webp', '../assets/farabi-hr/requests.webp', '../assets/farabi-hr/aafi-intro.webp'], label: 'Case study · HR SaaS', cat: 'web', img: '../assets/farabi-hr/cover.jpg', year: '2026', lock: true, href: 'case-farabi-hr.html', metric: ['25', 'components in a bilingual design system'] },
-  { name: 'Tjwaal Travel App', title: 'One app for flights, hotels and packages', desc: 'Travel booking, shaped by research and A/B tests.', logo: '../assets/tjwaal/logo.png', shots: ['../assets/tjwaal/cover.jpg', '../assets/tjwaal/hifi-hotel.jpg', '../assets/tjwaal/sol-home.jpg', '../assets/tjwaal/ab-flight.jpg'], label: 'Case study · Travel', cat: 'mobile', img: '../assets/tjwaal/cover.jpg', year: '2024', href: 'case-tjwaal.html', metric: ['+30%', 'booking conversion on flight results'] },
-  { name: 'Farabi Omnichannel', title: 'One inbox for every patient message', desc: 'WhatsApp, Instagram and web chat for Farabi Clinics, in English and Arabic.', logo: '../assets/farabi-social/logo.png', shots: ['../assets/farabi-social/cover.jpg', '../assets/farabi-social/board-1.jpg', '../assets/farabi-social/board-2.jpg', '../assets/farabi-social/board-3.jpg'], label: 'Mobile app · Healthcare messaging', cat: 'mobile', img: '../assets/farabi-social/cover.jpg', year: '2026' }
+  { name: 'AI-Powered Healthcare App', title: 'Booking a doctor in 2 minutes, not 15', desc: 'AI doctor matching and Arabic-first design for patients.', logo: 'assets/healthcare/logo.png', shots: ['assets/healthcare/cover-phone.jpg', 'assets/healthcare/board-1.jpg', 'assets/healthcare/board-2.jpg', 'assets/healthcare/board-3.jpg'], label: 'Case study · Healthcare AI', cat: 'mobile', img: 'assets/healthcare/cover-phone.jpg', year: '2025', href: 'case-farabi.html', metric: ['15 → 2 min', 'to book a doctor, with AI matching'] },
+  { name: 'Farabi HR Dashboard', title: 'A calm HR dashboard for a clinic group', desc: 'People, requests and payroll, plus an AI helper.', logo: 'assets/farabi-hr/logo.svg', shots: ['assets/farabi-hr/cover.jpg', 'assets/farabi-hr/users.webp', 'assets/farabi-hr/requests.webp', 'assets/farabi-hr/aafi-intro.webp'], label: 'Case study · HR SaaS', cat: 'web', img: 'assets/farabi-hr/cover.jpg', year: '2026', lock: true, href: 'case-farabi-hr.html', metric: ['25', 'components in a bilingual design system'] },
+  { name: 'Tjwaal Travel App', title: 'One app for flights, hotels and packages', desc: 'Travel booking, shaped by research and A/B tests.', logo: 'assets/tjwaal/logo.png', shots: ['assets/tjwaal/cover.jpg', 'assets/tjwaal/hifi-hotel.jpg', 'assets/tjwaal/sol-home.jpg', 'assets/tjwaal/ab-flight.jpg'], label: 'Case study · Travel', cat: 'mobile', img: 'assets/tjwaal/cover.jpg', year: '2024', href: 'case-tjwaal.html', metric: ['+30%', 'booking conversion on flight results'] },
+  { name: 'Farabi Omnichannel', title: 'One inbox for every patient message', desc: 'WhatsApp, Instagram and web chat for Farabi Clinics, in English and Arabic.', logo: 'assets/farabi-social/logo.png', shots: ['assets/farabi-social/cover.jpg', 'assets/farabi-social/board-1.jpg', 'assets/farabi-social/board-2.jpg', 'assets/farabi-social/board-3.jpg'], label: 'Mobile app · Healthcare messaging', cat: 'mobile', img: 'assets/farabi-social/cover.jpg', year: '2026' }
 ];
 
 /* Hidden for now (Ballogy, Seamless.AI, client shots, concepts). Move an entry back into WORK to show it again. */
 window.WORK_HIDDEN = [
-  { name: 'Ballogy', title: 'A training app for basketball players', desc: 'Mobile app design for player training and progress.', logo: '../assets/logos/ballogy.png', shots: ['../assets/designme/ballogy.webp', '../assets/designme/ballogy-1.webp', '../assets/designme/ballogy-2.webp', '../assets/designme/ballogy-3.webp'], label: 'Mobile app · Sports', cat: 'mobile', img: '../assets/designme/ballogy.webp', year: '2025' },
-  { name: 'Seamless.AI', title: 'A website for a B2B sales platform', desc: 'Marketing site design for Seamless.AI.', logo: '../assets/logos/seamless.png', shots: ['../assets/designme/seamless.webp', '../assets/designme/seamless-1.webp', '../assets/designme/seamless-2.webp', '../assets/designme/seamless-3.webp'], label: 'Website · B2B SaaS', cat: 'web', img: '../assets/designme/seamless.webp', year: '2024' },
-  { name: 'N3XT', title: 'A brand for a fintech', desc: 'Brand identity design for N3XT.', logo: '../assets/logos/n3xt.png', shots: ['../assets/designme/n3xt.webp', '../assets/designme/n3xt-1.webp', '../assets/designme/n3xt-2.webp', '../assets/designme/n3xt-3.webp'], label: 'Brand · Fintech', cat: 'brand', img: '../assets/designme/n3xt.webp', year: '2024' },
-  { name: 'Zave.it', title: 'A fintech app for everyday money', desc: 'Mobile app design for Zave.it.', logo: '../assets/logos/zaveit.png', shots: ['../assets/designme/zaveit.webp', '../assets/designme/zaveit-1.webp', '../assets/designme/zaveit-2.webp', '../assets/designme/zaveit-3.webp'], label: 'Mobile app · Fintech', cat: 'mobile', img: '../assets/designme/zaveit.webp', year: '2023' },
-  { name: 'Lightdash', title: 'A website for an open-source BI tool', desc: 'Marketing site design for Lightdash.', logo: '../assets/logos/lightdash.png', shots: ['../assets/designme/lightdash.webp', '../assets/designme/lightdash-1.webp', '../assets/designme/lightdash-2.webp', '../assets/designme/lightdash-3.webp'], label: 'Website · Data & BI', cat: 'web', img: '../assets/designme/lightdash.webp', year: '2024' },
-  { name: 'Vidro Restaurant App', label: 'Concept · Mobile', cat: 'concept', img: '../assets/dribbble/vidro-restaurant.gif', year: '', slug: 'vidro' },
-  { name: 'AI Generative SEO', label: 'Concept · Web app', cat: 'concept', img: '../assets/dribbble/ai-seo.webp', year: '', slug: 'ai-seo' },
-  { name: 'Wireflow: Travel Booking', label: 'Concept · Mobile', cat: 'concept', img: '../assets/dribbble/wireflow-travel.webp', year: '', slug: 'travel' },
-  { name: 'AI Cloud Deployment', label: 'Concept · Web', cat: 'concept', img: '../assets/dribbble/cloud-deploy.webp', year: '', slug: 'cloud' },
-  { name: 'Functions', label: 'Concept · Brand', cat: 'concept', img: '../assets/dribbble/functions-brand.webp', year: '', slug: 'functions' }
+  { name: 'Ballogy', title: 'A training app for basketball players', desc: 'Mobile app design for player training and progress.', logo: 'assets/logos/ballogy.png', shots: ['assets/designme/ballogy.webp', 'assets/designme/ballogy-1.webp', 'assets/designme/ballogy-2.webp', 'assets/designme/ballogy-3.webp'], label: 'Mobile app · Sports', cat: 'mobile', img: 'assets/designme/ballogy.webp', year: '2025' },
+  { name: 'Seamless.AI', title: 'A website for a B2B sales platform', desc: 'Marketing site design for Seamless.AI.', logo: 'assets/logos/seamless.png', shots: ['assets/designme/seamless.webp', 'assets/designme/seamless-1.webp', 'assets/designme/seamless-2.webp', 'assets/designme/seamless-3.webp'], label: 'Website · B2B SaaS', cat: 'web', img: 'assets/designme/seamless.webp', year: '2024' },
+  { name: 'N3XT', title: 'A brand for a fintech', desc: 'Brand identity design for N3XT.', logo: 'assets/logos/n3xt.png', shots: ['assets/designme/n3xt.webp', 'assets/designme/n3xt-1.webp', 'assets/designme/n3xt-2.webp', 'assets/designme/n3xt-3.webp'], label: 'Brand · Fintech', cat: 'brand', img: 'assets/designme/n3xt.webp', year: '2024' },
+  { name: 'Zave.it', title: 'A fintech app for everyday money', desc: 'Mobile app design for Zave.it.', logo: 'assets/logos/zaveit.png', shots: ['assets/designme/zaveit.webp', 'assets/designme/zaveit-1.webp', 'assets/designme/zaveit-2.webp', 'assets/designme/zaveit-3.webp'], label: 'Mobile app · Fintech', cat: 'mobile', img: 'assets/designme/zaveit.webp', year: '2023' },
+  { name: 'Lightdash', title: 'A website for an open-source BI tool', desc: 'Marketing site design for Lightdash.', logo: 'assets/logos/lightdash.png', shots: ['assets/designme/lightdash.webp', 'assets/designme/lightdash-1.webp', 'assets/designme/lightdash-2.webp', 'assets/designme/lightdash-3.webp'], label: 'Website · Data & BI', cat: 'web', img: 'assets/designme/lightdash.webp', year: '2024' },
+  { name: 'Vidro Restaurant App', label: 'Concept · Mobile', cat: 'concept', img: 'assets/dribbble/vidro-restaurant.gif', year: '', slug: 'vidro' },
+  { name: 'AI Generative SEO', label: 'Concept · Web app', cat: 'concept', img: 'assets/dribbble/ai-seo.webp', year: '', slug: 'ai-seo' },
+  { name: 'Wireflow: Travel Booking', label: 'Concept · Mobile', cat: 'concept', img: 'assets/dribbble/wireflow-travel.webp', year: '', slug: 'travel' },
+  { name: 'AI Cloud Deployment', label: 'Concept · Web', cat: 'concept', img: 'assets/dribbble/cloud-deploy.webp', year: '', slug: 'cloud' },
+  { name: 'Functions', label: 'Concept · Brand', cat: 'concept', img: 'assets/dribbble/functions-brand.webp', year: '', slug: 'functions' }
 ];

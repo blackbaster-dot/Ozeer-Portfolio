@@ -1,5 +1,5 @@
 // Encrypts the <main> of a page with a password (AES-GCM, key from PBKDF2-SHA256).
-// Usage: LOCK_PASS=... node tools/lock-page.js private/case-farabi-hr.src.html pitch/case-farabi-hr.html
+// Usage: LOCK_PASS=... node tools/lock-page.js private/case-farabi-hr.src.html case-farabi-hr.html
 // The readable source stays in private/ (git-ignored); only the encrypted page is published.
 const fs = require('fs'), crypto = require('crypto');
 const [src, out] = process.argv.slice(2), pass = process.env.LOCK_PASS;
@@ -21,7 +21,7 @@ const gate = `<main id="locked"></main>
     <p>This project is under NDA. Enter the password to view it.</p>
     <label class="gate-f"><span class="sr">Password</span><input id="gatePass" type="password" placeholder="Password" autocomplete="current-password" required><button type="submit" aria-label="Unlock">→</button></label>
     <span class="gate-err mono" id="gateErr" role="alert"></span>
-    <a class="mono gate-ask" href="index.html#contact">Need access? Contact me ↗</a>
+    <a class="mono gate-ask" href="./#contact">Need access? Contact me ↗</a>
   </form>
 </div>
 <script id="lockData" type="application/json">${blob}</script>`;

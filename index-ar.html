@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عزير أحمد — مصمم منتجات أول، باكستان</title>
+<script src="fx.js?v=3"></script>
+<meta name="description" content="عزير أحمد، مصمم منتجات أول في باكستان. منتجات قائمة على الذكاء الاصطناعي بدقة الخط والطول.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%22.35%22 cy=%22.3%22%3E%3Cstop offset=%220%22 stop-color=%22%23e0464b%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23c4161c%22/%3E%3Cstop offset=%221%22 stop-color=%22%236d080c%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M11 3c5 7 5 19 0 26M15 2.5c5 7.5 5 19.5 0 27%22 stroke=%22%23fff%22 stroke-opacity=%22.8%22 stroke-width=%221.2%22 fill=%22none%22 stroke-dasharray=%221.5 1.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7f7f5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="عزير أحمد — مصمم منتجات أول، باكستان">
+<meta property="og:description" content="عزير أحمد، مصمم منتجات أول في باكستان. منتجات قائمة على الذكاء الاصطناعي بدقة الخط والطول.">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="stylesheet" href="site.css?v=18">
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader">
+  <div class="row mono"><span>عزير أحمد</span><span>يستعد للضربة</span></div>
+  <div class="row"><div class="num"><span id="ld">0</span><small class="mono">/ 22 ياردة</small></div></div>
+</div>
+<div class="curtain out" id="curtain"><div class="row mono"><span>عزير أحمد</span><span>الأوفر التالي</span></div><div class="row"><span class="t"></span></div></div>
+
+<div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas class="dust-back" aria-hidden="true"></canvas>
+<canvas class="dust-front" aria-hidden="true"></canvas>
+
+<div class="ball" id="ball" aria-hidden="true">
+  <div class="ball-shadow" id="ballShadow"></div>
+  <img class="fallback" src="assets/ball-photo.png" alt="">
+  <canvas id="ballCanvas"></canvas>
+</div>
+
+<nav class="pitch" id="pitch" aria-label="Sections">
+  <div class="strip"></div><div class="mid"></div><div class="trail" id="trail"></div>
+  <div class="stumps t"><i></i><i></i><i></i></div><div class="crease t"></div>
+  <div class="crease b"></div><div class="stumps b"><i></i><i></i><i></i></div>
+  <div class="yds mono" id="yds">0 / 22 ياردة</div>
+</nav>
+
+<div class="cursor" id="cursor"><span>عرض</span></div>
+<div class="hpv" id="hpv" aria-hidden="true"><span class="cap mono" id="hpvCap"></span></div>
+<div class="tip mono" id="tip"></div>
+<div class="dock" id="dock"><span class="avail"><i class="live"></i>متاح</span><a class="btn solid" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry">لنتحدث <span class="ar">←</span></a><a class="btn soft" href="assets/Ozeer-Ahmad-Resume.pdf" download>السيرة الذاتية <span class="ar">↓</span></a></div>
+
+<!-- Top bar: 4 columns -->
+<header class="bar g12 mono">
+  <div class="c1"><a href="#top" class="mark"><i></i><span class="roll"><span data-t="أعمال ’26">أعمال ’26</span></span></a><span class="dim">منتجات · UX · AI</span></div>
+  <div class="c2"><a href="#work"><span class="roll"><span data-t="الأعمال [04]">الأعمال <sup>[04]</sup></span></span></a><a href="#about"><span class="roll"><span data-t="نبذة">نبذة</span></span></a></div>
+  <div class="c3"><a href="#process"><span class="roll"><span data-t="المنهجية">المنهجية</span></span></a><a href="#contact"><span class="roll"><span data-t="تواصل">تواصل</span></span></a></div>
+  <div class="c4"><span class="now"><span class="clock"></span>&nbsp;بتوقيت باكستان</span><span class="lr"><a href="assets/Ozeer-Ahmad-Resume.pdf" download class="dim"><span class="roll"><span data-t="السيرة الذاتية ↓">السيرة الذاتية ↓</span></span></a><a href="./" class="lang" lang="en" hreflang="en"><span class="roll"><span data-t="EN">EN</span></span></a></span></div>
+  <button class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="menu">القائمة<span class="bars"></span></button>
+</header>
+<div class="menu" id="menu">
+  <ol>
+    <li><a href="#work">الأعمال<span>01</span></a></li>
+    <li><a href="#about">نبذة<span>02</span></a></li>
+    <li><a href="#process">المنهجية<span>03</span></a></li>
+    <li><a href="#contact">تواصل<span>04</span></a></li>
+    <li><a href="./" lang="en">English<span>EN</span></a></li>
+  </ol>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <h1 class="giant" aria-label="عزير أحمد"><span class="gl"><span>عزير</span></span> <span class="gl"><span>أحمد</span></span></h1>
+    <div class="hero-row g12">
+      <div class="hook">
+        <div class="kicker mono"><span class="f">🇵🇰</span>مصمم منتجات أول — باكستان<span class="live"></span></div>
+        <p class="say" id="say">
+          أصمّم <span class="k" data-tip="9 مواسم في تصميم المنتجات" data-shot>منتجات قائمة على الذكاء الاصطناعي</span> من باكستان.
+          الساعة الآن <span class="k" data-tip="local"><span class="clock"></span></span> هنا، لذا على الأرجح أنا
+          <span class="k act" id="sayAct" data-shot>أصمّم منتجات بالذكاء الاصطناعي</span>
+        </p>
+        <div class="ctas">
+          <a class="btn solid" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry">لنتحدث <span class="ar">←</span></a>
+          <a class="btn soft" href="assets/Ozeer-Ahmad-Resume.pdf" download>حمّل السيرة الذاتية <span class="ar">↓</span></a>
+        </div>
+      </div>
+      <div class="ball-home" id="ballHome"></div>
+    </div>
+    <div class="logos g12">
+      <span class="mono">عملتُ مع</span>
+      <div class="marq"><div class="track" id="logoTrack"></div></div>
+    </div>
+  </section>
+
+  <div class="wrap pr">
+    <!-- WORK -->
+    <section class="block" id="work" data-yard="الأعمال">
+      <div class="sh g12 p-sky"><span class="mono">01 — أعمال مختارة <b>(06)</b></span><h2>منتجات أُطلقت لفرق مموّلة، وأفكار رُسمت للمتعة<span class="rd">.</span></h2></div>
+      <div class="work" id="workGrid"></div>
+      <div class="work-more"><a class="pill mono" href="work.html" data-go="كل الأعمال">كل الأعمال <sup>[04]</sup> ←</a></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="block" id="about" data-yard="نبذة">
+      <div class="sh g12 p-peach"><span class="mono">02 — نبذة</span><h2>تسعة مواسم. أربع دول. ولم أخرج بعد<span class="rd">.</span></h2></div>
+      <!-- Intro: portrait card + statement -->
+      <div class="ab-intro g12">
+        <figure class="ab-card one rv">
+          <div class="ab-top mono"><span>عزير أحمد</span><span>باكستان</span></div>
+          <div class="ab-photo pt">
+            <img class="pt-img" src="assets/ozeer-portrait-tee.png" alt="صورة عزير أحمد" width="1024" height="960">
+          </div>
+          <figcaption class="ab-bot">
+            <span class="mono"><i class="live"></i>الآن</span>
+            <b>مصمم منتجات في Farabiclinics</b>
+            <span class="mono dim"><span class="clock"></span> بتوقيت باكستان</span>
+          </figcaption>
+        </figure>
+        <div class="ab-body">
+          <p class="ab-say" id="abSay">أنا عزير، مصمم منتجات أول مقيم في باكستان. منذ 2017 أحوّل الأنظمة المعقّدة في الرعاية الصحية والتقنية المالية وبرمجيات SaaS إلى منتجات يستمتع الناس باستخدامها، لفرق من باكستان إلى أمستردام ودبي والرياض. أبدأ بالبحث والبيانات، وأصمّم بالذكاء الاصطناعي.</p>
+          <div class="ab-ways">
+            <div><span class="mono">01</span><h4>البحث أولاً</h4><p>المستخدمون والبيانات قبل أي بكسل، ليحلّ التصميم المشكلة الحقيقية.</p></div>
+            <div><span class="mono">02</span><h4>بعقلية الذكاء الاصطناعي</h4><p>أصمّم ميزات الذكاء الاصطناعي، وأستخدمه لأستكشف وأُطلق بشكل أسرع.</p></div>
+            <div><span class="mono">03</span><h4>أنظمة قابلة للتوسّع</h4><p>أنظمة تصميم تُبقي الفرق سريعة والمنتجات متّسقة.</p></div>
+          </div>
+          <div class="ctas" style="opacity:1;transform:none"><a class="btn solid" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry">لنعمل معاً <span class="ar">←</span></a><a class="btn soft" href="assets/Ozeer-Ahmad-Resume.pdf" download>حمّل السيرة الذاتية <span class="ar">↓</span></a></div>
+        </div>
+      </div>
+
+      <!-- Career innings: timeline -->
+      <div class="innings rv">
+        <div class="inn-head g12"><span class="mono">الخبرات</span><div class="inn-scale mono"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>الآن</span></div></div>
+        <ol class="inn" id="inn"></ol>
+      </div>
+
+      <div class="rows">
+        <div class="svx rv">
+          <div class="sx-head"><span class="mono sx-pill">الخدمات</span><span class="mono sx-count">08</span></div>
+          <div class="sx-body">
+            <ol class="sx-list"><li><a href="case-farabi.html" data-go class="sx-row" data-i="0" data-cap="تطبيق الرعاية الصحية"><span class="mono sx-n">01</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>تصميم المنتجات</b></span><span class="sx-d">من الاكتشاف حتى واجهة جاهزة للإطلاق</span><img class="sx-th" src="assets/services/product.jpg" alt="" loading="lazy"></a></li><li><a href="case-farabi-hr.html" data-go class="sx-row" data-i="1" data-cap="عافي · فارابي HR"><span class="mono sx-n">02</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>تجربة مستخدم بالذكاء الاصطناعي</b></span><span class="sx-d">مساعدات ذكية ومحادثات ووكلاء يثق بهم الناس</span><img class="sx-th" src="assets/services/ai.jpg" alt="" loading="lazy"></a></li><li><a href="case-tjwaal.html" data-go class="sx-row" data-i="2" data-cap="اختبارات A/B · تجوال"><span class="mono sx-n">03</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>أبحاث واختبار تجربة المستخدم</b></span><span class="sx-d">مقابلات واختبارات قابلية الاستخدام وتحليلات</span><img class="sx-th" src="assets/services/research.jpg" alt="" loading="lazy"></a></li><li><a href="case-farabi-hr.html" data-go class="sx-row" data-i="3" data-cap="نظام تصميم Cream"><span class="mono sx-n">04</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>أنظمة التصميم</b></span><span class="sx-d">رموز ومكوّنات تتوسع مع الفرق</span><img class="sx-th" src="assets/services/system.jpg" alt="" loading="lazy"></a></li><li><div tabindex="0" class="sx-row" data-i="4" data-cap="فارابي أومني تشانل"><span class="mono sx-n">05</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>تطبيقات الجوال</b></span><span class="sx-d">تطبيقات iOS وAndroid بإحساس أصلي</span><img class="sx-th" src="assets/services/mobile.jpg" alt="" loading="lazy"></div></li><li><a href="case-farabi-hr.html" data-go class="sx-row" data-i="5" data-cap="لوحة فارابي HR"><span class="mono sx-n">06</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>تطبيقات الويب ولوحات التحكم</b></span><span class="sx-d">بيانات كثيفة تصبح هادئة وواضحة</span><img class="sx-th" src="assets/services/webapp.jpg" alt="" loading="lazy"></a></li><li><div tabindex="0" class="sx-row" data-i="6" data-cap="هذا الموقع"><span class="mono sx-n">07</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>المواقع الإلكترونية</b></span><span class="sx-d">مواقع تسويقية في Framer وWebflow</span><img class="sx-th" src="assets/services/website.jpg" alt="" loading="lazy"></div></li><li><a href="case-tjwaal.html" data-go class="sx-row" data-i="7" data-cap="تطبيق تجوال للسفر"><span class="mono sx-n">08</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">←</i><b>الهوية البصرية</b></span><span class="sx-d">شعارات وخطوط وألوان متناسقة</span><img class="sx-th" src="assets/services/brand.jpg" alt="" loading="lazy"></a></li></ol>
+            <div class="sx-pv" aria-hidden="true"><div class="sx-fr"><img src="assets/services/product.jpg" alt="" loading="lazy" class="on"><img src="assets/services/ai.jpg" alt="" loading="lazy"><img src="assets/services/research.jpg" alt="" loading="lazy"><img src="assets/services/system.jpg" alt="" loading="lazy"><img src="assets/services/mobile.jpg" alt="" loading="lazy"><img src="assets/services/webapp.jpg" alt="" loading="lazy"><img src="assets/services/website.jpg" alt="" loading="lazy"><img src="assets/services/brand.jpg" alt="" loading="lazy"></div><span class="mono sx-cap"><i>من</i> <b>تطبيق الرعاية الصحية</b></span></div>
+          </div>
+        </div>
+        <div class="r g12 rv"><span class="mono">الأدوات</span>
+          <div class="v tools" id="tools"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="block hzs" id="process" data-yard="المنهجية">
+      <div class="hz-pin">
+        <div class="sh g12 p-lilac"><span class="mono">03 — المنهجية <b id="overc">0 / 6</b></span><h2>كيف أرمي الأوفر<span class="rd">.</span></h2></div>
+        <div class="hz-view">
+          <div class="hz-track" id="over">
+            <article class="b p-rose"><div class="bt"><span class="n">01</span><span class="mono">الكرة 1</span></div><div class="bb"><h4>قراءة الملعب</h4><p>البحث والسياق قبل أي بكسل</p><span class="mono out">مقابلات · تحليلات · تدقيق</span></div></article>
+            <article class="b p-peach"><div class="bt"><span class="n">02</span><span class="mono">الكرة 2</span></div><div class="bb"><h4>توزيع اللاعبين</h4><p>الأهداف واحتياجات المستخدم تصبح استراتيجية واحدة</p><span class="mono out">شخصيات المستخدم · رحلات المستخدم · مؤشرات الأداء</span></div></article>
+            <article class="b p-butter"><div class="bt"><span class="n">03</span><span class="mono">الكرة 3</span></div><div class="bb"><h4>رسم خط الكريز</h4><p>مسارات ومخططات أولية والتغيير ما زال رخيصاً</p><span class="mono out">مسارات المستخدم · مخططات أولية · هيكلة المعلومات</span></div></article>
+            <article class="b p-mint"><div class="bt"><span class="n">04</span><span class="mono">الكرة 4</span></div><div class="bb"><h4>جلسة تدريب</h4><p>نماذج أولية حقيقية في Figma وProtopie</p><span class="mono out">واجهات عالية الدقة · نماذج أولية · حركة</span></div></article>
+            <article class="b p-sky"><div class="bt"><span class="n">05</span><span class="mono">الكرة 5</span></div><div class="bb"><h4>المراجعة</h4><p>أختبر، أقرأ البيانات، وأعدّل بلا غرور</p><span class="mono out">اختبارات قابلية الاستخدام · A/B · المقاييس</span></div></article>
+            <article class="b p-lilac"><div class="bt"><span class="n">06</span><span class="mono">الكرة 6</span></div><div class="bb"><h4>الإطلاق</h4><p>تسليم يقف خلفه نظام تصميم</p><span class="mono out">نظام التصميم · التسليم · ضمان الجودة</span></div></article>
+          </div>
+          <div class="hz-lane" aria-hidden="true">
+            <i class="hz-line"></i><i class="hz-fill"></i>
+            <i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i>
+            <i class="hz-shadow"></i><img class="hz-ball" src="assets/ball-photo.png" alt="">
+            <span class="mono hz-hint">مرّر ←</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIGURES -->
+    <section class="block" id="figures" data-yard="الأرقام">
+      <div class="sh g12 p-mint"><span class="mono">04 — أرقام المسيرة</span><h2>2017 — الآن<span class="rd">.</span></h2></div>
+      <div class="board rv" role="group" aria-label="بطاقة نتائج المسيرة">
+        <div class="bd-top mono"><span>بطاقة نتائج المسيرة</span><span class="bd-live"><i></i>الشوط مستمر</span></div>
+        <div class="bd-row"><div class="bd-c"><span class="mono bd-l">سنوات في التصميم</span><b data-roll="9" aria-label="9"></b><span class="bd-n">منذ 2017</span></div><div class="bd-c"><span class="mono bd-l">فِرق</span><b data-roll="8" aria-label="8"></b><span class="bd-n">الرعاية الصحية والتقنية المالية وSaaS</span></div><div class="bd-c"><span class="mono bd-l">دول</span><b data-roll="4" aria-label="4"></b><span class="bd-n">باكستان، السعودية، الإمارات، هولندا</span></div><div class="bd-c"><span class="mono bd-l">أعلى تحسّن في الرضا</span><b data-roll="+21%" aria-label="+21%"></b><span class="bd-n">أعلى نتيجة حتى الآن</span></div></div>
+      </div>
+      <div class="nets rv"><div class="nets-copy"><span class="mono">استراحة قصيرة</span><h3>واجه أوفر قبل أن تغادر</h3><p>اضغط المسافة أو المس الشاشة للضرب. اترك الكرات العالية، واضبط التوقيت لستة.</p></div><div class="nets-frame"><div class="game" data-cricket data-inline tabindex="0" aria-label="لعبة كريكيت صغيرة. اضغط المسافة أو المس الشاشة للضرب."><div class="hud mono"><span>Runs <b data-k="runs">000</b></span><span>Over <b data-k="over">0.0</b></span><span class="best">Best <b data-k="best">000</b></span></div><canvas width="320" height="96"></canvas><div class="msg" data-k="msg"><strong>Press space to bat</strong><span class="mono">or tap the pitch</span></div></div></div></div>
+      <a class="bridge mono" href="#contact"><span class="rball"></span>نهاية الشوط · حان دورك للضرب <span class="ar">↓</span></a>
+    </section>
+  </div>
+
+  <!-- CONTACT (dark footer) -->
+  <footer class="dark" id="contact" data-yard="تواصل">
+    <div class="wrap pr">
+      <div class="top g12">
+        <div class="lets">لنلعب<br><em>معاً.</em></div>
+        <div class="badge-wrap"><span class="mono">متاح لمشاريع جديدة في 2027</span><a class="btn light" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry" data-cursor="ارمِ" aria-label="راسل عزير بخصوص مشروع">ابدأ مشروعاً <span class="ar">←</span></a></div>
+      </div>
+      <div class="cols g12">
+        <ul class="nav"><li><a href="#work">الأعمال</a></li><li><a href="#about">نبذة</a></li><li><a href="#process">المنهجية</a></li><li><a href="#top">العودة للأعلى</a></li><li><a href="./" lang="en">English</a></li></ul>
+        <div class="c2"><span class="mono">تواصل</span><a href="https://www.linkedin.com/in/uzairahmad92" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.6h-4v-4.97c0-1.18-.02-2.7-1.7-2.7-1.7 0-1.96 1.28-1.96 2.6v5.07h-4z"/></svg>LinkedIn</a><a href="https://dribbble.com/Aesthetic_Design" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8.6 3.6c3.4 4.2 5.8 9.6 7 16.4M3 10.2c5.6.2 10.4-1.2 14.6-4.6M5.4 18.4c3.2-4.4 8-6.2 15.5-4.9"/></svg>Dribbble</a><a href="https://www.behance.net/blackbastedf4d" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.3 11.4c1.1-.5 1.7-1.4 1.7-2.7C10 6.3 8.3 5.5 6.2 5.5H1v13h5.4c2.3 0 4.5-1.1 4.5-3.7 0-1.6-.8-2.9-2.6-3.4zM3.4 7.4h2.3c.9 0 1.7.2 1.7 1.3 0 1-.6 1.4-1.6 1.4H3.4zm2.5 9.2H3.4v-3.5h2.6c1 0 1.8.4 1.8 1.7s-.8 1.8-1.9 1.8zM15 6.5h5.8V8H15zm6.9 7.6c0-2.8-1.6-5.1-4.6-5.1-2.9 0-4.8 2.2-4.8 5s1.8 4.9 4.8 4.9c2.3 0 3.8-1 4.5-3.2h-2.3c-.3.8-1.2 1.3-2.1 1.3-1.5 0-2.3-.9-2.3-2.4h6.8zm-6.8-1.3c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2z"/></svg>Behance</a><a href="https://x.com/UzairAh46697779" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.6-6 6.6H1.3l7.7-8.8L.9 2.5h6.8l4.7 6.1zm-1.2 17h1.8L6.9 4.4H5z"/></svg>X</a><a href="assets/Ozeer-Ahmad-Resume.pdf" download>السيرة الذاتية ↓</a></div>
+        <div class="c3"><span class="mono">التوقيت المحلي</span><div>باكستان · <span class="clock"></span></div></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="legal mono"><span>© 2026 عزير أحمد</span><span>صُمّم بدقة الخط والطول</span></div></div>
+    <div class="fname" aria-hidden="true"><div class="fn-txt">عزير أحمد</div></div>
+  </footer>
+</main>
+
+<script>
+window.I18N = { 'View':'عرض', 'Soon':'قريباً', 'Concept':'مفهوم', 'Read the story':'اقرأ القصة', 'Case study soon':'دراسة الحالة قريباً', 'Copied!':'تم النسخ!', '→':'←', '↗':'↖',
+  'Brand · Fintech':'هوية · تقنية مالية', 'Concept · Brand':'مفهوم · هوية', 'Concept · Mobile':'مفهوم · جوال', 'Concept · Web app':'مفهوم · تطبيق ويب', 'Concept · Web':'مفهوم · ويب',
+  'Mobile app · Fintech':'تطبيق جوال · تقنية مالية', 'Mobile app · Sports':'تطبيق جوال · رياضة', 'Website · B2B SaaS':'موقع · برمجيات أعمال', 'Website · Data & BI':'موقع · بيانات وذكاء أعمال' };
+</script>
+<script src="projects.js?v=10"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="common.js?v=8"></script>
+<script src="cricket.js?v=3"></script>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }</script>
+<script type="module" src="ball.js"></script>
+<script>
+(() => {
+  const { reduce, $, $$, clamp, lerp, ease } = site;
+
+  /* About: the statement reveals slowly, word by word, as you scroll */
+  const say = $('#abSay');
+  if (say && !reduce) {
+    say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+    const words = [...say.children]; let shown = 0;
+    site.raf.push(() => {
+      const r = say.getBoundingClientRect();
+      const target = clamp((innerHeight * .92 - r.top) / (r.height + innerHeight * .55), 0, 1) * words.length;
+      shown += (target - shown) * .06;
+      words.forEach((w, i) => w.style.opacity = (.16 + .84 * clamp(shown - i, 0, 1)).toFixed(3));
+    });
+  }
+
+  /* Footer name: fit to the width, rise in on first view, fill and lift the letters near the cursor */
+  const fname = $('.fname'), ftxt = fname && fname.querySelector('.fn-txt');
+  if (ftxt) {
+    const arabic = /[\u0600-\u06FF]/.test(ftxt.textContent);
+    // Latin splits into letters. Arabic letters join, so it splits by word.
+    const parts = arabic ? ftxt.textContent.trim().split(/(\s+)/) : [...ftxt.textContent.trim()];
+    ftxt.innerHTML = parts.map(p => /^\s+$/.test(p) ? '<span class="sp"> </span>' : `<span class="l">${p}</span>`).join('');
+    const ls = [...ftxt.querySelectorAll('.l')];
+    const fitName = () => {
+      ftxt.style.setProperty('--fn-s', '100px');
+      const s = 100 * (fname.clientWidth * .98) / ftxt.offsetWidth;
+      fname.style.setProperty('--fn-s', s + 'px'); ftxt.style.removeProperty('--fn-s');
+      fname.style.setProperty('--fn-h', (s * (arabic ? .95 : .78)) + 'px'); // cut through the bottom of the letters
+    };
+    fitName(); addEventListener('resize', fitName); document.fonts && document.fonts.ready.then(fitName);
+
+    const st = ls.map(() => ({ f: 0, y: 0 }));
+    let mx = -9999, my = -9999, entered = reduce ? 1 : 0, seen = false;
+    fname.parentElement.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+    fname.parentElement.addEventListener('pointerleave', () => { mx = my = -9999; });
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) seen = true; }), { threshold: .2 }).observe(fname);
+    site.raf.push(() => {
+      const r = fname.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      if (seen && entered < 1) entered = Math.min(1, entered + .018);
+      const fs = parseFloat(getComputedStyle(fname).getPropertyValue('--fn-s')) || 100, reach = fs * .9;
+      ls.forEach((l, i) => {
+        const b = l.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * .45;
+        const d = Math.hypot(mx - cx, (my - cy) * 1.4), k = reduce ? 0 : Math.max(0, 1 - d / reach);
+        const s = st[i]; s.f += (k - s.f) * .12; s.y += (k * .08 - s.y) * .12;
+        // staggered rise from below on first view
+        const t = clamp(entered * 1.6 - i / ls.length * .6, 0, 1), inn = 1 - ease(t);
+        l.style.setProperty('--f', s.f.toFixed(3)); l.style.setProperty('--y', s.y.toFixed(4)); l.style.setProperty('--in', (inn * .9).toFixed(4));
+      });
+    });
+  }
+
+  /* Logos + tools */
+  const LG = 'assets/logos/';
+  const logos = [['Farabiclinics','farabiclinics.png','p-rose'],['Zave.it','zaveit.png','p-mint'],['Jamun','jamun.png','p-lilac'],['Vidro','vidro.png','p-peach'],['Empire Holding','empire-holding.png','p-sky'],['Surkush','surkush.png','p-mint']];
+  const chip = ([n, img, p]) => `<span class="chip ${p}">${img ? `<img src="${LG}${img}" alt="">` : `<span class="ini">${n[0]}</span>`}${n}</span>`;
+  const row = logos.map(chip).join('');
+  $('#logoTrack').innerHTML = row + row;
+  const tools = [['Figma','figma','#F24E1E','p-rose'],['Protopie','','#E0447D','p-peach'],['Framer','framer','#0055FF','p-sky'],['Webflow','webflow','#146EF5','p-lilac'],['Miro','miro','#050038','p-butter'],['Claude','anthropic','#D97757','p-peach'],['ChatGPT','openai','#0a0a0a','p-mint'],['Notion','notion','#0a0a0a','p-butter'],['Maze','maze','#0a0a0a','p-sky'],['Jira','jira','#0052CC','p-lilac']];
+  const groups = [['التصميم',['Figma','Framer','Webflow']],['النماذج والاختبار',['Protopie','Maze']],['التعاون',['Miro','Notion','Jira']],['الذكاء الاصطناعي',['Claude','ChatGPT']]], T = Object.fromEntries(tools.map(t => [t[0], t]));
+  $('#tools').innerHTML = groups.map(([g, list]) => `<div class="tg"><span class="mono">${g}</span>${list.map(n => { const [nm, ic, b, p] = T[n]; return `<div class="tool ${p}">${ic ? `<i style="--src:url(${LG}tools/${ic}.svg);--b:${b}"></i>` : `<i class="t" style="--b:${b}">P</i>`}<span>${nm}</span></div>`; }).join('')}</div>`).join('');
+
+  /* About: career innings timeline */
+  const Y0 = 2016, Y1 = 2027;
+  // Matches the résumé. Months are 'YYYY-MM'; end is inclusive, null while current.
+  const roles = [['Farabi Clinics','farabiclinics.png','مصمم منتجات','السعودية · دوام جزئي عن بُعد','2025-08',null,1],['Surkush','surkush.png','مصمم UX/UI أول','باكستان · عن بُعد','2023-11','2024-03',0],['Vidro','vidro.png','مصمم UX/UI','السعودية · عقد مستقل','2023-12','2024-01',0],['Jamun','jamun.png','مصمم UX/UI','الإمارات · عن بُعد','2021-01','2023-10',0],['Thinseed','thinseed.png','مصمم UX/UI مستقل','باكستان · دوام جزئي','2021-09','2022-02',0],['Empire Holding B.V.','empire-holding.png','مصمم UI رئيسي','هولندا','2019-12','2021-01',0],['Next Generation Circle','ngen.png','مصمم UX/UI','باكستان','2017-01','2019-12',0],['Cybertron','','مصمم جرافيك','باكستان','2016-05','2016-12',0]];
+  const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en-US';
+  const mf = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric' });
+  const toY = (s, end) => { const [y, m] = s.split('-').map(Number); return y + (end ? m : m - 1) / 12; };
+  const nowY = () => { const d = new Date(); return d.getFullYear() + (d.getMonth() + 1) / 12; };
+  const mon = s => { const [y, m] = s.split('-').map(Number); return mf.format(new Date(y, m - 1, 1)); };
+  const yr = (a, b, now) => `${mon(a)} — ${now ? (lang === 'ar' ? 'الآن' : 'now') : mon(b)}`;
+  const dur = (a, b, now) => { const m = Math.max(1, Math.round(((now ? nowY() : toY(b, 1)) - toY(a)) * 12)), y = Math.round(m / 12 * 2) / 2;
+    if (lang === 'ar') return m < 12 ? (m === 1 ? 'شهر' : m === 2 ? 'شهران' : m + ' أشهر') : (y === 1 ? 'سنة' : y === 1.5 ? 'سنة ونصف' : y === 2 ? 'سنتان' : y + ' سنوات');
+    return m < 12 ? m + ' mo' : y + (y > 1 ? ' yrs' : ' yr'); };
+  $('#inn').innerHTML = roles.map(([n, img, role, city, a, b, now]) => { const s = toY(a), e = now ? Y1 : toY(b, 1), w = Math.max(.9, (e - s) / (Y1 - Y0) * 100); return `<li class="g12${now ? ' now' : ''}">
+    <b>${img ? `<img class="lg" src="${LG}${img}" alt="">` : `<span class="lg">${n[0]}</span>`}${n}</b>
+    <span class="role">${role}<span class="mono">${city} · ${yr(a, b, now)}</span></span>
+    <span class="track" style="--l:${(s - Y0) / (Y1 - Y0) * 100}%;--w:${w}%" data-d="${dur(a, b, now)}"><i></i></span>
+  </li>`; }).join('');
+
+
+  /* Work grid: 5 client projects + 1 concept */
+  $('#workGrid').innerHTML = WORK.slice(0, 6).map(site.card).join('');
+  $$('#workGrid .rv').forEach(site.observe); site.stories();
+
+
+  /* Preloader */
+  const ld = $('#ld');
+  const start = () => { $('#loader').classList.add('out'); document.body.classList.remove('is-loading'); document.body.classList.add('ready'); };
+  if (reduce || document.documentElement.classList.contains('via-wipe')) { ld.textContent = 22; start(); }
+  else { const t0 = performance.now(); (function s(t){ const p = clamp((t-t0)/1300,0,1); ld.textContent = Math.round(ease(p)*22); p < 1 ? requestAnimationFrame(s) : setTimeout(start, 200); })(t0); }
+
+  /* Live hook: what I'm probably doing right now in Pakistan */
+  const acts = [[0,'نائم، أحلم في Figma'],[6,'أحتسي قهوتي الأولى وأقرأ الملعب'],[9,'أصمّم منتجات بالذكاء الاصطناعي'],[13,'أختبر النماذج الأولية مع المستخدمين'],[17,'أرتّب نظام التصميم'],[20,'أشاهد الكريكيت وأرسم الأفكار']];
+  const setAct = () => { const h = site.riyadhHour(); let a = acts[0][1]; acts.forEach(([s, t]) => { if (h >= s) a = t; }); const w = a.split(' '), last = w.pop(); $('#sayAct').innerHTML = (w.length ? w.join(' ') + ' ' : '') + `<span class="end">${last}</span>`; };
+  setAct(); setInterval(setAct, 60000);
+
+  /* Tooltips + project previews on the hook */
+  const tip = $('#tip'), hpv = $('#hpv'), hcap = $('#hpvCap');
+  const shots = WORK.slice(0, 5);
+  const pimgs = shots.map(s => { const i = new Image(); i.src = s.img; i.alt = ''; hpv.appendChild(i); return i; });
+  const localFmt = new Intl.DateTimeFormat([], { hour: '2-digit', minute: '2-digit' });
+  let shotN = 0;
+  $$('#say .k').forEach(k => {
+    k.addEventListener('mouseenter', () => {
+      if (k.dataset.tip) { tip.textContent = k.dataset.tip === 'local' ? `الساعة ${localFmt.format(new Date())} عندك` : k.dataset.tip; tip.classList.add('show'); }
+      if (k.hasAttribute('data-shot')) {
+        const s = shotN++ % shots.length;
+        pimgs.forEach((im, j) => im.classList.toggle('on', j === s)); hcap.textContent = shots[s].name;
+        hpv.style.setProperty('--r', (s % 2 ? 3 : -3) + 'deg'); hpv.classList.add('show');
+      }
+    });
+    k.addEventListener('mouseleave', () => { tip.classList.remove('show'); hpv.classList.remove('show'); });
+  });
+  let hx = 0, hy = 0;
+  site.raf.push(() => {
+    hx = lerp(hx, site.mouse.x, .14); hy = lerp(hy, site.mouse.y, .14);
+    hpv.style.left = hx + 'px'; hpv.style.top = hy + 150 + 'px';
+    tip.style.left = site.mouse.x + 'px'; tip.style.top = site.mouse.y + 'px';
+  });
+
+  /* Over + counters */
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const el = e.target, end = +el.dataset.n, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now();
+    (function s(t){ const p = clamp((t-t0)/1400,0,1); el.innerHTML = pre + Math.round(ease(p)*end) + (suf ? `<sup>${suf}</sup>` : ''); if (p < 1) requestAnimationFrame(s); })(t0);
+  }), { threshold: .6 });
+  $$('[data-n]').forEach(el => co.observe(el));
+  /* Career scorecard: split-flap digits roll into place, one column after another */
+  (() => {
+    const cells = $$('.board [data-roll]');
+    cells.forEach(el => {
+      el.innerHTML = [...el.dataset.roll].map(ch => /\d/.test(ch)
+        ? `<span class="fl" data-d="${ch}"><span class="st">${[...'01234567890123456789'].map(n => `<span>${n}</span>`).join('')}</span></span>`
+        : `<span class="fx${ch === '%' ? ' pct' : ''}">${ch}</span>`).join('');
+    });
+    const board = $('.board'); if (!board) return;
+    const go = () => cells.forEach((el, i) => el.querySelectorAll('.fl').forEach((f, j) => {
+      const d = +f.dataset.d, st = f.firstChild, dl = reduce ? 0 : 180 * i + 90 * j;
+      st.style.transitionDelay = dl + 'ms';
+      st.style.transform = `translateY(${-(10 + d) * 1.12}em)`;
+      if (!reduce && window.ozSound) setTimeout(() => ozSound.play('tick'), dl + 1000);
+    }));
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); board.classList.add('on'); go(); } }, { threshold: .45 });
+    io.observe(board);
+  })();
+  /* Process: pinned horizontal scroll, a ball bounces from step to step */
+  (() => {
+    const sec = $('#process'), view = $('#process .hz-view'), track = $('#over'), cards = $$('#over .b'), oc = $('#overc');
+    const lane = $('#process .hz-lane'), hb = $('#process .hz-ball'), hs = $('#process .hz-shadow'), fill = $('#process .hz-fill'), creases = $$('#process .hz-crease');
+    const rtl = document.dir === 'rtl', N = cards.length;
+    const mq = matchMedia('(max-width:700px)');
+    if (reduce) { sec.classList.add('static'); cards.forEach(c => c.classList.add('on')); oc.textContent = N + ' / ' + N; return; }
+    let dist = 0, top = 0, laneW = 0, bs = 0, last = -1;
+    const size = () => {
+      dist = Math.max(0, track.scrollWidth - view.clientWidth);
+      sec.style.height = (innerHeight + dist * 1.15) + 'px';
+      top = sec.getBoundingClientRect().top + scrollY;
+      laneW = lane.clientWidth; bs = hb.offsetWidth;
+      creases.forEach((c, i) => c.style.setProperty('--x', (i / (N - 1)).toFixed(4)));
+    };
+    size(); addEventListener('resize', size); addEventListener('load', size); setTimeout(size, 1200);
+    site.raf.push(() => {
+      const p = clamp((scrollY - top) / (sec.offsetHeight - innerHeight || 1), 0, 1);
+      track.style.transform = `translate3d(${(rtl ? 1 : -1) * p * dist}px,0,0)`;
+      const t = p * (N - 1), k0 = Math.min(N - 2, Math.floor(t)), f = t - k0, hop = Math.sin(f * Math.PI);
+      // The ball runs the full lane: it lands on crease k when step k comes up and finishes at the far end
+      const at = q => { const d = bs / 2 + q * (laneW - bs); return rtl ? laneW - d : d; };
+      const cx = cards.map((c, k) => at(k / (N - 1)));
+      const xx = at(p), H = mq.matches ? 44 : 78;
+      hb.style.transform = `translate3d(${xx - bs / 2}px, ${-hop * H}px, 0) rotate(${xx * 1.4}deg) scale(1.12)`;
+      hs.style.transform = `translate3d(${xx - bs / 2}px,0,0) scale(${1 - hop * .55})`; hs.style.opacity = 1 - hop * .6;
+      creases.forEach((c, k) => c.style.transform = `translateX(${cx[k]}px)`);
+      fill.style.transform = `scaleX(${clamp((bs / 2 + p * (laneW - bs / 2)) / laneW, 0, 1)})`;
+      const i = p < .005 ? -1 : Math.min(N - 1, Math.round(t));
+      if (i !== last) { last = i; cards.forEach((c, k) => { c.classList.toggle('on', k <= i); c.classList.toggle('now', k === i); }); creases.forEach((c, k) => c.classList.toggle('on', k <= i)); oc.textContent = (i + 1) + ' / ' + N; }
+    });
+  })();
+
+  /* Pitch yards */
+  const pitch = $('#pitch'), trail = $('#trail'), yds = $('#yds'), footer = $('#contact');
+  const secs = $$('[data-yard]');
+  const yards = secs.map(s => { const y = document.createElement('button'); y.className = 'yard mono'; y.textContent = s.dataset.yard; y.addEventListener('click', () => site.scrollTo(s)); pitch.appendChild(y); return y; });
+
+  /* Ball journey: hero → pitch */
+  const ball = $('#ball'), home = $('#ballHome'), shadow = $('#ballShadow');
+  window.ballState = window.ballState || { tumble: 0, mx: 0, my: 0 };
+  let M = {};
+  function measure() {
+    const sy = scrollY, hr = home.getBoundingClientRect(), pr = pitch.getBoundingClientRect();
+    M = { hx: hr.left + hr.width/2, hy: hr.top + sy + hr.height/2, hs: hr.width, px: pr.left + pr.width/2, ptop: pr.top, ph: pr.height,
+          heroEnd: innerHeight * .85, max: Math.max(1, document.documentElement.scrollHeight - innerHeight), mobile: innerWidth <= 900 };
+    secs.forEach((s,i) => { const top = s.getBoundingClientRect().top + sy; yards[i].style.top = clamp((top - M.heroEnd) / (M.max - M.heroEnd), 0, 1) * 100 + '%'; });
+  }
+  addEventListener('resize', measure); addEventListener('load', measure); measure();
+  setTimeout(measure, 600);
+  document.fonts && document.fonts.ready.then(measure);
+
+  let mx = 0, my = 0, smx = 0, smy = 0;
+  addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+  site.raf.push(t => {
+    const sy = scrollY;
+    smx = lerp(smx, mx, .06); smy = lerp(smy, my, .06);
+    const p = ease(clamp(sy / M.heroEnd, 0, 1));
+    const q = clamp((sy - M.heroEnd) / (M.max - M.heroEnd), 0, 1);
+    const bob = reduce ? 0 : Math.sin(t / 900) * 8 * (1 - p);
+    const homeY = M.hy - sy * .35;
+    let x, y, size, alpha = 1;
+    if (M.mobile) { x = M.hx; y = homeY + bob; size = M.hs * (1 - p * .4); alpha = 1 - clamp(sy / (innerHeight * .7), 0, 1); }
+    else { x = lerp(M.hx + smx * 40, M.px, p); y = lerp(homeY + bob + smy * 30, M.ptop + q * M.ph, p); size = lerp(M.hs, 28, p); }
+    const bs = M.hs;
+    if (ball.offsetWidth !== Math.round(bs)) ball.style.width = ball.style.height = bs + 'px';
+    ball.style.opacity = alpha;
+    ball.style.transform = `translate(${x - bs/2}px, ${y - bs/2}px) scale(${size / bs})`;
+    window.ballState.tumble = sy * .004; window.ballState.mx = smx * (1 - p); window.ballState.my = smy * (1 - p);
+    shadow.style.opacity = 1 - p;
+    if (!M.mobile) {
+      pitch.classList.toggle('on', p > .55);
+      pitch.classList.toggle('on-dark', footer.getBoundingClientRect().top < innerHeight * .5);
+      document.body.classList.toggle('at-foot', pitch.classList.contains('on-dark'));
+      trail.style.height = q * 100 + '%';
+      yds.textContent = Math.round(q * 22) + ' / 22 ياردة';
+      let on = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight * .5) on = i; });
+      yards.forEach((y,i) => y.classList.toggle('on', i === on && p > .55));
+    }
+  });
+})();
+</script>
+</body>
+</html>

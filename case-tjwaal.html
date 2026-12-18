@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tjwaal, travel booking app — Case study · Ozeer Ahmad</title>
+<meta name="description" content="Tjwaal: one travel app for flights, hotels and packages, shaped by research and refined with A/B tests.">
+<script src="fx.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fff; --fg:#0a0a0a; --ink2:#454545; --mute:#8b8b8b; --line:#ececec; --soft:#f6f5f2; --pitch:#f4f2ed;
+    --red:#c4161c;
+    --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"Bricolage Grotesque","Inter Tight","Inter",system-ui,sans-serif;
+    --gut:clamp(1.25rem,4vw,3.5rem); --ease:cubic-bezier(.2,.8,.2,1); --ease-io:cubic-bezier(.76,0,.24,1);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html.lenis, html.lenis body { height:auto; }
+  .lenis.lenis-smooth { scroll-behavior:auto !important; }
+  body { background:var(--bg); color:var(--fg); font-family:var(--sans); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  img { display:block; max-width:100%; }
+  ::selection { background:var(--red); color:#fff; }
+  .mono { font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; }
+  .m { color:var(--mute); }
+  .r { color:var(--red); }
+
+  .grid-bg { position:fixed; inset:0; display:grid; grid-template-columns:repeat(12,1fr); padding:0 var(--gut); pointer-events:none; z-index:0; -webkit-mask-image:linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image:linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .grid-bg i { border-left:1px dashed rgba(0,0,0,.035); }
+  .grid-bg i:last-child { border-right:1px solid rgba(0,0,0,.035); }
+
+  .curtain { position:fixed; inset:0; z-index:200; background:var(--fg); color:#fff; display:flex; align-items:flex-end; justify-content:space-between; padding:1.5rem var(--gut); transition:transform 1s var(--ease-io); }
+  .curtain.out { transform:translateY(-100%); }
+  .curtain.in { transform:translateY(100%); transition:none; }
+  .curtain .t { font-size:clamp(2.5rem,8vw,7rem); font-weight:500; letter-spacing:-.05em; line-height:.9; }
+  .ball-dot { width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #e0464b, var(--red) 45%, #6d080c); }
+
+  header.top { position:fixed; inset:0 0 auto; z-index:90; display:flex; justify-content:space-between; align-items:center; padding:1.1rem var(--gut); mix-blend-mode:difference; color:#fff; }
+  header.top .logo { display:flex; align-items:center; gap:.55rem; }
+  header.top .logo i { width:9px; height:9px; border-radius:50%; background:#fff; }
+  header.top nav { display:flex; gap:1.5rem; }
+  header.top nav a:hover { opacity:.6; }
+
+  .cursor { position:fixed; top:0; left:0; z-index:150; pointer-events:none; width:10px; height:10px; border-radius:50%; background:var(--fg); transform:translate(-50%,-50%); transition:width .35s var(--ease), height .35s var(--ease), background .3s; display:grid; place-items:center; }
+  .cursor span { font-family:var(--mono); font-size:.65rem; letter-spacing:.08em; color:#fff; opacity:0; transition:opacity .2s; text-transform:uppercase; }
+  .cursor.view { width:86px; height:86px; background:var(--red); }
+  .cursor.view span { opacity:1; }
+  .cursor.hide { width:0; height:0; }
+  @media (hover:none) { .cursor { display:none; } }
+
+  /* Right rail */
+  .pitch { position:fixed; right:calc(var(--gut) * .45); top:20vh; bottom:20vh; width:26px; z-index:40; }
+  .pitch .strip { position:absolute; inset:0; background:var(--pitch); border-left:1px solid #e2ded4; border-right:1px solid #e2ded4; }
+  .pitch .mid { position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #c9c3b6; }
+  .pitch .trail { position:absolute; left:50%; top:0; width:2px; margin-left:-1px; background:var(--red); height:0; }
+  .pitch .dot { position:absolute; left:50%; top:0; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #e0464b, var(--red) 45%, #6d080c); box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .crease { position:absolute; left:-7px; right:-7px; height:1.5px; background:var(--fg); }
+  .crease.t { top:0; } .crease.b { bottom:0; }
+  .yard { position:absolute; right:38px; transform:translateY(-50%); display:flex; align-items:center; gap:.5rem; white-space:nowrap; color:var(--mute); transition:color .3s; background:rgba(255,255,255,.85); padding:.1rem .2rem; border-radius:3px; }
+  .yard::after { content:""; width:10px; height:1px; background:currentColor; transition:width .4s var(--ease); }
+  .yard:hover, .yard.on { color:var(--fg); }
+  .yard.on::after { width:20px; background:var(--red); }
+
+  main { position:relative; z-index:1; }
+  .wrap { padding:0 var(--gut); padding-right:calc(var(--gut) + 8rem); max-width:1500px; }
+  .g12 { display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem; }
+
+  /* Hero */
+  .hero { min-height:92svh; display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem; align-items:center; padding:6rem 0 2.5rem; }
+  .hero .l { grid-column:1/7; }
+  .kick { display:flex; gap:.6rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
+  .kick .pill { border:1px solid var(--fg); border-radius:99px; padding:.22rem .6rem; }
+  .kick .app { display:inline-flex; align-items:center; gap:.45rem; color:var(--mute); }
+  .kick .app img { width:20px; height:20px; border-radius:5px; }
+  .hero h1 { font-weight:500; font-size:clamp(2.1rem,3.4vw,3.6rem); line-height:1; letter-spacing:-.05em; }
+  .hero h1 .ln { display:block; overflow:hidden; padding-bottom:.08em; margin-bottom:-.08em; }
+  .hero h1 .ln > span { display:inline-block; transform:translateY(110%); transition:transform 1.3s var(--ease); }
+  .hero h1 .ln:nth-child(2) { font-size:.6em; letter-spacing:-.035em; margin-top:.35em; }
+  .hero h1 .ln:nth-child(2) > span { transition-delay:.07s; color:#9a9a9a; }
+  .ready .hero h1 .ln > span { transform:none; }
+  .hero .sub { margin-top:1.4rem; font-size:clamp(1rem,1.15vw,1.12rem); line-height:1.55; max-width:30rem; color:var(--ink2); }
+  .hero .r { grid-column:7/13; }
+  .stage { position:relative; overflow:hidden; border-radius:24px; aspect-ratio:1/.98; isolation:isolate;
+    background:radial-gradient(110% 80% at 50% 105%, #e8474c 0%, #c4161c 42%, #6e080c 100%);
+    clip-path:inset(8% 8% 8% 8% round 24px); transition:clip-path 1.6s var(--ease); --py:0; }
+  .ready .stage { clip-path:inset(0 0 0 0 round 24px); }
+  .stage .rings { position:absolute; left:50%; bottom:-55%; width:150%; aspect-ratio:1; translate:-50% 0; border-radius:50%;
+    background:repeating-radial-gradient(circle, rgba(255,255,255,.09) 0 1px, transparent 1px 64px); z-index:0; }
+  .stage .tag { position:absolute; left:1rem; top:1rem; z-index:5; background:rgba(255,255,255,.96); padding:.3rem .65rem; border-radius:99px; }
+  .stage a.tag:hover { color:var(--red); }
+  .stage .p { position:absolute; z-index:2; filter:drop-shadow(0 28px 36px rgba(40,0,0,.45)); translate:0 40%; opacity:0;
+    transition:translate 1.5s var(--ease), opacity 1s; transform:translateY(calc(var(--py) * 1px)); }
+  .stage .p-c { left:50%; width:37%; bottom:-10%; margin-left:-18.5%; z-index:3; transition-delay:.15s; }
+  .stage .p-l { left:5%; width:31%; bottom:-20%; rotate:-9deg; transform:translateY(calc(var(--py) * .55px)); transition-delay:.3s; }
+  .stage .p-r { right:5%; width:31%; bottom:-20%; rotate:9deg; transform:translateY(calc(var(--py) * .55px)); transition-delay:.38s; }
+  .ready .stage .p { translate:0 0; opacity:1; }
+  .stage .chip { position:absolute; z-index:4; background:#fff; border-radius:14px; box-shadow:0 16px 30px -14px rgba(0,0,0,.45);
+    opacity:0; translate:0 12px; transition:opacity .8s 1.1s, translate 1s 1.1s var(--ease); }
+  .ready .stage .chip { opacity:1; translate:0 0; }
+  .stage .c1 { left:7%; top:22%; padding:.5rem .8rem; font-size:.85rem; font-weight:500; display:flex; gap:.5rem; align-items:center; }
+  .stage .c1 i { width:18px; height:18px; border-radius:6px; background:conic-gradient(from 200deg,#1fb5c9,#c4161c,#f2a51a,#1fb5c9); }
+  .stage .c2 { right:7%; top:14%; padding:.6rem .85rem; display:grid; transition-delay:1.25s; }
+  .stage .c2 b { font-weight:500; font-size:1.5rem; letter-spacing:-.04em; line-height:1; }
+  .stage .c2 span { font-size:.75rem; color:var(--mute); margin-top:.2rem; }
+
+  .facts { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--fg); }
+  .facts div { padding:.9rem 1rem 1rem 0; }
+  .facts div + div { padding-left:1rem; border-left:1px solid var(--line); }
+  .facts .mono { color:var(--mute); display:block; margin-bottom:.35rem; }
+  .facts b { font-weight:500; font-size:.95rem; letter-spacing:-.01em; }
+
+  .outcome { margin-top:2.5rem; background:var(--fg); color:#fff; border-radius:20px; padding:1.5rem 1.75rem; display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+  .outcome .k b { display:block; font-weight:500; font-size:clamp(1.8rem,2.6vw,2.5rem); letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums; }
+  .outcome .k span { display:block; margin-top:.45rem; color:#a8a8a8; font-size:.85rem; line-height:1.35; }
+  .outcome .k em { font-style:normal; color:#fff; }
+
+  /* Chapters: faded divider, number pill on the line, centered header */
+  .ch { padding-top:clamp(5rem,11vh,7rem); }
+  .ch-head { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:3.4rem; }
+  .ch-head::before { content:""; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, #e3e1dc 15%, #e3e1dc 85%, transparent); }
+  .ch-head .n { position:absolute; top:0; left:50%; transform:translate(-50%,-50%); display:inline-flex; gap:.5rem; align-items:center; background:#fff; border:1px solid #e3e1dc; border-radius:99px; padding:.38rem .85rem; color:var(--mute); box-shadow:0 2px 6px -2px rgba(0,0,0,.06); white-space:nowrap; }
+  .ch-head .n b { font-weight:500; color:var(--red); }
+  .ch-head .tx { max-width:42rem; }
+  .ch-head h2 { font-weight:500; font-size:clamp(1.6rem,2.5vw,2.4rem); letter-spacing:-.04em; line-height:1.1; }
+  .ch-head h2 .rd { color:var(--red); }
+  .ch-head p { margin:.85rem auto 0; font-size:1rem; line-height:1.6; color:var(--ink2); max-width:36rem; }
+  .ch-head p strong { font-weight:500; color:var(--fg); }
+  .block { margin-top:2.5rem; }
+
+  /* Process note */
+  .how { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:1.25rem; }
+  .how > div { padding:.9rem 1.1rem 1rem; }
+  .how > div + div { border-left:1px solid var(--line); }
+  .how > div:last-child { background:var(--soft); }
+  .how .mono { display:flex; align-items:center; gap:.4rem; color:var(--mute); margin-bottom:.45rem; }
+  .how .mono i { width:6px; height:6px; border-radius:50%; border:1px solid var(--fg); }
+  .how > div:last-child .mono i { background:var(--red); border-color:var(--red); }
+  .how p { font-size:.9rem; line-height:1.45; }
+
+  /* Gantt */
+  .gantt { border:1px solid var(--line); border-radius:18px; padding:1.2rem 1.25rem 1.35rem; background:#fff; }
+  .gantt .wk { display:grid; grid-template-columns:repeat(7,1fr); color:var(--mute); padding-bottom:.7rem; border-bottom:1px dashed #dcdcdc; }
+  .gantt .rows { display:grid; grid-template-columns:repeat(14,1fr); row-gap:.5rem; margin-top:.9rem; background-image:repeating-linear-gradient(90deg, transparent 0 calc(100%/7 - 1px), #f0f0f0 calc(100%/7 - 1px) calc(100%/7)); }
+  .bar { border-radius:10px; padding:.55rem .75rem; background:var(--soft); border:1px solid #ebe8e2; transform-origin:left; transform:scaleX(.08); opacity:0; transition:transform 1.1s var(--ease), opacity .6s; }
+  .gantt.in .bar { transform:none; opacity:1; }
+  .gantt.in .bar:nth-child(2) { transition-delay:.12s; } .gantt.in .bar:nth-child(3) { transition-delay:.24s; } .gantt.in .bar:nth-child(4) { transition-delay:.36s; } .gantt.in .bar:nth-child(5) { transition-delay:.48s; }
+  .bar b { display:flex; align-items:center; gap:.4rem; font-weight:500; font-size:.86rem; }
+  .bar b i { width:6px; height:6px; border-radius:50%; background:var(--fg); flex:none; }
+  .bar span { display:block; font-size:.74rem; color:var(--mute); margin-top:.1rem; line-height:1.3; }
+  .bar.hot { background:var(--fg); color:#fff; border-color:var(--fg); }
+  .bar.hot b i { background:var(--red); }
+  .bar.hot span { color:#9a9a9a; }
+
+  /* Stats */
+  .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; }
+  .ring { border:1px solid var(--line); border-radius:18px; padding:1.25rem 1.4rem; display:flex; gap:1.25rem; align-items:center; }
+  .ring svg { width:88px; height:88px; flex:none; transform:rotate(-90deg); }
+  .ring circle { fill:none; stroke-width:8; }
+  .ring .bg { stroke:#f0eeea; }
+  .ring .fg { stroke:var(--red); stroke-linecap:round; stroke-dasharray:283; stroke-dashoffset:283; transition:stroke-dashoffset 1.8s var(--ease); }
+  .ring b, .pain b { display:block; font-weight:500; font-size:clamp(1.8rem,2.6vw,2.4rem); letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums; }
+  .ring p, .pain p { color:var(--ink2); margin-top:.35rem; font-size:.92rem; line-height:1.4; }
+
+  .methods { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .methods div { border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.2rem 1.2rem; display:flex; flex-direction:column; gap:.3rem; background:#fff; }
+  .methods .mono { color:var(--red); margin-bottom:.9rem; }
+  .methods b { font-weight:500; font-size:1rem; letter-spacing:-.015em; }
+  .methods span:last-child { color:var(--mute); font-size:.88rem; line-height:1.45; }
+
+  .pains { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+  .segs { display:grid; grid-template-columns:repeat(20,1fr); gap:3px; height:22px; margin-bottom:.9rem; }
+  .segs i { background:#eeeeee; border-radius:2px; transition:background .3s; }
+  .segs i.on { background:var(--red); }
+
+  /* Persona */
+  .persona { border:1px solid var(--line); border-radius:22px; padding:1.4rem; display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; background:#fff; }
+  .persona .top { grid-column:1/-1; display:grid; grid-template-columns:112px 1fr; gap:1.25rem; align-items:center; padding-bottom:1.25rem; border-bottom:1px solid var(--line); }
+  .persona .pphoto { width:112px; aspect-ratio:1; border-radius:16px; overflow:hidden; background:#e9e6e0; }
+  .persona .pphoto img { width:100%; height:100%; object-fit:cover; }
+  .persona .tag2 { color:var(--red); }
+  .persona h4 { font-weight:500; font-size:1.25rem; letter-spacing:-.03em; margin-top:.2rem; }
+  .persona .meta { color:var(--mute); font-size:.86rem; }
+  .persona .bio { margin-top:.55rem; font-size:.95rem; line-height:1.55; color:var(--ink2); max-width:44rem; }
+  .persona .col { border-radius:16px; padding:1rem 1.1rem 1.1rem; }
+  .persona .col.neg { background:#fbf2f2; }
+  .persona .col.pos { background:var(--soft); }
+  .persona h5 { font-family:var(--mono); font-weight:400; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin-bottom:.75rem; }
+  .persona ul { list-style:none; display:grid; gap:.55rem; }
+  .persona li { display:grid; grid-template-columns:20px 1fr; gap:.6rem; align-items:center; font-size:.93rem; line-height:1.35; }
+  .persona li svg { width:20px; height:20px; }
+
+  /* Insight */
+  .turn { margin-top:clamp(5.5rem,12vh,8rem); background:var(--fg); color:#fff; border-radius:20px; padding:clamp(1.75rem,4.5vw,3.75rem); position:relative; overflow:hidden; }
+  .turn .mono { color:#888; display:flex; gap:.5rem; align-items:center; }
+  .turn .mono i { width:7px; height:7px; border-radius:50%; background:var(--red); }
+  .turn q { display:block; margin-top:1.25rem; font-weight:500; font-size:clamp(1.5rem,2.8vw,2.6rem); letter-spacing:-.04em; line-height:1.1; quotes:"“" "”"; max-width:22ch; position:relative; z-index:1; }
+  .turn q em { font-style:normal; color:#ff5a5f; }
+  .turn .foot { margin-top:1.1rem; color:#a8a8a8; max-width:34rem; font-size:.95rem; line-height:1.5; position:relative; z-index:1; }
+  .turn .seam { position:absolute; right:-6%; top:50%; width:32%; aspect-ratio:1; border-radius:50%; transform:translateY(-50%); background:radial-gradient(circle at 35% 30%, #d8383d, var(--red) 40%, #5a0609 80%); opacity:.85; }
+  .turn .seam::after { content:""; position:absolute; inset:0; border-radius:50%; background:repeating-linear-gradient(90deg, transparent 0 46%, rgba(255,235,210,.55) 46% 46.6%, transparent 46.6% 53.4%, rgba(255,235,210,.55) 53.4% 54%, transparent 54% 100%); transform:rotate(-30deg); }
+
+  /* Sketches: personal bento */
+  .sk { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:230px; gap:1rem; }
+  .sk figure { position:relative; border-radius:18px; overflow:hidden; background:#ece9e4; }
+  .sk img { width:100%; height:100%; object-fit:cover; cursor:zoom-in; transition:scale 1.2s var(--ease); }
+  .sk figure:hover img { scale:1.04; }
+  .sk figcaption { position:absolute; left:.8rem; bottom:.8rem; background:rgba(255,255,255,.94); padding:.3rem .6rem; border-radius:99px; color:var(--fg); }
+  .sk .s1 { grid-column:1/3; }
+  .sk .s4 { grid-column:3; grid-row:1/3; }
+  .sk .s4 img { object-position:30% 50%; }
+  /* Features with phones */
+  .feats { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .feat { border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; background:#fff; }
+  .feat .shot { padding:1.5rem 1.5rem 0; display:flex; justify-content:center; height:300px; overflow:hidden; border-bottom:1px solid var(--line); }
+  .feat .shot img { width:190px; height:auto; align-self:flex-start; transition:transform 1s var(--ease); }
+  .feat:hover .shot img { transform:translateY(-14px); }
+  .feat .tx { padding:1.1rem 1.25rem 1.25rem; display:flex; flex-direction:column; gap:.45rem; flex:1; }
+  .feat .no { display:flex; justify-content:space-between; color:var(--mute); }
+  .feat h4 { font-weight:500; font-size:1.12rem; letter-spacing:-.025em; }
+  .feat p { color:var(--ink2); font-size:.92rem; line-height:1.45; }
+  .feat .solves { margin-top:auto; padding-top:.7rem; border-top:1px dashed #e2e2e2; font-size:.82rem; color:var(--mute); }
+  .feat .solves b { color:var(--fg); font-weight:500; }
+  .feat.ai { border:1.5px solid transparent; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#1fb5c9,#c4161c 55%,#f2a51a) border-box; }
+
+  .flow { display:flex; align-items:center; gap:.35rem; flex-wrap:wrap; margin-top:1rem; }
+  .flow .st { border:1px solid var(--line); border-radius:99px; padding:.4rem .75rem; font-size:.85rem; display:inline-flex; gap:.45rem; align-items:center; }
+  .flow .st .mono { color:var(--mute); }
+  .flow .st.k { background:var(--fg); color:#fff; border-color:var(--fg); }
+  .flow .ar { color:#c4c4c4; font-size:.85rem; }
+
+  /* Before / after: phones on the sides, the decisions in between */
+  .ba { display:grid; grid-template-columns:1fr minmax(0,1.25fr) 1fr; gap:1.25rem; align-items:center; border:1px solid var(--line); border-radius:22px; padding:1.25rem; background:#fff; }
+  .ba + .ba { margin-top:1.25rem; }
+  .ph { display:flex; flex-direction:column; align-items:center; gap:.75rem; }
+  .ph .mono { display:flex; gap:.4rem; align-items:center; color:var(--mute); }
+  .ph .mono i { width:6px; height:6px; border-radius:50%; background:#bbb; }
+  .ph.new .mono { color:var(--fg); }
+  .ph.new .mono i { background:var(--red); }
+  .ph img { width:100%; max-width:210px; border-radius:16px; box-shadow:0 0 0 1px var(--line), 0 18px 30px -22px rgba(0,0,0,.35); }
+  .ph.old img { filter:saturate(.7); opacity:.92; }
+  .ba .why h4 { font-weight:500; font-size:1.15rem; letter-spacing:-.025em; text-align:center; margin-bottom:1rem; }
+  .ba .why ol { list-style:none; counter-reset:n; display:grid; gap:.6rem; }
+  .ba .why li { counter-increment:n; display:grid; grid-template-columns:1.7rem 1fr; padding:.75rem .85rem; border-radius:12px; background:var(--soft); font-size:.9rem; line-height:1.4; }
+  .ba .why li::before { content:counter(n, decimal-leading-zero); font-family:var(--mono); font-size:.68rem; color:var(--red); padding-top:.15rem; }
+  .ba .why li s { text-decoration:none; color:var(--mute); display:block; font-size:.82rem; }
+  .ba .why li s::before { content:"Was: "; }
+
+  /* Screens marquee */
+  .reel { border:1px solid var(--line); border-radius:20px; overflow:hidden; padding:1.5rem 0 1.25rem; background:#fff; }
+  .reel .track { display:flex; gap:1.25rem; width:max-content; animation:reel 60s linear infinite; }
+  .reel:hover .track { animation-play-state:paused; }
+  .reel figure { width:170px; flex:none; }
+  .reel figure img { width:100%; height:auto; cursor:zoom-in; }
+  .reel figcaption { margin-top:.6rem; text-align:center; color:var(--mute); }
+  @keyframes reel { to { transform:translateX(calc(-50% - .625rem)); } }
+
+  .rtl { display:grid; grid-template-columns:auto auto 1fr; gap:1.5rem; margin-top:1.25rem; align-items:center; border:1px solid var(--line); border-radius:22px; padding:1.25rem 1.5rem; background:#fff; }
+  .rtl .pts { padding:.5rem 0 .5rem 1rem; display:grid; gap:.9rem; align-content:center; }
+  .rtl .pt { border-left:2px solid var(--red); padding-left:.8rem; }
+  .rtl .pts h4 { font-weight:500; font-size:1.15rem; letter-spacing:-.025em; }
+  .rtl .pt b { display:block; font-weight:500; font-size:.95rem; }
+  .rtl .pt p { color:var(--ink2); font-size:.9rem; line-height:1.42; }
+  .rtl .ps { font-size:.8rem; color:var(--mute); border-top:1px dashed #d6d6d6; padding-top:.7rem; line-height:1.4; }
+
+  /* Impact */
+  .impact { display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
+  .im { border-top:2px solid var(--fg); padding-top:.9rem; }
+  .im:first-child { border-color:var(--red); }
+  .im b { display:block; font-weight:500; font-size:clamp(1.9rem,3vw,2.8rem); letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums; }
+  .im .lb { display:block; margin-top:.55rem; font-weight:500; font-size:.95rem; }
+  .im .fx { display:flex; align-items:center; gap:.45rem; margin-top:.35rem; color:var(--mute); }
+  .im .fx s { text-decoration:none; color:#b3b3b3; }
+  .im .fx strong { color:var(--fg); font-weight:500; }
+  .take { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  .tk { border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.15rem 1.2rem; }
+  .tk .mono { color:var(--mute); }
+  .tk h4 { margin-top:1.4rem; font-weight:500; font-size:1rem; letter-spacing:-.02em; line-height:1.2; }
+  .tk p { margin-top:.35rem; color:var(--ink2); font-size:.86rem; line-height:1.42; }
+  .tk.lead1 { border:1.5px solid transparent; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#1fb5c9,#c4161c 55%,#f2a51a) border-box; }
+  .close { margin-top:3rem; display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem; }
+  .close p { grid-column:4/12; font-weight:500; font-size:clamp(1.35rem,2.2vw,2rem); letter-spacing:-.035em; line-height:1.18; }
+  .close p .w { opacity:.15; transition:opacity .5s; }
+  .close p .w.on { opacity:1; }
+
+  .lb { position:fixed; inset:0; z-index:180; background:rgba(10,10,10,.92); display:grid; place-items:center; padding:4vh 4vw; opacity:0; pointer-events:none; transition:opacity .4s; cursor:zoom-out; }
+  .lb.on { opacity:1; pointer-events:auto; }
+  .lb img { max-width:100%; max-height:90vh; border-radius:24px; transform:scale(.94); transition:transform .5s var(--ease); }
+  .lb.on img { transform:none; }
+
+  .next { display:block; margin-top:16vh; border-top:1px solid var(--fg); padding:1.1rem 0 0; }
+  .next .row { display:flex; justify-content:space-between; color:var(--mute); }
+  .next .big { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:2.25rem 0 3rem; }
+  .next h3 { font-weight:500; font-size:clamp(2.4rem,6vw,5.5rem); letter-spacing:-.06em; line-height:.9; transition:color .4s; }
+  .next .thumb { flex:0 0 auto; width:min(22vw,280px); aspect-ratio:4/3; overflow:hidden; border-radius:12px; background:#f2f2f2; }
+  .next .thumb img { width:100%; height:100%; object-fit:cover; filter:grayscale(1); scale:1.08; transition:filter .7s, scale 1.2s var(--ease); }
+  .next:hover h3 { color:var(--red); }
+  .next:hover .thumb img { filter:none; scale:1; }
+  .foot2 { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line); padding:1rem 0 2rem; }
+  .foot2 a:hover { color:var(--red); }
+
+  .rv { opacity:0; transform:translateY(30px); transition:opacity 1s, transform 1s var(--ease); }
+  .rv.in { opacity:1; transform:none; }
+
+  @media (max-width:1100px) {
+    .take { grid-template-columns:1fr 1fr; }
+    .ba, .rtl { grid-template-columns:1fr 1fr; }
+    .ba .why { grid-column:1/-1; order:3; }
+    .rtl .pts { grid-column:1/-1; }
+  }
+  @media (max-width:900px) {
+    .pitch { display:none; }
+    .wrap { padding-right:var(--gut); }
+    header.top nav .hide-sm { display:none; }
+    .hero { grid-template-columns:1fr; min-height:auto; padding-top:5.5rem; }
+    .hero .l, .hero .r { grid-column:1; }
+    .facts, .outcome, .impact { grid-template-columns:1fr 1fr; }
+    .facts div + div { border-left:0; padding-left:0; }
+    .facts div { border-bottom:1px solid var(--line); }
+    .close p { grid-column:1/-1; }
+    .how, .stats, .methods, .pains, .feats { grid-template-columns:1fr; }
+    .sk { grid-template-columns:1fr 1fr; grid-auto-rows:170px; }
+    .sk .s1 { grid-column:1/-1; }
+    .sk .s4 { grid-column:1/-1; grid-row:span 2; }
+    .how > div + div { border-left:0; border-top:1px solid var(--line); }
+        .gantt { overflow-x:auto; }
+    .gantt .wk, .gantt .rows { min-width:680px; }
+    .persona { grid-template-columns:1fr; }
+    .persona .top { grid-template-columns:72px 1fr; align-items:start; }
+    .persona .pphoto { width:72px; }
+    .ph img { width:100%; max-width:170px; }
+    .turn .seam { width:60%; right:-30%; opacity:.45; }
+    .next .thumb { display:none; }
+  }
+  @media (max-width:600px) { .stage .c1 { display:none; } .stage .c2 { top:auto; bottom:6%; right:5%; } .stage .c2 b { font-size:1.2rem; } }
+  @media (max-width:520px) { .take, .impact, .outcome { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) {
+    .hero h1 .ln > span, .rv, .stage, .stage .p, .stage .chip, .bar { transform:none !important; opacity:1 !important; transition:none !important; clip-path:none !important; }
+    .close p .w { opacity:1; }
+    .curtain { display:none; }
+    .reel { overflow-x:auto; } .reel .track { animation:none; }
+  }
+
+  /* ---- Tjwaal ---- */
+  .stage.tj { background:#2b3d91; aspect-ratio:1392/816; }
+  .stage.tj > img.cv { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; scale:1.06; transition:scale 2s var(--ease); transform:translateY(calc(var(--py) * .35px)); }
+  .ready .stage.tj > img.cv { scale:1; }
+  .stage.tj .c1 { top:auto; bottom:8%; left:5%; }
+  .stage.tj .c1 i { background:conic-gradient(from 200deg,#2bc4b4,#2b3d91,#2bc4b4); border-radius:50%; }
+  .stage.tj .c2 { top:auto; bottom:8%; right:5%; }
+  .stage.tj .c2 b { color:#2b3d91; }
+  .finds { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .fd { border:1px solid var(--line); border-radius:16px; padding:1rem 1.1rem 1.1rem; background:#fff; }
+  .fd .mono { color:var(--red); }
+  .fd p { margin-top:.7rem; font-size:.92rem; line-height:1.45; color:var(--ink2); }
+  .fd p b { color:var(--fg); font-weight:500; }
+  .panel { border:1px solid var(--line); border-radius:22px; background:#f6f7fd; padding:clamp(.75rem,2vw,1.5rem); }
+  .panel img { width:100%; border-radius:12px; cursor:zoom-in; }
+  .panel figcaption { margin-top:.8rem; color:var(--mute); text-align:center; }
+  .panel.narrow { max-width:820px; margin-left:auto; margin-right:auto; }
+  .duo2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start; }
+  .sk.tj { grid-auto-rows:220px; }
+  .sk.tj .s1 { grid-column:1/3; } .sk.tj .s2 { grid-column:3; } .sk.tj .s3 { grid-column:1/-1; }
+  .sol { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .sl { border:1px solid var(--line); border-radius:20px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+  .sl .pic { background:#f6f7fd; height:340px; display:flex; align-items:center; justify-content:center; padding:1rem; border-bottom:1px solid var(--line); overflow:hidden; }
+  .sl .pic img { max-height:100%; max-width:100%; object-fit:contain; cursor:zoom-in; transition:transform 1s var(--ease); }
+  .sl:hover .pic img { transform:scale(1.03); }
+  .sl .tx { padding:1.1rem 1.25rem 1.25rem; }
+  .sl .no { display:flex; justify-content:space-between; color:var(--mute); }
+  .sl h4 { margin-top:.5rem; font-weight:500; font-size:1.12rem; letter-spacing:-.025em; }
+  .sl p { margin-top:.35rem; color:var(--ink2); font-size:.92rem; line-height:1.45; }
+  .ab2 { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:1.5rem; align-items:center; border:1px solid var(--line); border-radius:22px; padding:1.25rem; background:#fff; }
+  .ab2 + .ab2 { margin-top:1.25rem; }
+  .ab2 .pic { background:#f6f7fd; border-radius:16px; padding:.75rem; }
+  .ab2 .pic img { width:100%; cursor:zoom-in; border-radius:10px; }
+  .ab2 h4 { font-weight:500; font-size:1.2rem; letter-spacing:-.025em; }
+  .ab2 .vs { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem; }
+  .ab2 .v { border-radius:14px; padding:.85rem .95rem; background:var(--soft); }
+  .ab2 .v.win { background:var(--fg); color:#fff; }
+  .ab2 .v .mono { display:flex; justify-content:space-between; color:var(--mute); }
+  .ab2 .v.win .mono { color:#9a9a9a; }
+  .ab2 .v.win .mono em { font-style:normal; color:#7de0d4; }
+  .ab2 .v ul { list-style:none; margin-top:.6rem; display:grid; gap:.35rem; font-size:.88rem; line-height:1.35; }
+  .ab2 .v ul b { font-weight:500; }
+  .ab2 .concl { margin-top:1rem; font-size:.92rem; line-height:1.5; color:var(--ink2); border-left:2px solid var(--red); padding-left:.85rem; }
+  @media (max-width:1100px) { .ab2 { grid-template-columns:1fr; } }
+  @media (max-width:900px) { .finds, .sol, .duo2 { grid-template-columns:1fr; } .sl .pic { height:260px; } .sk.tj { grid-template-columns:1fr 1fr; grid-auto-rows:160px; } .sk.tj .s1 { grid-column:1/-1; } .sk.tj .s2 { grid-column:1/-1; } }
+  @media (max-width:520px) { .ab2 .vs { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="curtain" id="curtain"><span class="t" id="curtainT">Tjwaal</span></div>
+<div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<nav class="pitch" id="pitch" aria-label="Chapters">
+  <div class="strip"></div><div class="mid"></div><div class="trail" id="trail"></div><div class="dot" id="dot"></div>
+  <div class="crease t"></div><div class="crease b"></div>
+</nav>
+
+<div class="cursor" id="cursor"><span>Next</span></div>
+
+<header class="top mono">
+  <a href="./" class="logo" data-go><i></i>Ozeer Ahmad</a>
+  <nav><a href="work.html" data-go>← All work</a><a href="case-farabi.html" class="hide-sm" data-go>Next →</a></nav>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero" data-yard="Intro">
+      <div class="l">
+        <div class="kick mono"><span class="pill">Case study</span><span class="app"><img src="assets/tjwaal/logo.png" alt="">Tjwaal · Travel · Mobile</span></div>
+        <h1><span class="ln"><span>Tjwaal Travel Booking App</span></span><span class="ln"><span>Flights, hotels and packages in one app<span style="color:var(--red)">.</span></span></span></h1>
+        <p class="sub">Travellers were juggling several apps to plan one trip. I designed Tjwaal to bring flights, hotels and travel packages into one simple booking flow, then used A/B tests to pick the layouts that worked best.</p>
+      </div>
+      <div class="r"><div class="stage tj" id="stage">
+        <a class="tag mono" href="https://www.behance.net/gallery/212956999/Travel-Booking-App-Case-Study" target="_blank" rel="noopener">Full case on Behance ↗</a>
+        <img class="cv" src="assets/tjwaal/hero.jpg" alt="Tjwaal app home screen: Let’s book your next trip">
+        <span class="chip c1"><i></i>A/B tested with real users</span>
+        <span class="chip c2"><b>+30%</b><span>booking conversion</span></span>
+      </div></div>
+    </section>
+
+    <div class="facts rv">
+      <div><span class="mono">Role</span><b>User research, UI, testing</b></div>
+      <div><span class="mono">Timeline</span><b>2 months · May–Jun 2024</b></div>
+      <div><span class="mono">Industry</span><b>Travel booking</b></div>
+      <div><span class="mono">Platform</span><b>Mobile app · iOS</b></div>
+    </div>
+
+    <div class="outcome rv">
+      <div class="k"><b>+<span data-count="35">35</span>%</b><span>Engagement with <em>Packages</em></span></div>
+      <div class="k"><b>+<span data-count="40">40</span>%</b><span>Click-through on <em>home buttons</em></span></div>
+      <div class="k"><b>+<span data-count="30">30</span>%</b><span>Booking conversion on <em>flight results</em></span></div>
+      <div class="k"><b>+<span data-count="45">45</span>%</b><span>User satisfaction score</span></div>
+    </div>
+
+    <!-- 01 PROBLEM -->
+    <section class="ch" data-yard="Problem">
+      <div class="ch-head rv"><span class="n mono"><b>01</b>·<span>Problem</span></span><div class="tx"><h2>One trip, too many apps<span class="rd">.</span></h2><p>I reviewed popular travel apps and found the same three problems again and again. Each one made booking feel <strong>slower and less trustworthy</strong> than it should.</p></div></div>
+      <div class="block methods rv">
+        <div><span class="mono">01</span><b>Fragmented booking</b><span>Flights, hotels and activities lived on different platforms, so people switched apps to find a good deal.</span></div>
+        <div><span class="mono">02</span><b>Cluttered screens</b><span>Too much information at once raised the effort of every booking step.</span></div>
+        <div><span class="mono">03</span><b>Complex navigation</b><span>Key services and features were hard to find in the middle of a booking.</span></div>
+      </div>
+      <figure class="block panel rv"><img src="assets/tjwaal/problem.jpg" alt="Competitor travel apps reviewed" loading="lazy" data-zoom><figcaption class="mono">Competitor apps I reviewed: busy search screens and boarding flows</figcaption></figure>
+    </section>
+
+    <!-- 02 RESEARCH -->
+    <section class="ch" data-yard="Research">
+      <div class="ch-head rv"><span class="n mono"><b>02</b>·<span>Research</span></span><div class="tx"><h2>What travellers told us<span class="rd">.</span></h2><p>Surveys, interviews and usability tests showed six clear patterns. They became the brief for every screen.</p></div></div>
+      <div class="block methods rv">
+        <div><span class="mono">Method 01</span><b>Surveys</b><span>How people plan and book a trip today</span></div>
+        <div><span class="mono">Method 02</span><b>Interviews</b><span>Where booking breaks down, and why</span></div>
+        <div><span class="mono">Method 03</span><b>Usability tests</b><span>Watching real bookings in existing apps</span></div>
+      </div>
+      <div class="block finds">
+        <div class="fd rv"><span class="mono">Finding 01</span><p><b>Bookings are spread out.</b> Managing trips across several platforms is frustrating.</p></div>
+        <div class="fd rv"><span class="mono">Finding 02</span><p><b>Recommendations feel generic.</b> They don’t match personal preferences.</p></div>
+        <div class="fd rv"><span class="mono">Finding 03</span><p><b>Paths are unclear.</b> Busy screens hide the option people are looking for.</p></div>
+        <div class="fd rv"><span class="mono">Finding 04</span><p><b>Hidden fees break trust.</b> Unclear fare breakdowns cause doubt.</p></div>
+        <div class="fd rv"><span class="mono">Finding 05</span><p><b>Trips are hard to coordinate.</b> Flights, hotels and activities are booked separately.</p></div>
+        <div class="fd rv"><span class="mono">Finding 06</span><p><b>Help comes too late.</b> People want real-time support while booking.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 PEOPLE -->
+    <section class="ch" data-yard="People">
+      <div class="ch-head rv"><span class="n mono"><b>03</b>·<span>Empathy &amp; persona</span></span><div class="tx"><h2>Designing for Ahmed<span class="rd">.</span></h2><p>An empathy map turned the research into what travellers say, think, do and feel. From it came our main persona.</p></div></div>
+      <figure class="block panel narrow rv"><img src="assets/tjwaal/empathy.jpg" alt="Empathy map: says, thinks, does, feels" loading="lazy" data-zoom><figcaption class="mono">Empathy map · says, thinks, does, feels</figcaption></figure>
+      <div class="block persona rv">
+        <div class="top"><div class="pphoto"><img src="assets/tjwaal/persona-photo.jpg" alt="Persona photo"></div>
+          <div><span class="mono tag2">Primary persona</span><h4>Ahmed Al-Mansoori</h4><span class="meta">35 · Sales executive · Riyadh</span>
+          <p class="bio">Travels often for business and family holidays. He wants one app for every part of a trip, but finds most travel apps complicated or full of hidden costs.</p></div></div>
+        <div class="col neg"><h5>Pain points</h5><ul><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#f3d6d7"/><path d="M7 7l6 6M13 7l-6 6" stroke="#c4161c" stroke-width="1.6" stroke-linecap="round"/></svg>Hidden fees</li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#f3d6d7"/><path d="M7 7l6 6M13 7l-6 6" stroke="#c4161c" stroke-width="1.6" stroke-linecap="round"/></svg>Several apps for one trip</li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#f3d6d7"/><path d="M7 7l6 6M13 7l-6 6" stroke="#c4161c" stroke-width="1.6" stroke-linecap="round"/></svg>No saved preferences</li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#f3d6d7"/><path d="M7 7l6 6M13 7l-6 6" stroke="#c4161c" stroke-width="1.6" stroke-linecap="round"/></svg>Complicated interfaces</li></ul></div>
+        <div class="col pos"><h5>Goals</h5><ul><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#0a0a0a"/><path d="M6.2 10.3l2.4 2.4 5.2-5.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Quick, all-in-one booking</li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#0a0a0a"/><path d="M6.2 10.3l2.4 2.4 5.2-5.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Personal recommendations</li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#0a0a0a"/><path d="M6.2 10.3l2.4 2.4 5.2-5.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Family-friendly deals</li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#0a0a0a"/><path d="M6.2 10.3l2.4 2.4 5.2-5.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Real-time support</li></ul></div>
+      </div>
+    </section>
+
+    <div class="turn rv"><span class="seam" aria-hidden="true"></span><span class="mono"><i></i>Key insight</span>
+      <q>Travellers don’t want <em>five apps</em> for one trip. They want <em>one place</em> to book all of it.</q>
+      <p class="foot">This shaped the whole app: flights, hotels and packages share one home screen and one booking flow.</p>
+    </div>
+
+    <!-- 04 SKETCH -->
+    <section class="ch" data-yard="Sketches">
+      <div class="ch-head rv"><span class="n mono"><b>04</b>·<span>Flows &amp; sketches</span></span><div class="tx"><h2>Mapping the journey before drawing it<span class="rd">.</span></h2><p>I mapped the login, flight and hotel flows first, then sketched the screens on paper and turned them into low-fidelity wireframes.</p></div></div>
+      <figure class="block panel rv"><img src="assets/tjwaal/flow-login.jpg" alt="Login and onboarding user flow" loading="lazy" data-zoom><figcaption class="mono">User flow · login and onboarding</figcaption></figure>
+      <div class="block sk tj">
+        <figure class="s1 rv"><img src="assets/tjwaal/sk-1.jpg" alt="Ozeer sketching the app screens" loading="lazy" data-zoom><figcaption class="mono">That’s me, sketching the screens</figcaption></figure>
+        <figure class="s2 rv"><img src="assets/tjwaal/sk-2.jpg" alt="Paper wireframes" loading="lazy" data-zoom><figcaption class="mono">Paper wireframes</figcaption></figure>
+        <figure class="s3 rv"><img src="assets/tjwaal/sk-3.jpg" alt="Close-up of the sketched screens" loading="lazy" data-zoom><figcaption class="mono">Every key screen, sketched first</figcaption></figure>
+      </div>
+      <figure class="block panel narrow rv"><img src="assets/tjwaal/lofi.jpg" alt="Low-fidelity wireframes" loading="lazy" data-zoom><figcaption class="mono">Low-fidelity wireframes · structure before colour</figcaption></figure>
+    </section>
+
+    <!-- 05 SOLUTION -->
+    <section class="ch" data-yard="Solution">
+      <div class="ch-head rv"><span class="n mono"><b>05</b>·<span>Solution</span></span><div class="tx"><h2>Four ideas, each fixing a problem<span class="rd">.</span></h2><p>Every feature answers a finding from research. The handwritten notes are my design annotations.</p></div></div>
+      <div class="block sol">
+        <div class="sl rv"><div class="pic"><img src="assets/tjwaal/sol-home.jpg" alt="Annotated home screen" loading="lazy" data-zoom></div><div class="tx"><div class="no mono"><span>01</span><span class="r">Core</span></div><h4>One home for every booking</h4><p>Hotels, flights and packages sit side by side, with offers up front and a bottom bar for quick navigation.</p></div></div>
+        <div class="sl rv"><div class="pic"><img src="assets/tjwaal/sol-flights.jpg" alt="Annotated flight results" loading="lazy" data-zoom></div><div class="tx"><div class="no mono"><span>02</span><span>Clarity</span></div><h4>Flight results you can compare</h4><p>Ticket-style cards, sticky filters and sorting help people compare airlines, times and fares at a glance.</p></div></div>
+        <div class="sl rv"><div class="pic"><img src="assets/tjwaal/sol-packages.jpg" alt="Packages entry on the home screen" loading="lazy" data-zoom></div><div class="tx"><div class="no mono"><span>03</span><span>Differentiator</span></div><h4>Packages as the selling point</h4><p>Flights and hotels bundled into one booking, so a whole trip takes a single step.</p></div></div>
+        <div class="sl rv"><div class="pic"><img src="assets/tjwaal/sol-offers.jpg" alt="Offers tab in the bottom bar" loading="lazy" data-zoom></div><div class="tx"><div class="no mono"><span>04</span><span>Navigation</span></div><h4>Clear paths, offers one tap away</h4><p>A simple tab bar with a dedicated Offers tab keeps navigation easy, even for first-time users.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 06 TESTING -->
+    <section class="ch" data-yard="Testing">
+      <div class="ch-head rv"><span class="n mono"><b>06</b>·<span>Testing</span></span><div class="tx"><h2>Letting users pick the winner<span class="rd">.</span></h2><p>I tested the prototype with 5–8 users, in person and remotely, and ran A/B tests on the two most important screens.</p></div></div>
+      <div class="block ab2 rv">
+        <div class="pic"><img src="assets/tjwaal/ab-home.jpg" alt="Home screen, version A and version B" loading="lazy" data-zoom></div>
+        <div><h4>Home screen</h4>
+          <div class="vs">
+            <div class="v"><span class="mono"><span>Version A</span></span><ul><li><b>20% slower</b> navigation</li><li><b>15% fewer</b> hotel taps</li><li><b>10% lower</b> secondary CTR</li></ul></div>
+            <div class="v win"><span class="mono"><span>Version B</span><em>Winner</em></span><ul><li><b>35% more</b> package engagement</li><li><b>20% faster</b> navigation</li><li><b>40% higher</b> CTR on buttons</li></ul></div>
+          </div>
+          <p class="concl">Showing offers and a prominent Packages button gave more visible choices and a smoother flow.</p>
+        </div>
+      </div>
+      <div class="ab2 rv">
+        <div class="pic"><img src="assets/tjwaal/ab-flight.jpg" alt="Flight results, version A and version B" loading="lazy" data-zoom></div>
+        <div><h4>Flight results</h4>
+          <div class="vs">
+            <div class="v win"><span class="mono"><span>Version A</span><em>Winner</em></span><ul><li><b>45% higher</b> satisfaction</li><li><b>20% faster</b> time on page</li><li><b>30% higher</b> booking conversion</li></ul></div>
+            <div class="v"><span class="mono"><span>Version B</span></span><ul><li><b>30% lower</b> satisfaction</li><li><b>25% longer</b> time on page</li><li><b>15% lower</b> conversion</li></ul></div>
+          </div>
+          <p class="concl">The cleaner card layout, simple filters and easy flight editing led to faster decisions and more bookings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 FINAL UI -->
+    <section class="ch" data-yard="Screens">
+      <div class="ch-head rv"><span class="n mono"><b>07</b>·<span>Final UI</span></span><div class="tx"><h2>From splash screen to booking confirmed<span class="rd">.</span></h2><p>High-fidelity screens built on the wireframes, with one set of colours, type and components. Click a set to enlarge it.</p></div></div>
+      <div class="block duo2">
+        <figure class="panel rv"><img src="assets/tjwaal/hifi-login.jpg" alt="Login and onboarding screens" loading="lazy" data-zoom><figcaption class="mono">Onboarding &amp; login</figcaption></figure>
+        <figure class="panel rv"><img src="assets/tjwaal/hifi-hotel.jpg" alt="Hotel booking screens" loading="lazy" data-zoom><figcaption class="mono">Hotel booking</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 08 IMPACT -->
+    <section class="ch" data-yard="Impact">
+      <div class="ch-head rv"><span class="n mono"><b>08</b>·<span>Impact</span></span><div class="tx"><h2>What the tests showed<span class="rd">.</span></h2><p>The winning layouts beat the alternatives on every measure we tracked.</p></div></div>
+      <div class="block impact">
+        <div class="im rv"><b>+<span data-count="35">35</span>%</b><span class="lb">Package engagement</span><span class="fx mono">Home, version B</span></div>
+        <div class="im rv"><b>+<span data-count="40">40</span>%</b><span class="lb">Button click-through</span><span class="fx mono">Home, version B</span></div>
+        <div class="im rv"><b>+<span data-count="30">30</span>%</b><span class="lb">Booking conversion</span><span class="fx mono">Flights, version A</span></div>
+        <div class="im rv"><b>+<span data-count="45">45</span>%</b><span class="lb">Satisfaction score</span><span class="fx mono">Flights, version A</span></div>
+      </div>
+      <div class="block take">
+        <div class="tk lead1 rv"><span class="mono r">Learning 01</span><h4>One app beats five</h4><p>Bringing every booking into one flow was the biggest win for travellers.</p></div>
+        <div class="tk rv"><span class="mono">Learning 02</span><h4>Test, don’t guess</h4><p>A/B tests settled debates quickly and with real numbers.</p></div>
+        <div class="tk rv"><span class="mono">Learning 03</span><h4>Clean cards convert</h4><p>Clear structure on flight results lifted bookings by 30%.</p></div>
+        <div class="tk rv"><span class="mono">Learning 04</span><h4>Make the unique part visible</h4><p>A prominent Packages button lifted engagement by 35%.</p></div>
+      </div>
+      <div class="close"><p id="closeP">Good travel design removes the planning stress, so the trip can start before the flight.</p></div>
+    </section>
+
+    <a class="next" id="next" href="case-farabi.html" data-go>
+      <div class="row mono"><span>Back to the start</span><span>01 · Healthcare</span></div>
+      <div class="big"><h3>AI-Powered Healthcare App</h3><div class="thumb"><img src="assets/healthcare/cover-phone.jpg" alt="" loading="lazy"></div></div>
+    </a>
+
+    <div class="foot2 mono">
+      <span>© 2026 Ozeer Ahmad</span>
+      <span>🇵🇰 Pakistan</span>
+      <span><a href="https://www.linkedin.com/in/uzairahmad92" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.behance.net/blackbastedf4d" target="_blank" rel="noopener">Behance</a> · <a href="https://x.com/UzairAh46697779" target="_blank" rel="noopener">X</a></span>
+    </div>
+  </div>
+</main>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v,a,b) => Math.min(b, Math.max(a, v)), lerp = (a,b,t) => a + (b-a)*t;
+
+  const cp = $('#closeP');
+  cp.innerHTML = cp.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+  const words = $$('#closeP .w');
+
+  const lb = $('#lb');
+  $$('[data-zoom]').forEach(im => im.addEventListener('click', () => { $('#lbImg').src = im.src; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+
+  let lenis = null;
+  if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .085 });
+
+  const curtain = $('#curtain');
+  requestAnimationFrame(() => setTimeout(() => { curtain.classList.add('out'); document.body.classList.add('ready'); }, reduce ? 0 : 350));
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => {
+    if (reduce || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    $('#curtainT').textContent = a.id === 'next' ? 'Farabi HR' : 'Ozeer Ahmad';
+    curtain.classList.remove('out'); curtain.classList.add('in');
+    requestAnimationFrame(() => requestAnimationFrame(() => curtain.classList.remove('in')));
+    setTimeout(() => location.href = href, 900);
+  }));
+  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.add('out'); });
+
+  const cur = $('#cursor'); let cx = -100, cy = -100, tx = -100, ty = -100;
+  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+  const nextEl = $('#next');
+  nextEl.addEventListener('mouseenter', () => cur.classList.add('view'));
+  nextEl.addEventListener('mouseleave', () => cur.classList.remove('view'));
+  $$('a:not(.next), button, [data-zoom]').forEach(el => { el.addEventListener('mouseenter', () => cur.classList.add('hide')); el.addEventListener('mouseleave', () => cur.classList.remove('hide')); });
+
+  const count = el => {
+    const to = +el.dataset.count, suf = el.textContent.replace(/[\d.]/g, '');
+    if (reduce) return; const t0 = performance.now();
+    const step = t => { const k = clamp((t - t0) / 1400, 0, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    el.querySelectorAll('[data-count]').forEach(count);
+  }), { threshold: .2 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  const pitch = $('#pitch'), trail = $('#trail'), dot = $('#dot');
+  const secs = $$('[data-yard]');
+  const yards = secs.map(s => { const y = document.createElement('button'); y.className = 'yard mono'; y.textContent = s.dataset.yard; y.addEventListener('click', () => lenis ? lenis.scrollTo(s, { duration: 1.6 }) : s.scrollIntoView({ behavior: 'smooth' })); pitch.appendChild(y); return y; });
+  /* Evenly spaced labels; the ball follows the reading position between them */
+  yards.forEach((y, k) => { y.style.top = (k / (yards.length - 1)) * 100 + '%'; });
+  let tops = [];
+  const measure = () => { tops = secs.map(s => s.getBoundingClientRect().top + scrollY); };
+  addEventListener('resize', measure); addEventListener('load', measure); measure();
+
+  const stage = $('#stage'); let q = 0;
+  function frame(t) {
+    if (lenis) lenis.raf(t);
+    cx = lerp(cx, tx, .2); cy = lerp(cy, ty, .2);
+    cur.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+    const y = scrollY + innerHeight * .4;
+    let k = 0; while (k < tops.length - 1 && tops[k + 1] <= y) k++;
+    const seg = k < tops.length - 1 ? clamp((y - tops[k]) / (tops[k + 1] - tops[k]), 0, 1) : 0;
+    const target = (k + seg) / (yards.length - 1);
+    q = lerp(q, target, .15);
+    trail.style.height = q * 100 + '%'; dot.style.top = q * 100 + '%';
+    yards.forEach((yd, i) => yd.classList.toggle('on', i === k));
+    const r = cp.getBoundingClientRect(), sp = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .3), 0, 1), lit = Math.round(sp * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit));
+    if (!reduce) { const c = stage.getBoundingClientRect(); if (c.bottom > 0 && c.top < innerHeight) stage.style.setProperty('--py', (c.top * -.18).toFixed(1)); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

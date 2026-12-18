@@ -39,6 +39,12 @@
   menuBtn && menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   site.setMenu = setMenu;
 
+  /* Arriving with #section: scroll there, then drop the # from the address */
+  if (location.hash.length > 1) {
+    const t = document.querySelector(location.hash);
+    if (t) setTimeout(() => { site.scrollTo(t); history.replaceState(null, '', location.pathname + location.search); }, 600);
+  }
+
   /* In-page anchors */
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const el = document.querySelector(a.getAttribute('href')); if (!el) return;

@@ -3,47 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ozeer Portfolio_ versions</title>
-<style>
-:root{--fg:#111;--mute:#77777c;--red:#e0242b;--ease:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;background:#f5f5f7;color:var(--fg);min-height:100vh;-webkit-font-smoothing:antialiased;padding:clamp(1.5rem,5vw,4rem)}
-header{max-width:1200px;margin:0 auto 2.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
-header h1{font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.045em;font-weight:600;line-height:1}
-header p{color:var(--mute);font-size:.95rem}
-.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
-.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border-radius:28px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px -24px rgba(0,0,0,.18);transition:transform .6s var(--ease),box-shadow .5s}
-.card:hover{transform:translateY(-6px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 40px 70px -28px rgba(0,0,0,.28)}
-.shot{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#e9e9ec}
-.shot iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
-.shot::after{content:"";position:absolute;inset:0}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem .8rem .7rem}
-.meta small{display:block;font-size:.78rem;color:var(--mute);margin-bottom:.2rem}
-.meta b{font-size:1.25rem;font-weight:600;letter-spacing:-.025em}
-.go{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f2f2f4;transition:background .3s,color .3s,transform .5s var(--ease)}
-.card:hover .go{background:var(--red);color:#fff;transform:rotate(-45deg)}
-.tag{display:inline-block;font-size:.72rem;font-weight:500;padding:.25rem .6rem;border-radius:99px;background:#f2f2f4;margin-left:.5rem;vertical-align:middle}
-@media (max-width:760px){.grid{grid-template-columns:1fr}}
-</style>
+<title>Ozeer Ahmad — Senior Product Designer, Pakistan</title>
+<script src="fx.js?v=3"></script>
+<meta name="description" content="Ozeer Ahmad, Senior Product Designer in Pakistan. AI-first products with perfect line & length.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%22.35%22 cy=%22.3%22%3E%3Cstop offset=%220%22 stop-color=%22%23e0464b%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23c4161c%22/%3E%3Cstop offset=%221%22 stop-color=%22%236d080c%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M11 3c5 7 5 19 0 26M15 2.5c5 7.5 5 19.5 0 27%22 stroke=%22%23fff%22 stroke-opacity=%22.8%22 stroke-width=%221.2%22 fill=%22none%22 stroke-dasharray=%221.5 1.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7f7f5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ozeer Ahmad — Senior Product Designer, Pakistan">
+<meta property="og:description" content="Ozeer Ahmad, Senior Product Designer in Pakistan. AI-first products with perfect line & length.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="ar" href="index-ar.html">
+<link rel="stylesheet" href="site.css?v=18">
 </head>
-<body>
-<header>
-  <h1>Ozeer Portfolio_</h1>
-  <p>Two landing page directions. Same cricket story.</p>
-</header>
-<div class="grid">
-  <a class="card" href="pitch/index.html">
-    <div class="shot"><iframe src="pitch/index.html" title="Preview of v1" loading="lazy" tabindex="-1"></iframe></div>
-    <div class="meta"><div><small>v1 · The Pitch <span class="tag">Black &amp; white</span></small><b>Ozeer Portfolio_ landing Page v1</b></div><span class="go">→</span></div>
-  </a>
-  <a class="card" href="v2/index.html">
-    <div class="shot"><iframe src="v2/index.html" title="Preview of v2" loading="lazy" tabindex="-1"></iframe></div>
-    <div class="meta"><div><small>v2 · Glass <span class="tag">Apple-style</span></small><b>Ozeer Portfolio_ landing Page v2</b></div><span class="go">→</span></div>
-  </a>
+<body class="is-loading">
+
+<div class="loader" id="loader">
+  <div class="row mono"><span>Ozeer Ahmad</span><span>Taking guard</span></div>
+  <div class="row"><div class="num"><span id="ld">0</span><small class="mono">/ 22 yds</small></div></div>
 </div>
+<div class="curtain out" id="curtain"><div class="row mono"><span>Ozeer Ahmad</span><span>Next over</span></div><div class="row"><span class="t"></span></div></div>
+
+<div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas class="dust-back" aria-hidden="true"></canvas>
+<canvas class="dust-front" aria-hidden="true"></canvas>
+
+<div class="ball" id="ball" aria-hidden="true">
+  <div class="ball-shadow" id="ballShadow"></div>
+  <img class="fallback" src="assets/ball-photo.png" alt="">
+  <canvas id="ballCanvas"></canvas>
+</div>
+
+<nav class="pitch" id="pitch" aria-label="Sections">
+  <div class="strip"></div><div class="mid"></div><div class="trail" id="trail"></div>
+  <div class="stumps t"><i></i><i></i><i></i></div><div class="crease t"></div>
+  <div class="crease b"></div><div class="stumps b"><i></i><i></i><i></i></div>
+  <div class="yds mono" id="yds">0 / 22 yds</div>
+</nav>
+
+<div class="cursor" id="cursor"><span>View</span></div>
+<div class="hpv" id="hpv" aria-hidden="true"><span class="cap mono" id="hpvCap"></span></div>
+<div class="tip mono" id="tip"></div>
+<div class="dock" id="dock"><span class="avail"><i class="live"></i>Available</span><a class="btn solid" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry">Let’s talk <span class="ar">→</span></a><a class="btn soft" href="assets/Ozeer-Ahmad-Resume.pdf" download>Résumé <span class="ar">↓</span></a></div>
+
+<!-- Top bar: 4 columns -->
+<header class="bar g12 mono">
+  <div class="c1"><a href="#top" class="mark"><i></i><span class="roll"><span data-t="Portfolio ’26">Portfolio ’26</span></span></a><span class="dim">Product · UX · AI</span></div>
+  <div class="c2"><a href="#work"><span class="roll"><span data-t="Work [04]">Work <sup>[04]</sup></span></span></a><a href="#about"><span class="roll"><span data-t="About">About</span></span></a></div>
+  <div class="c3"><a href="#process"><span class="roll"><span data-t="Process">Process</span></span></a><a href="#contact"><span class="roll"><span data-t="Contact">Contact</span></span></a></div>
+  <div class="c4"><span class="now"><span class="clock"></span>&nbsp;PKT · Pakistan</span><span class="lr"><a href="assets/Ozeer-Ahmad-Resume.pdf" download class="dim"><span class="roll"><span data-t="Résumé ↓">Résumé ↓</span></span></a><a href="index-ar.html" class="lang" lang="ar" hreflang="ar"><span class="roll"><span data-t="عربي">عربي</span></span></a></span></div>
+  <button class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu<span class="bars"></span></button>
+</header>
+<div class="menu" id="menu">
+  <ol>
+    <li><a href="#work">Work<span>01</span></a></li>
+    <li><a href="#about">About<span>02</span></a></li>
+    <li><a href="#process">Process<span>03</span></a></li>
+    <li><a href="#contact">Contact<span>04</span></a></li>
+    <li><a href="index-ar.html" lang="ar">عربي<span>AR</span></a></li>
+  </ol>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <h1 class="giant" aria-label="Ozeer Ahmad"><span class="gl"><span>Ozeer</span></span> <span class="gl"><span>Ahmad</span></span></h1>
+    <div class="hero-row g12">
+      <div class="hook">
+        <div class="kicker mono"><span class="f">🇵🇰</span>Senior Product Designer — Pakistan<span class="live"></span></div>
+        <p class="say" id="say">
+          I design <span class="k" data-tip="9 seasons of product design" data-shot>AI-first products</span> from Pakistan.
+          It’s <span class="k" data-tip="local"><span class="clock"></span></span> here, so I’m probably
+          <span class="k act" id="sayAct" data-shot>designing AI-first products</span>
+        </p>
+        <div class="ctas">
+          <a class="btn solid" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry">Let’s talk <span class="ar">→</span></a>
+          <a class="btn soft" href="assets/Ozeer-Ahmad-Resume.pdf" download>Download résumé <span class="ar">↓</span></a>
+        </div>
+      </div>
+      <div class="ball-home" id="ballHome"></div>
+    </div>
+    <div class="logos g12">
+      <span class="mono">Played for</span>
+      <div class="marq"><div class="track" id="logoTrack"></div></div>
+    </div>
+  </section>
+
+  <div class="wrap pr">
+    <!-- WORK -->
+    <section class="block" id="work" data-yard="Work">
+      <div class="sh g12 p-sky"><span class="mono">01 — Selected work <b>(06)</b></span><h2>Shipped for funded teams, sketched for fun<span class="rd">.</span></h2></div>
+      <div class="work" id="workGrid"></div>
+      <div class="work-more"><a class="pill mono" href="work.html" data-go="All work">All work <sup>[04]</sup> →</a></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="block" id="about" data-yard="About">
+      <div class="sh g12 p-peach"><span class="mono">02 — About</span><h2>Nine seasons. Four countries. Still not out<span class="rd">.</span></h2></div>
+      <!-- Intro: portrait card + statement -->
+      <div class="ab-intro g12">
+        <figure class="ab-card one rv">
+          <div class="ab-top mono"><span>Ozeer Ahmad</span><span>Pakistan</span></div>
+          <div class="ab-photo pt">
+            <img class="pt-img" src="assets/ozeer-portrait-tee.png" alt="Portrait of Ozeer Ahmad" width="1024" height="960">
+          </div>
+          <figcaption class="ab-bot">
+            <span class="mono"><i class="live"></i>Now</span>
+            <b>Product Designer at Farabiclinics</b>
+            <span class="mono dim"><span class="clock"></span> PKT · Pakistan</span>
+          </figcaption>
+        </figure>
+        <div class="ab-body">
+          <p class="ab-say" id="abSay">I’m Ozeer, a senior product designer based in Pakistan. Since 2017 I’ve turned complicated healthcare, fintech and SaaS systems into products people enjoy using, for teams from Pakistan to Amsterdam, Dubai and Riyadh. I lead with research and data, and I design with AI.</p>
+          <div class="ab-ways">
+            <div><span class="mono">01</span><h4>Research first</h4><p>Users and data before any pixel, so the design solves the real problem.</p></div>
+            <div><span class="mono">02</span><h4>AI-native</h4><p>I design AI features, and use AI to explore and ship faster.</p></div>
+            <div><span class="mono">03</span><h4>Systems that scale</h4><p>Design systems that keep teams fast and products consistent.</p></div>
+          </div>
+          <div class="ctas" style="opacity:1;transform:none"><a class="btn solid" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry">Work with me <span class="ar">→</span></a><a class="btn soft" href="assets/Ozeer-Ahmad-Resume.pdf" download>Download résumé <span class="ar">↓</span></a></div>
+        </div>
+      </div>
+
+      <!-- Career innings: timeline -->
+      <div class="innings rv">
+        <div class="inn-head g12"><span class="mono">Experience</span><div class="inn-scale mono"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>Now</span></div></div>
+        <ol class="inn" id="inn"></ol>
+      </div>
+
+      <div class="rows">
+        <div class="svx rv">
+          <div class="sx-head"><span class="mono sx-pill">Services</span><span class="mono sx-count">08</span></div>
+          <div class="sx-body">
+            <ol class="sx-list"><li><a href="case-farabi.html" data-go class="sx-row" data-i="0" data-cap="AI-Powered Healthcare App"><span class="mono sx-n">01</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>Product design</b></span><span class="sx-d">End-to-end, from discovery to shipped UI</span><img class="sx-th" src="assets/services/product.jpg" alt="" loading="lazy"></a></li><li><a href="case-farabi-hr.html" data-go class="sx-row" data-i="1" data-cap="Aafi · Farabi HR"><span class="mono sx-n">02</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>AI-first UX</b></span><span class="sx-d">Copilots, chat and agent flows people trust</span><img class="sx-th" src="assets/services/ai.jpg" alt="" loading="lazy"></a></li><li><a href="case-tjwaal.html" data-go class="sx-row" data-i="2" data-cap="A/B tests · Tjwaal"><span class="mono sx-n">03</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>UX research &amp; testing</b></span><span class="sx-d">Interviews, usability tests and analytics</span><img class="sx-th" src="assets/services/research.jpg" alt="" loading="lazy"></a></li><li><a href="case-farabi-hr.html" data-go class="sx-row" data-i="3" data-cap="Cream design system"><span class="mono sx-n">04</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>Design systems</b></span><span class="sx-d">Tokens and components that scale across teams</span><img class="sx-th" src="assets/services/system.jpg" alt="" loading="lazy"></a></li><li><div tabindex="0" class="sx-row" data-i="4" data-cap="Farabi Omnichannel"><span class="mono sx-n">05</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>Mobile apps</b></span><span class="sx-d">iOS and Android apps that feel native</span><img class="sx-th" src="assets/services/mobile.jpg" alt="" loading="lazy"></div></li><li><a href="case-farabi-hr.html" data-go class="sx-row" data-i="5" data-cap="Farabi HR Dashboard"><span class="mono sx-n">06</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>Web apps &amp; dashboards</b></span><span class="sx-d">Dense data made calm and clear</span><img class="sx-th" src="assets/services/webapp.jpg" alt="" loading="lazy"></a></li><li><div tabindex="0" class="sx-row" data-i="6" data-cap="This website"><span class="mono sx-n">07</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>Websites</b></span><span class="sx-d">Marketing sites in Framer and Webflow</span><img class="sx-th" src="assets/services/website.jpg" alt="" loading="lazy"></div></li><li><a href="case-tjwaal.html" data-go class="sx-row" data-i="7" data-cap="Tjwaal Travel App"><span class="mono sx-n">08</span><span class="sx-t"><i class="sx-ar" aria-hidden="true">→</i><b>Brand identity</b></span><span class="sx-d">Logos, type and colour that hold together</span><img class="sx-th" src="assets/services/brand.jpg" alt="" loading="lazy"></a></li></ol>
+            <div class="sx-pv" aria-hidden="true"><div class="sx-fr"><img src="assets/services/product.jpg" alt="" loading="lazy" class="on"><img src="assets/services/ai.jpg" alt="" loading="lazy"><img src="assets/services/research.jpg" alt="" loading="lazy"><img src="assets/services/system.jpg" alt="" loading="lazy"><img src="assets/services/mobile.jpg" alt="" loading="lazy"><img src="assets/services/webapp.jpg" alt="" loading="lazy"><img src="assets/services/website.jpg" alt="" loading="lazy"><img src="assets/services/brand.jpg" alt="" loading="lazy"></div><span class="mono sx-cap"><i>From</i> <b>AI-Powered Healthcare App</b></span></div>
+          </div>
+        </div>
+        <div class="r g12 rv"><span class="mono">Toolkit</span>
+          <div class="v tools" id="tools"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="block hzs" id="process" data-yard="Process">
+      <div class="hz-pin">
+        <div class="sh g12 p-lilac"><span class="mono">03 — Process <b id="overc">0 / 6</b></span><h2>How I bowl an over<span class="rd">.</span></h2></div>
+        <div class="hz-view">
+          <div class="hz-track" id="over">
+            <article class="b p-rose"><div class="bt"><span class="n">01</span><span class="mono">Ball 1</span></div><div class="bb"><h4>Read the pitch</h4><p>Research and context before any pixel</p><span class="mono out">Interviews · Analytics · Audits</span></div></article>
+            <article class="b p-peach"><div class="bt"><span class="n">02</span><span class="mono">Ball 2</span></div><div class="bb"><h4>Set the field</h4><p>Goals and user needs become one strategy</p><span class="mono out">Personas · Journeys · KPIs</span></div></article>
+            <article class="b p-butter"><div class="bt"><span class="n">03</span><span class="mono">Ball 3</span></div><div class="bb"><h4>Mark the crease</h4><p>Flows and wireframes while change is cheap</p><span class="mono out">User flows · Wireframes · IA</span></div></article>
+            <article class="b p-mint"><div class="bt"><span class="n">04</span><span class="mono">Ball 4</span></div><div class="bb"><h4>Net session</h4><p>Real prototypes in Figma and Protopie</p><span class="mono out">Hi-fi UI · Prototypes · Motion</span></div></article>
+            <article class="b p-sky"><div class="bt"><span class="n">05</span><span class="mono">Ball 5</span></div><div class="bb"><h4>Review</h4><p>Test, read the data, adjust without ego</p><span class="mono out">Usability tests · A/B · Metrics</span></div></article>
+            <article class="b p-lilac"><div class="bt"><span class="n">06</span><span class="mono">Ball 6</span></div><div class="bb"><h4>Ship</h4><p>Delivered with a design system behind it</p><span class="mono out">Design system · Handoff · QA</span></div></article>
+          </div>
+          <div class="hz-lane" aria-hidden="true">
+            <i class="hz-line"></i><i class="hz-fill"></i>
+            <i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i><i class="hz-crease"></i>
+            <i class="hz-shadow"></i><img class="hz-ball" src="assets/ball-photo.png" alt="">
+            <span class="mono hz-hint">Scroll →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIGURES -->
+    <section class="block" id="figures" data-yard="Numbers">
+      <div class="sh g12 p-mint"><span class="mono">04 — Career figures</span><h2>2017 — now<span class="rd">.</span></h2></div>
+      <div class="board rv" role="group" aria-label="Career scorecard">
+        <div class="bd-top mono"><span>Career scorecard</span><span class="bd-live"><i></i>Innings in progress</span></div>
+        <div class="bd-row"><div class="bd-c"><span class="mono bd-l">Years in design</span><b data-roll="9" aria-label="9"></b><span class="bd-n">Since 2017</span></div><div class="bd-c"><span class="mono bd-l">Teams</span><b data-roll="8" aria-label="8"></b><span class="bd-n">Healthcare, fintech and SaaS</span></div><div class="bd-c"><span class="mono bd-l">Countries</span><b data-roll="4" aria-label="4"></b><span class="bd-n">Pakistan, Saudi Arabia, UAE, Netherlands</span></div><div class="bd-c"><span class="mono bd-l">Best satisfaction lift</span><b data-roll="+21%" aria-label="+21%"></b><span class="bd-n">Highest score so far</span></div></div>
+      </div>
+      <div class="nets rv"><div class="nets-copy"><span class="mono">Drinks break</span><h3>Face an over before you go</h3><p>Space or tap to swing. Leave the high bouncers, time it for a six.</p></div><div class="nets-frame"><div class="game" data-cricket data-inline tabindex="0" aria-label="Cricket mini game. Press space or tap to swing the bat."><div class="hud mono"><span>Runs <b data-k="runs">000</b></span><span>Over <b data-k="over">0.0</b></span><span class="best">Best <b data-k="best">000</b></span></div><canvas width="320" height="96"></canvas><div class="msg" data-k="msg"><strong>Press space to bat</strong><span class="mono">or tap the pitch</span></div></div></div></div>
+      <a class="bridge mono" href="#contact"><span class="rball"></span>End of the innings · your turn to bat <span class="ar">↓</span></a>
+    </section>
+  </div>
+
+  <!-- CONTACT (dark footer) -->
+  <footer class="dark" id="contact" data-yard="Contact">
+    <div class="wrap pr">
+      <div class="top g12">
+        <div class="lets">Let’s<br><em>play.</em></div>
+        <div class="badge-wrap"><span class="mono">Open for new projects in 2027</span><a class="btn light" href="mailto:ozeerahmad92@gmail.com?subject=Project%20enquiry" data-cursor="Bowl" aria-label="Email Ozeer about a project">Start a project <span class="ar">→</span></a></div>
+      </div>
+      <div class="cols g12">
+        <ul class="nav"><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#top">Back to top</a></li></ul>
+        <div class="c2"><span class="mono">Contact</span><a href="https://www.linkedin.com/in/uzairahmad92" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.6h-4v-4.97c0-1.18-.02-2.7-1.7-2.7-1.7 0-1.96 1.28-1.96 2.6v5.07h-4z"/></svg>LinkedIn</a><a href="https://dribbble.com/Aesthetic_Design" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8.6 3.6c3.4 4.2 5.8 9.6 7 16.4M3 10.2c5.6.2 10.4-1.2 14.6-4.6M5.4 18.4c3.2-4.4 8-6.2 15.5-4.9"/></svg>Dribbble</a><a href="https://www.behance.net/blackbastedf4d" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.3 11.4c1.1-.5 1.7-1.4 1.7-2.7C10 6.3 8.3 5.5 6.2 5.5H1v13h5.4c2.3 0 4.5-1.1 4.5-3.7 0-1.6-.8-2.9-2.6-3.4zM3.4 7.4h2.3c.9 0 1.7.2 1.7 1.3 0 1-.6 1.4-1.6 1.4H3.4zm2.5 9.2H3.4v-3.5h2.6c1 0 1.8.4 1.8 1.7s-.8 1.8-1.9 1.8zM15 6.5h5.8V8H15zm6.9 7.6c0-2.8-1.6-5.1-4.6-5.1-2.9 0-4.8 2.2-4.8 5s1.8 4.9 4.8 4.9c2.3 0 3.8-1 4.5-3.2h-2.3c-.3.8-1.2 1.3-2.1 1.3-1.5 0-2.3-.9-2.3-2.4h6.8zm-6.8-1.3c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2z"/></svg>Behance</a><a href="https://x.com/UzairAh46697779" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.6-6 6.6H1.3l7.7-8.8L.9 2.5h6.8l4.7 6.1zm-1.2 17h1.8L6.9 4.4H5z"/></svg>X</a><a href="assets/Ozeer-Ahmad-Resume.pdf" download>Résumé ↓</a></div>
+        <div class="c3"><span class="mono">Local time</span><div>Pakistan, <span class="clock"></span> PKT</div></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="legal mono"><span>© 2026 Ozeer Ahmad</span><span>Designed with line &amp; length</span></div></div>
+    <div class="fname" aria-hidden="true"><div class="fn-txt">Ozeer Ahmad</div></div>
+  </footer>
+</main>
+
+<script src="projects.js?v=10"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="common.js?v=8"></script>
+<script src="cricket.js?v=3"></script>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }</script>
+<script type="module" src="ball.js"></script>
 <script>
-const fit = () => document.querySelectorAll('.shot').forEach(s => { s.querySelector('iframe').style.transform = `scale(${s.clientWidth / 1440})`; });
-addEventListener('resize', fit); fit();
+(() => {
+  const { reduce, $, $$, clamp, lerp, ease } = site;
+
+  /* About: the statement reveals slowly, word by word, as you scroll */
+  const say = $('#abSay');
+  if (say && !reduce) {
+    say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+    const words = [...say.children]; let shown = 0;
+    site.raf.push(() => {
+      const r = say.getBoundingClientRect();
+      const target = clamp((innerHeight * .92 - r.top) / (r.height + innerHeight * .55), 0, 1) * words.length;
+      shown += (target - shown) * .06;
+      words.forEach((w, i) => w.style.opacity = (.16 + .84 * clamp(shown - i, 0, 1)).toFixed(3));
+    });
+  }
+
+  /* Footer name: fit to the width, rise in on first view, fill and lift the letters near the cursor */
+  const fname = $('.fname'), ftxt = fname && fname.querySelector('.fn-txt');
+  if (ftxt) {
+    const arabic = /[\u0600-\u06FF]/.test(ftxt.textContent);
+    // Latin splits into letters. Arabic letters join, so it splits by word.
+    const parts = arabic ? ftxt.textContent.trim().split(/(\s+)/) : [...ftxt.textContent.trim()];
+    ftxt.innerHTML = parts.map(p => /^\s+$/.test(p) ? '<span class="sp"> </span>' : `<span class="l">${p}</span>`).join('');
+    const ls = [...ftxt.querySelectorAll('.l')];
+    const fitName = () => {
+      ftxt.style.setProperty('--fn-s', '100px');
+      const s = 100 * (fname.clientWidth * .98) / ftxt.offsetWidth;
+      fname.style.setProperty('--fn-s', s + 'px'); ftxt.style.removeProperty('--fn-s');
+      fname.style.setProperty('--fn-h', (s * (arabic ? .95 : .78)) + 'px'); // cut through the bottom of the letters
+    };
+    fitName(); addEventListener('resize', fitName); document.fonts && document.fonts.ready.then(fitName);
+
+    const st = ls.map(() => ({ f: 0, y: 0 }));
+    let mx = -9999, my = -9999, entered = reduce ? 1 : 0, seen = false;
+    fname.parentElement.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+    fname.parentElement.addEventListener('pointerleave', () => { mx = my = -9999; });
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) seen = true; }), { threshold: .2 }).observe(fname);
+    site.raf.push(() => {
+      const r = fname.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      if (seen && entered < 1) entered = Math.min(1, entered + .018);
+      const fs = parseFloat(getComputedStyle(fname).getPropertyValue('--fn-s')) || 100, reach = fs * .9;
+      ls.forEach((l, i) => {
+        const b = l.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * .45;
+        const d = Math.hypot(mx - cx, (my - cy) * 1.4), k = reduce ? 0 : Math.max(0, 1 - d / reach);
+        const s = st[i]; s.f += (k - s.f) * .12; s.y += (k * .08 - s.y) * .12;
+        // staggered rise from below on first view
+        const t = clamp(entered * 1.6 - i / ls.length * .6, 0, 1), inn = 1 - ease(t);
+        l.style.setProperty('--f', s.f.toFixed(3)); l.style.setProperty('--y', s.y.toFixed(4)); l.style.setProperty('--in', (inn * .9).toFixed(4));
+      });
+    });
+  }
+
+  /* Logos + tools */
+  const LG = 'assets/logos/';
+  const logos = [['Farabiclinics','farabiclinics.png','p-rose'],['Zave.it','zaveit.png','p-mint'],['Jamun','jamun.png','p-lilac'],['Vidro','vidro.png','p-peach'],['Empire Holding','empire-holding.png','p-sky'],['Surkush','surkush.png','p-mint']];
+  const chip = ([n, img, p]) => `<span class="chip ${p}">${img ? `<img src="${LG}${img}" alt="">` : `<span class="ini">${n[0]}</span>`}${n}</span>`;
+  const row = logos.map(chip).join('');
+  $('#logoTrack').innerHTML = row + row;
+  const tools = [['Figma','figma','#F24E1E','p-rose'],['Protopie','','#E0447D','p-peach'],['Framer','framer','#0055FF','p-sky'],['Webflow','webflow','#146EF5','p-lilac'],['Miro','miro','#050038','p-butter'],['Claude','anthropic','#D97757','p-peach'],['ChatGPT','openai','#0a0a0a','p-mint'],['Notion','notion','#0a0a0a','p-butter'],['Maze','maze','#0a0a0a','p-sky'],['Jira','jira','#0052CC','p-lilac']];
+  const groups = [['Design',['Figma','Framer','Webflow']],['Prototype & test',['Protopie','Maze']],['Collaborate',['Miro','Notion','Jira']],['AI',['Claude','ChatGPT']]], T = Object.fromEntries(tools.map(t => [t[0], t]));
+  $('#tools').innerHTML = groups.map(([g, list]) => `<div class="tg"><span class="mono">${g}</span>${list.map(n => { const [nm, ic, b, p] = T[n]; return `<div class="tool ${p}">${ic ? `<i style="--src:url(${LG}tools/${ic}.svg);--b:${b}"></i>` : `<i class="t" style="--b:${b}">P</i>`}<span>${nm}</span></div>`; }).join('')}</div>`).join('');
+
+  /* About: career innings timeline */
+  const Y0 = 2016, Y1 = 2027;
+  // Matches the résumé. Months are 'YYYY-MM'; end is inclusive, null while current.
+  const roles = [['Farabi Clinics','farabiclinics.png','Product Designer','KSA · Part time, remote','2025-08',null,1],['Surkush','surkush.png','Senior UX/UI Designer','Pakistan · Remote','2023-11','2024-03',0],['Vidro','vidro.png','UX/UI Designer','KSA · Freelance contract','2023-12','2024-01',0],['Jamun','jamun.png','UX/UI Designer','UAE · Remote','2021-01','2023-10',0],['Thinseed','thinseed.png','Freelance UX/UI Designer','Pakistan · Part time','2021-09','2022-02',0],['Empire Holding B.V.','empire-holding.png','Lead UI Designer','Netherlands','2019-12','2021-01',0],['Next Generation Circle','ngen.png','UX/UI Designer','Pakistan','2017-01','2019-12',0],['Cybertron','','Graphic Designer','Pakistan','2016-05','2016-12',0]];
+  const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en-US';
+  const mf = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric' });
+  const toY = (s, end) => { const [y, m] = s.split('-').map(Number); return y + (end ? m : m - 1) / 12; };
+  const nowY = () => { const d = new Date(); return d.getFullYear() + (d.getMonth() + 1) / 12; };
+  const mon = s => { const [y, m] = s.split('-').map(Number); return mf.format(new Date(y, m - 1, 1)); };
+  const yr = (a, b, now) => `${mon(a)} — ${now ? (lang === 'ar' ? 'الآن' : 'now') : mon(b)}`;
+  const dur = (a, b, now) => { const m = Math.max(1, Math.round(((now ? nowY() : toY(b, 1)) - toY(a)) * 12)), y = Math.round(m / 12 * 2) / 2;
+    if (lang === 'ar') return m < 12 ? (m === 1 ? 'شهر' : m === 2 ? 'شهران' : m + ' أشهر') : (y === 1 ? 'سنة' : y === 1.5 ? 'سنة ونصف' : y === 2 ? 'سنتان' : y + ' سنوات');
+    return m < 12 ? m + ' mo' : y + (y > 1 ? ' yrs' : ' yr'); };
+  $('#inn').innerHTML = roles.map(([n, img, role, city, a, b, now]) => { const s = toY(a), e = now ? Y1 : toY(b, 1), w = Math.max(.9, (e - s) / (Y1 - Y0) * 100); return `<li class="g12${now ? ' now' : ''}">
+    <b>${img ? `<img class="lg" src="${LG}${img}" alt="">` : `<span class="lg">${n[0]}</span>`}${n}</b>
+    <span class="role">${role}<span class="mono">${city} · ${yr(a, b, now)}</span></span>
+    <span class="track" style="--l:${(s - Y0) / (Y1 - Y0) * 100}%;--w:${w}%" data-d="${dur(a, b, now)}"><i></i></span>
+  </li>`; }).join('');
+
+
+  /* Work grid: 5 client projects + 1 concept */
+  $('#workGrid').innerHTML = WORK.slice(0, 6).map(site.card).join('');
+  $$('#workGrid .rv').forEach(site.observe); site.stories();
+
+
+  /* Preloader */
+  const ld = $('#ld');
+  const start = () => { $('#loader').classList.add('out'); document.body.classList.remove('is-loading'); document.body.classList.add('ready'); };
+  if (reduce || document.documentElement.classList.contains('via-wipe')) { ld.textContent = 22; start(); }
+  else { const t0 = performance.now(); (function s(t){ const p = clamp((t-t0)/1300,0,1); ld.textContent = Math.round(ease(p)*22); p < 1 ? requestAnimationFrame(s) : setTimeout(start, 200); })(t0); }
+
+  /* Live hook: what I'm probably doing right now in Pakistan */
+  const acts = [[0,'asleep, dreaming in Figma'],[6,'on my first coffee, reading the pitch'],[9,'designing AI-first products'],[13,'testing prototypes with users'],[17,'tidying a design system'],[20,'watching cricket, sketching ideas']];
+  const setAct = () => { const h = site.riyadhHour(); let a = acts[0][1]; acts.forEach(([s, t]) => { if (h >= s) a = t; }); const w = a.split(' '), last = w.pop(); $('#sayAct').innerHTML = (w.length ? w.join(' ') + ' ' : '') + `<span class="end">${last}</span>`; };
+  setAct(); setInterval(setAct, 60000);
+
+  /* Tooltips + project previews on the hook */
+  const tip = $('#tip'), hpv = $('#hpv'), hcap = $('#hpvCap');
+  const shots = WORK.slice(0, 5);
+  const pimgs = shots.map(s => { const i = new Image(); i.src = s.img; i.alt = ''; hpv.appendChild(i); return i; });
+  const localFmt = new Intl.DateTimeFormat([], { hour: '2-digit', minute: '2-digit' });
+  let shotN = 0;
+  $$('#say .k').forEach(k => {
+    k.addEventListener('mouseenter', () => {
+      if (k.dataset.tip) { tip.textContent = k.dataset.tip === 'local' ? `It’s ${localFmt.format(new Date())} where you are` : k.dataset.tip; tip.classList.add('show'); }
+      if (k.hasAttribute('data-shot')) {
+        const s = shotN++ % shots.length;
+        pimgs.forEach((im, j) => im.classList.toggle('on', j === s)); hcap.textContent = shots[s].name;
+        hpv.style.setProperty('--r', (s % 2 ? 3 : -3) + 'deg'); hpv.classList.add('show');
+      }
+    });
+    k.addEventListener('mouseleave', () => { tip.classList.remove('show'); hpv.classList.remove('show'); });
+  });
+  let hx = 0, hy = 0;
+  site.raf.push(() => {
+    hx = lerp(hx, site.mouse.x, .14); hy = lerp(hy, site.mouse.y, .14);
+    hpv.style.left = hx + 'px'; hpv.style.top = hy + 150 + 'px';
+    tip.style.left = site.mouse.x + 'px'; tip.style.top = site.mouse.y + 'px';
+  });
+
+  /* Over + counters */
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const el = e.target, end = +el.dataset.n, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now();
+    (function s(t){ const p = clamp((t-t0)/1400,0,1); el.innerHTML = pre + Math.round(ease(p)*end) + (suf ? `<sup>${suf}</sup>` : ''); if (p < 1) requestAnimationFrame(s); })(t0);
+  }), { threshold: .6 });
+  $$('[data-n]').forEach(el => co.observe(el));
+  /* Career scorecard: split-flap digits roll into place, one column after another */
+  (() => {
+    const cells = $$('.board [data-roll]');
+    cells.forEach(el => {
+      el.innerHTML = [...el.dataset.roll].map(ch => /\d/.test(ch)
+        ? `<span class="fl" data-d="${ch}"><span class="st">${[...'01234567890123456789'].map(n => `<span>${n}</span>`).join('')}</span></span>`
+        : `<span class="fx${ch === '%' ? ' pct' : ''}">${ch}</span>`).join('');
+    });
+    const board = $('.board'); if (!board) return;
+    const go = () => cells.forEach((el, i) => el.querySelectorAll('.fl').forEach((f, j) => {
+      const d = +f.dataset.d, st = f.firstChild, dl = reduce ? 0 : 180 * i + 90 * j;
+      st.style.transitionDelay = dl + 'ms';
+      st.style.transform = `translateY(${-(10 + d) * 1.12}em)`;
+      if (!reduce && window.ozSound) setTimeout(() => ozSound.play('tick'), dl + 1000);
+    }));
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); board.classList.add('on'); go(); } }, { threshold: .45 });
+    io.observe(board);
+  })();
+  /* Process: pinned horizontal scroll, a ball bounces from step to step */
+  (() => {
+    const sec = $('#process'), view = $('#process .hz-view'), track = $('#over'), cards = $$('#over .b'), oc = $('#overc');
+    const lane = $('#process .hz-lane'), hb = $('#process .hz-ball'), hs = $('#process .hz-shadow'), fill = $('#process .hz-fill'), creases = $$('#process .hz-crease');
+    const rtl = document.dir === 'rtl', N = cards.length;
+    const mq = matchMedia('(max-width:700px)');
+    if (reduce) { sec.classList.add('static'); cards.forEach(c => c.classList.add('on')); oc.textContent = N + ' / ' + N; return; }
+    let dist = 0, top = 0, laneW = 0, bs = 0, last = -1;
+    const size = () => {
+      dist = Math.max(0, track.scrollWidth - view.clientWidth);
+      sec.style.height = (innerHeight + dist * 1.15) + 'px';
+      top = sec.getBoundingClientRect().top + scrollY;
+      laneW = lane.clientWidth; bs = hb.offsetWidth;
+      creases.forEach((c, i) => c.style.setProperty('--x', (i / (N - 1)).toFixed(4)));
+    };
+    size(); addEventListener('resize', size); addEventListener('load', size); setTimeout(size, 1200);
+    site.raf.push(() => {
+      const p = clamp((scrollY - top) / (sec.offsetHeight - innerHeight || 1), 0, 1);
+      track.style.transform = `translate3d(${(rtl ? 1 : -1) * p * dist}px,0,0)`;
+      const t = p * (N - 1), k0 = Math.min(N - 2, Math.floor(t)), f = t - k0, hop = Math.sin(f * Math.PI);
+      // The ball runs the full lane: it lands on crease k when step k comes up and finishes at the far end
+      const at = q => { const d = bs / 2 + q * (laneW - bs); return rtl ? laneW - d : d; };
+      const cx = cards.map((c, k) => at(k / (N - 1)));
+      const xx = at(p), H = mq.matches ? 44 : 78;
+      hb.style.transform = `translate3d(${xx - bs / 2}px, ${-hop * H}px, 0) rotate(${xx * 1.4}deg) scale(1.12)`;
+      hs.style.transform = `translate3d(${xx - bs / 2}px,0,0) scale(${1 - hop * .55})`; hs.style.opacity = 1 - hop * .6;
+      creases.forEach((c, k) => c.style.transform = `translateX(${cx[k]}px)`);
+      fill.style.transform = `scaleX(${clamp((bs / 2 + p * (laneW - bs / 2)) / laneW, 0, 1)})`;
+      const i = p < .005 ? -1 : Math.min(N - 1, Math.round(t));
+      if (i !== last) { last = i; cards.forEach((c, k) => { c.classList.toggle('on', k <= i); c.classList.toggle('now', k === i); }); creases.forEach((c, k) => c.classList.toggle('on', k <= i)); oc.textContent = (i + 1) + ' / ' + N; }
+    });
+  })();
+
+  /* Pitch yards */
+  const pitch = $('#pitch'), trail = $('#trail'), yds = $('#yds'), footer = $('#contact');
+  const secs = $$('[data-yard]');
+  const yards = secs.map(s => { const y = document.createElement('button'); y.className = 'yard mono'; y.textContent = s.dataset.yard; y.addEventListener('click', () => site.scrollTo(s)); pitch.appendChild(y); return y; });
+
+  /* Ball journey: hero → pitch */
+  const ball = $('#ball'), home = $('#ballHome'), shadow = $('#ballShadow');
+  window.ballState = window.ballState || { tumble: 0, mx: 0, my: 0 };
+  let M = {};
+  function measure() {
+    const sy = scrollY, hr = home.getBoundingClientRect(), pr = pitch.getBoundingClientRect();
+    M = { hx: hr.left + hr.width/2, hy: hr.top + sy + hr.height/2, hs: hr.width, px: pr.left + pr.width/2, ptop: pr.top, ph: pr.height,
+          heroEnd: innerHeight * .85, max: Math.max(1, document.documentElement.scrollHeight - innerHeight), mobile: innerWidth <= 900 };
+    secs.forEach((s,i) => { const top = s.getBoundingClientRect().top + sy; yards[i].style.top = clamp((top - M.heroEnd) / (M.max - M.heroEnd), 0, 1) * 100 + '%'; });
+  }
+  addEventListener('resize', measure); addEventListener('load', measure); measure();
+  setTimeout(measure, 600);
+  document.fonts && document.fonts.ready.then(measure);
+
+  let mx = 0, my = 0, smx = 0, smy = 0;
+  addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+  site.raf.push(t => {
+    const sy = scrollY;
+    smx = lerp(smx, mx, .06); smy = lerp(smy, my, .06);
+    const p = ease(clamp(sy / M.heroEnd, 0, 1));
+    const q = clamp((sy - M.heroEnd) / (M.max - M.heroEnd), 0, 1);
+    const bob = reduce ? 0 : Math.sin(t / 900) * 8 * (1 - p);
+    const homeY = M.hy - sy * .35;
+    let x, y, size, alpha = 1;
+    if (M.mobile) { x = M.hx; y = homeY + bob; size = M.hs * (1 - p * .4); alpha = 1 - clamp(sy / (innerHeight * .7), 0, 1); }
+    else { x = lerp(M.hx + smx * 40, M.px, p); y = lerp(homeY + bob + smy * 30, M.ptop + q * M.ph, p); size = lerp(M.hs, 28, p); }
+    const bs = M.hs;
+    if (ball.offsetWidth !== Math.round(bs)) ball.style.width = ball.style.height = bs + 'px';
+    ball.style.opacity = alpha;
+    ball.style.transform = `translate(${x - bs/2}px, ${y - bs/2}px) scale(${size / bs})`;
+    window.ballState.tumble = sy * .004; window.ballState.mx = smx * (1 - p); window.ballState.my = smy * (1 - p);
+    shadow.style.opacity = 1 - p;
+    if (!M.mobile) {
+      pitch.classList.toggle('on', p > .55);
+      pitch.classList.toggle('on-dark', footer.getBoundingClientRect().top < innerHeight * .5);
+      document.body.classList.toggle('at-foot', pitch.classList.contains('on-dark'));
+      trail.style.height = q * 100 + '%';
+      yds.textContent = Math.round(q * 22) + ' / 22 yds';
+      let on = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight * .5) on = i; });
+      yards.forEach((y,i) => y.classList.toggle('on', i === on && p > .55));
+    }
+  });
+})();
 </script>
 </body>
 </html>
