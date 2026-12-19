@@ -229,6 +229,8 @@ window.I18N = { 'View':'عرض', 'Soon':'قريباً', 'Concept':'مفهوم', 
 <script>
   // Start the 3D ball only after the page has loaded and gone quiet, so the first taps feel instant.
   (function () {
+    // Phones keep the photo of the ball: the 3D version costs them about a second of frozen screen.
+    if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) return;
     const go = () => import('./ball.js?v=2').catch(() => document.getElementById('ball').classList.add('no-webgl'));
     const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 600));
     document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
