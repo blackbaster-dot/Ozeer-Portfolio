@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  // Old address (ozeerux.github.io/Ozeer-Portfolio/...): send visitors to the same page on the new address.
+  (function () {
+    var m = location.pathname.match(/^\/Ozeer-Portfolio(?:\/pitch)?(\/.*)?$/i);
+    if (m) location.replace((m[1] || '/') + location.search + location.hash);
+  })();
+</script>
+
 <meta charset="utf-8">
 <base href="/">
 

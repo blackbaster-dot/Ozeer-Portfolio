@@ -213,7 +213,9 @@
         <div class="r1"><span class="brand">${brand}<b>${w.name}</b></span><span class="mono">${w.year || t('Concept')}</span></div>
         <h4 class="ttl">${t(w.title || w.name)}</h4>
         <p class="dsc">${t(w.desc || w.label || '')}</p>
-        <div class="r2"><span class="mono">${w.lock ? '<svg class="lk" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' + t('Password protected') : href ? t('Read the story') : t('Case study soon')}</span><span class="go">${href ? t('→') : t('↗')}</span></div>
+        ${href
+          ? `<div class="r2 cta"><span class="read">${w.lock ? '<svg class="lk" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' + t('Open case study') : t('Read the case study')}<i aria-hidden="true">→</i></span>${w.lock ? `<span class="mono">${t('Password protected')}</span>` : ''}</div>`
+          : `<div class="r2"><span class="mono">${t('Case study soon')}</span><span class="go">${t('↗')}</span></div>`}
       </div>
     </${tag}>`;
   };

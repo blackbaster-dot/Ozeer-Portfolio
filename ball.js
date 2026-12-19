@@ -9,12 +9,14 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const host = document.getElementById('ball');
 const canvas = document.getElementById('ballCanvas');
 const state = (window.ballState = window.ballState || { tumble: 0, mx: 0, my: 0 });
+// Phones get a lighter ball: smaller texture, fewer polygons, lower resolution.
+const small = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 
 /* ── Procedural textures ─────────────────────────────── */
 function rand(a, b) { return a + Math.random() * (b - a); }
 
 function makeTextures() {
-  const W = 2048, H = 1024;
+  const W = small ? 1024 : 2048, H = W / 2;
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; };
   const [colC, col] = mk();   // colour
   const [bumC, bum] = mk();   // height
@@ -120,12 +122,12 @@ function makeTextures() {
 /* ── Scene ───────────────────────────────────────────── */
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !small, powerPreference: small ? 'default' : 'high-performance' });
 } catch (e) {
   host.classList.add('no-webgl');
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -149,7 +151,7 @@ const mat = new THREE.MeshPhysicalMaterial({
   clearcoat: 0.8, clearcoatRoughness: 0.3,
   sheen: 0.25, sheenColor: new THREE.Color(0xff6655), sheenRoughness: 0.6,
 });
-const geo = new THREE.SphereGeometry(1, 160, 120);
+const geo = new THREE.SphereGeometry(1, small ? 72 : 160, small ? 54 : 120);
 
 // Tilt so the seam runs diagonally, as in a resting ball photo.
 const tilt = new THREE.Group(); tilt.rotation.set(0.42, 0, -0.62); scene.add(tilt);
@@ -175,7 +177,8 @@ function loop(t) {
   tumble.rotation.x = state.tumble * 0.35;
   sx += (state.mx - sx) * 0.06; sy += (state.my - sy) * 0.06;
   tilt.rotation.y = sx * 0.5; tilt.rotation.x = 0.42 + sy * 0.35;
-  renderer.render(scene, camera);
+  // Skip drawing while the ball is faded out or the tab is hidden, so taps stay fast.
+  if (!document.hidden && !(parseFloat(host.style.opacity) < 0.02)) renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
